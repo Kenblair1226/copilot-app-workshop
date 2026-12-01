@@ -1,0 +1,363 @@
+{
+  "title": "微软 FY2025 财报观察",
+  "findings": [
+    {
+      "heading": "营收同比增长",
+      "explanation": "FY2025 营收为 281,724 百万美元，FY2024 为 245,122 百万美元；给定计算结果显示同比增长 14.93%。FY2025 指截至 2025-06-30 的财年，并非自然年。",
+      "metric": "营收"
+    },
+    {
+      "heading": "营业利润率提高",
+      "explanation": "FY2025 营业利润为 128,528 百万美元，FY2024 为 109,433 百万美元。给定计算结果显示，营业利润率从 44.64% 升至 45.62%；这里的营业利润率是营业利润占营收的比例，不是净利润率。",
+      "metric": "营业利润及营业利润率"
+    },
+    {
+      "heading": "净利润高于上年",
+      "explanation": "FY2025 净利润为 101,832 百万美元，FY2024 为 88,136 百万美元。净利润是与营业利润不同的指标；本观察只对比给定的两个财年金额，不将其与营收或营业利润率混为一谈。",
+      "metric": "净利润"
+    }
+  ],
+  "caveat": "金额单位为百万美元；FY2025 为截至 2025-06-30 的财年。",
+  "trace": {
+    "role": "single-financial-analyst",
+    "model": "gpt-6-luna",
+    "reasoning_effort": "medium",
+    "mode": "autopilot",
+    "session_id": "本机 analysis.json 已记录",
+    "timestamp": "2026-11-25T02:39:45.968516+00:00",
+    "events": [
+      {
+        "type": "SessionEventType.PENDING_MESSAGES_MODIFIED",
+        "agent_id": null
+      },
+      {
+        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
+        "agent_id": null
+      },
+      {
+        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
+        "agent_id": null
+      },
+      {
+        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
+        "agent_id": null
+      },
+      {
+        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
+        "agent_id": null
+      },
+      {
+        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
+        "agent_id": null
+      },
+      {
+        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
+        "agent_id": null
+      },
+      {
+        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
+        "agent_id": null
+      },
+      {
+        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
+        "agent_id": null
+      },
+      {
+        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
+        "agent_id": null
+      },
+      {
+        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
+        "agent_id": null
+      },
+      {
+        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
+        "agent_id": null
+      },
+      {
+        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
+        "agent_id": null
+      },
+      {
+        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
+        "agent_id": null
+      },
+      {
+        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
+        "agent_id": null
+      },
+      {
+        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
+        "agent_id": null
+      },
+      {
+        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
+        "agent_id": null
+      },
+      {
+        "type": "SessionEventType.PENDING_MESSAGES_MODIFIED",
+        "agent_id": null
+      },
+      {
+        "type": "SessionEventType.SESSION_TITLE_CHANGED",
+        "agent_id": null
+      },
+      {
+        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
+        "agent_id": null
+      },
+      {
+        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
+        "agent_id": null
+      },
+      {
+        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
+        "agent_id": null
+      },
+      {
+        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
+        "agent_id": null
+      },
+      {
+        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
+        "agent_id": null
+      },
+      {
+        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
+        "agent_id": null
+      },
+      {
+        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
+        "agent_id": null
+      },
+      {
+        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
+        "agent_id": null
+      },
+      {
+        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
+        "agent_id": null
+      },
+      {
+        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
+        "agent_id": null
+      },
+      {
+        "type": "SessionEventType.SESSION_MCP_SERVERS_LOADED",
+        "agent_id": null
+      },
+      {
+        "type": "SessionEventType.SESSION_INFO",
+        "agent_id": null
+      },
+      {
+        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
+        "agent_id": null
+      },
+      {
+        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
+        "agent_id": null
+      },
+      {
+        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
+        "agent_id": null
+      },
+      {
+        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
+        "agent_id": null
+      },
+      {
+        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
+        "agent_id": null
+      },
+      {
+        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
+        "agent_id": null
+      },
+      {
+        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
+        "agent_id": null
+      },
+      {
+        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
+        "agent_id": null
+      },
+      {
+        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
+        "agent_id": null
+      },
+      {
+        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
+        "agent_id": null
+      },
+      {
+        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
+        "agent_id": null
+      },
+      {
+        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
+        "agent_id": null
+      },
+      {
+        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
+        "agent_id": null
+      },
+      {
+        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
+        "agent_id": null
+      },
+      {
+        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
+        "agent_id": null
+      },
+      {
+        "type": "SessionEventType.SESSION_TOOLS_UPDATED",
+        "agent_id": null
+      },
+      {
+        "type": "SessionEventType.USER_MESSAGE",
+        "agent_id": null
+      },
+      {
+        "type": "SessionEventType.SYSTEM_MESSAGE",
+        "agent_id": null
+      },
+      {
+        "type": "SessionEventType.UNKNOWN",
+        "agent_id": null
+      },
+      {
+        "type": "SessionEventType.ASSISTANT_TURN_START",
+        "agent_id": null
+      },
+      {
+        "type": "SessionEventType.SESSION_USAGE_INFO",
+        "agent_id": null
+      },
+      {
+        "type": "SessionEventType.MODEL_CALL_START",
+        "agent_id": null
+      },
+      {
+        "type": "SessionEventType.UNKNOWN",
+        "agent_id": null
+      },
+      {
+        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
+        "agent_id": null
+      },
+      {
+        "type": "SessionEventType.UNKNOWN",
+        "agent_id": null
+      },
+      {
+        "type": "SessionEventType.ASSISTANT_USAGE",
+        "agent_id": null
+      },
+      {
+        "type": "SessionEventType.UNKNOWN",
+        "agent_id": null
+      },
+      {
+        "type": "SessionEventType.MODEL_CALL_FINISHED",
+        "agent_id": null
+      },
+      {
+        "type": "SessionEventType.UNKNOWN",
+        "agent_id": null
+      },
+      {
+        "type": "SessionEventType.ASSISTANT_MESSAGE",
+        "agent_id": null
+      },
+      {
+        "type": "SessionEventType.ASSISTANT_REASONING",
+        "agent_id": null
+      },
+      {
+        "type": "SessionEventType.UNKNOWN",
+        "agent_id": null
+      },
+      {
+        "type": "SessionEventType.UNKNOWN",
+        "agent_id": null
+      },
+      {
+        "type": "SessionEventType.ASSISTANT_TURN_END",
+        "agent_id": null
+      },
+      {
+        "type": "SessionEventType.UNKNOWN",
+        "agent_id": null
+      },
+      {
+        "type": "SessionEventType.SESSION_USAGE_CHECKPOINT",
+        "agent_id": null
+      },
+      {
+        "type": "SessionEventType.ASSISTANT_IDLE",
+        "agent_id": null
+      },
+      {
+        "type": "SessionEventType.SESSION_IDLE",
+        "agent_id": null
+      },
+      {
+        "type": "SessionEventType.SESSION_SHUTDOWN",
+        "agent_id": null
+      }
+    ],
+    "permissions": "No shell, browser, file or subagent tools. task_complete only."
+  },
+  "source": "https://www.microsoft.com/investor/reports/ar25/index.html",
+  "calculated": {
+    "FY2025": {
+      "year": "2025",
+      "segment": "all",
+      "revenue": 281724.0,
+      "operating_income": 128528.0,
+      "net_income": 101832.0,
+      "margin_pct": 45.62195624085985,
+      "bar_pct": 100,
+      "yoy_pct": 14.932156232406712
+    },
+    "FY2024": {
+      "year": "2024",
+      "segment": "all",
+      "revenue": 245122.0,
+      "operating_income": 109433.0,
+      "net_income": 88136.0,
+      "margin_pct": 44.64429957327371,
+      "bar_pct": 100,
+      "yoy_pct": null
+    },
+    "reported_metrics": {
+      "Revenue": {
+        "2025": 281724.0,
+        "2024": 245122.0
+      },
+      "Operating income": {
+        "2025": 128528.0,
+        "2024": 109433.0
+      },
+      "Net income": {
+        "2025": 101832.0,
+        "2024": 88136.0
+      }
+    },
+    "segment_reconciliation": {
+      "2025": {
+        "segment_revenue_sum": 281724.0,
+        "reported_revenue": 281724.0,
+        "segment_operating_income_sum": 128528.0,
+        "reported_operating_income": 128528.0
+      },
+      "2024": {
+        "segment_revenue_sum": 245122.0,
+        "reported_revenue": 245122.0,
+        "segment_operating_income_sum": 109433.0,
+        "reported_operating_income": 109433.0
+      }
+    }
+  }
+}

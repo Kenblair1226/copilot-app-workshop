@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.playwright-mcp/
+node_modules/
+**/private/
+**/live-input.json
+**/live-result.json
+**/.auth/
+.DS_Store
+pip.conf
+_site/
+verification/
+Appendix/screenshots/02-outlook-sign-in.png
+Appendix/screenshots/09-live-validation.png
+Appendix/Code/output/live-evidence.html
