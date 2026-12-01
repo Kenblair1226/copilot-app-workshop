@@ -1,310 +1,388 @@
-import { copyFile, mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { copyFile, mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { marked } from "marked";
-import { toTraditional } from "./localize.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const out = path.join(root, "_site");
-const labs = [
-    { id: "lab-01", badge: "01", label: "Lab 01 · 楚河汉界", source: "Lab1/README.md", sourceDir: "Lab1", screenshots: [
-        "03-generated-game.png", "04-legal-target.png", "05-first-move.png", "06-undo.png", "07-mobile.png",
-    ] },
-    { id: "lab-02", badge: "02", label: "Lab 02 · 经营观察室", source: "Lab2/README.md", sourceDir: "Lab2", screenshots: [
-        "03-overview.png", "04-cloud-filter.png", "05-year-filter.png",
-        "06-segment-view.png", "07-source-view.png",
-    ] },
-    { id: "appendix", badge: "附", label: "Appendix · 每周工作罗盘", source: "Appendix/README.md", sourceDir: "Appendix", screenshots: [
-        "03-training-capture.png", "04-weekly-board.png", "05-mail-evidence.png",
-        "06-persistent-completion.png", "07-extension-runtime.png", "08-extension-renderer.png",
-    ] },
-];
-const simplifiedPages = [{ id: "home", label: "课程首页", source: "README.md", screenshots: [] }, ...labs]
-    .map(page => ({ ...page, locale: "zh-CN" }));
-const pages = [...simplifiedPages, ...simplifiedPages.map(page => ({
-    ...page,
-    locale: "zh-TW",
-    label: toTraditional(page.label),
-    source: page.source.replace("README.md", "README.traditional.md"),
-}))];
-const publicShots = new Map(labs.map(lab => [lab.id, new Set(lab.screenshots)]));
+const manualDir = path.join(root, "site", "manual");
+const promptsDir = path.join(manualDir, "prompts");
+const imgSrcDir = path.join(root, "site", "img", "lab-manual");
+const outDir = path.join(root, "_site");
 
-function escapeHtml(value) {
-    return value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;")
-        .replaceAll('"', "&quot;").replaceAll("'", "&#39;");
+const UI = {
+    tw: {
+        copy: "複製",
+        done: "已複製",
+        failed: "請手動選取複製",
+        full: "檢視完整視窗",
+        prompt: "提示詞",
+    },
+    en: {
+        copy: "Copy",
+        done: "Copied",
+        failed: "Select to copy",
+        full: "Show the full window",
+        prompt: "Prompt",
+    },
+};
+
+// Architecture diagrams: columns left-to-right.
+// Node tuple: [id, kind, twTitle, twSub, enTitle, enSub]
+// Edge tuple: [fromId, toId, twLabel, enLabel]
+const DIAGRAMS = {
+    "lab1-logic": {
+        cols: [
+            [["you", "person", "學員", "撰寫規格 · 點擊驗收", "Learner", "writes brief · clicks to verify"]],
+            [["app", "app", "Copilot App 會話", "Autopilot · GPT-6 Luna", "Copilot App session", "Autopilot · GPT-6 Luna"]],
+            [
+                ["files", "code", "Lab1/Code", "讀程式 · 改頁面 · 補測試", "Lab1/Code", "reads code · edits UI · tests"],
+                ["pw", "code", "Playwright", "真實點擊驗證", "Playwright", "real click verification"],
+            ],
+            [["game", "out", "瀏覽器中的象棋", "127.0.0.1:8011", "Chess in browser", "127.0.0.1:8011"]],
+        ],
+        edges: [
+            ["you", "app", "提示詞", "prompt"],
+            ["app", "files", "", ""],
+            ["app", "pw", "", ""],
+            ["files", "game", "app.py", "app.py"],
+            ["pw", "game", "", ""],
+        ],
+    },
+    "lab1-code": {
+        cols: [
+            [
+                ["gen", "code", "generate.py", "請 Luna 生成頁面外殼", "generate.py", "asks Luna for page shell"],
+                ["agent", "code", "tools/agent.py", "受限的 SDK 會話", "tools/agent.py", "locked-down SDK session"],
+            ],
+            [["cli", "model", "Copilot CLI", "stdio · gpt-6-luna", "Copilot CLI", "stdio · gpt-6-luna"]],
+            [
+                ["html", "data", "generated.html", "頁面外殼 + app.js", "generated.html", "page shell + app.js"],
+                ["app", "code", "app.py", "tools/web.py · /api/*", "app.py", "tools/web.py · /api/*"],
+            ],
+            [["game", "code", "xiangqi.Game", "規則 · 將軍 · 悔棋", "xiangqi.Game", "rules · check · undo"]],
+        ],
+        edges: [
+            ["gen", "cli", "", ""],
+            ["agent", "cli", "", ""],
+            ["cli", "html", "JSON", "JSON"],
+            ["html", "app", "點擊", "clicks"],
+            ["app", "game", "合法落點", "legal moves"],
+        ],
+    },
+    "lab2-logic": {
+        cols: [
+            [["ar", "data", "微軟 2025 年報", "官方網站表格", "Microsoft AR 2025", "official tables"]],
+            [["py", "code", "Python 對帳", "營收 · 利益 · 分部加總", "Python reconciles", "revenue · income · sums"]],
+            [["agent", "app", "單一分析 Agent", "只解釋已核對數字", "One analysis agent", "explains given figures only"]],
+            [["dash", "out", "經營觀察室", "127.0.0.1:8013", "Finance Observatory", "127.0.0.1:8013"]],
+        ],
+        edges: [
+            ["ar", "py", "", ""],
+            ["py", "agent", "核對數值", "numbers"],
+            ["agent", "dash", "3 條觀察", "3 findings"],
+            ["py", "dash", "", ""],
+        ],
+    },
+    "lab2-code": {
+        cols: [
+            [["fetch", "code", "tools/fetch_sources.py", "擷取表格 · 寫入 sha256", "tools/fetch_sources.py", "tables · sha256"]],
+            [["fin", "code", "finance.py", "dataset() · view()", "finance.py", "dataset() · view()"]],
+            [
+                ["an", "code", "analyze.py", "單會話 · 無子 Agent", "analyze.py", "one session · no sub-agents"],
+                ["json", "data", "analysis.json", "觀察內容 + 會話軌跡", "analysis.json", "findings + trace"],
+            ],
+            [["app", "code", "app.py", "/api/data · /api/analysis", "app.py", "/api/data · /api/analysis"]],
+        ],
+        edges: [
+            ["fetch", "fin", "tables.json", "tables.json"],
+            ["fin", "an", "", ""],
+            ["an", "json", "", ""],
+            ["fin", "app", "", ""],
+            ["json", "app", "", ""],
+        ],
+    },
+    "appendix-logic": {
+        cols: [
+            [
+                ["mail", "data", "虛構郵件", "3 封 · 固定時鐘", "Fictional mail", "3 messages · fixed clock"],
+                ["cal", "data", "虛構行事曆", "3 場會議", "Fictional calendar", "3 meetings"],
+            ],
+            [
+                ["triage", "app", "郵件整理員", "獨立會話 1", "Mail triage", "session 1"],
+                ["reader", "app", "行事曆觀察員", "獨立會話 2", "Calendar reader", "session 2"],
+            ],
+            [["planner", "app", "每週規劃員", "獨立會話 3 · 僅排序", "Weekly planner", "session 3 · ranks only"]],
+            [["board", "out", "本週行動清單", "網頁 + App Canvas", "Weekly action list", "web page + App Canvas"]],
+        ],
+        edges: [
+            ["mail", "triage", "", ""],
+            ["cal", "reader", "", ""],
+            ["triage", "planner", "待辦 + 原文", "tasks + quotes"],
+            ["reader", "planner", "會議", "meetings"],
+            ["planner", "board", "Python 排程", "Python schedules"],
+        ],
+    },
+    "appendix-code": {
+        cols: [
+            [["demo", "code", "collect_demo.py", "Playwright 讀訓練頁", "collect_demo.py", "Playwright reads fixture"]],
+            [
+                ["plan", "code", "plan.py", "三會話 · 校驗原文證據", "plan.py", "3 sessions · checks quotes"],
+                ["sched", "code", "schedule.py", "本週 · 時區 · 避開撞會", "schedule.py", "week · tz · avoids clashes"],
+            ],
+            [["json", "data", "output/plan.json", "store.py 原子持久化", "output/plan.json", "persisted by store.py"]],
+            [
+                ["app", "code", "app.py :8014", "網頁互動介面", "app.py :8014", "web UI"],
+                ["ext", "code", "extension.mjs", "bridge.py · install_canvas.py", "extension.mjs", "bridge.py · install_canvas.py"],
+            ],
+        ],
+        edges: [
+            ["demo", "plan", "collected-demo.json", "collected-demo.json"],
+            ["plan", "sched", "", ""],
+            ["plan", "json", "", ""],
+            ["sched", "json", "", ""],
+            ["json", "app", "", ""],
+            ["json", "ext", "complete", "complete"],
+        ],
+    },
+};
+
+const NODE_STYLE = {
+    person: { fill: "#FFFFFF", stroke: "#2A1E4A", text: "#2A1E4A", dash: "4 3" },
+    app: { fill: "#2A1E4A", stroke: "#2A1E4A", text: "#FFFFFF", dash: "" },
+    model: { fill: "#ECE8F2", stroke: "#4A3D6E", text: "#2A1E4A", dash: "" },
+    code: { fill: "#FFFFFF", stroke: "#C5BCD0", text: "#2A1E4A", dash: "" },
+    data: { fill: "#F9F8F4", stroke: "#C5BCD0", text: "#2A1E4A", dash: "2 3" },
+    out: { fill: "#F4F2EC", stroke: "#2A1E4A", text: "#2A1E4A", dash: "" },
+};
+
+function escapeHtml(text) {
+    return String(text)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;");
 }
 
-function plainText(value) {
-    return value.replace(/<[^>]*>/g, " ").replace(/&[a-z]+;/gi, " ")
-        .replace(/\s+/g, " ").trim();
+function escapeAttr(text) {
+    return escapeHtml(text).replaceAll('"', "&quot;");
 }
 
-function sanitizeForPublic(markdown, current) {
-    const { id, locale } = current;
-    const replace = (pattern, replacement) => {
-        if (locale === "zh-TW") {
-            pattern = new RegExp(toTraditional(pattern.source), pattern.flags);
-            replacement = toTraditional(replacement);
-        }
-        return markdown.replace(pattern, replacement);
-    };
-    if (id === "home") {
-        markdown = replace(
-            /\*\*真实账户原图与输出仅存.*?验证。\*\*.*?(?=\n\n## )/s,
-            "公开课程页只包含课程源码、虚构演示资料和经过筛选的教学截图。真实账户采集结果、本地验证日志与私人截图不会复制到 Pages 发布目录；原生自定义 Canvas 仍需在具备扩展管理能力的 App 会话中单独验收。"
-        );
-        markdown = replace(
-            /\| 本人 Outlook 邮件与日历 \|.*\n/,
-            "| 本人 Outlook 邮件与日历 | 个人授权流程仅供本地验收；公开课程页只展示虚构演示资料 |\n"
-        );
-        markdown = replace(
-            /本机实测环境为 macOS、Python 3\.14\.7、Copilot CLI 1\.0\.103；其他系统仍需现场预检。/,
-            "不同系统与工具版本可能有差异，开始前请运行版本预检命令。"
-        );
-        markdown = replace(
-            /\*\*通过条件：\*\* `verification\/capabilities\.json` 中有 `gpt-6-luna`，/,
-            "**通过条件：** 命令输出应确认模型能力包含 `gpt-6-luna`，"
-        );
-        markdown = replace(
-            /`01-execution-record\.png` 是 \*\*真实 JSON 记录渲染后的浏览器截图\*\*.*?不能用运行记录替换。\n/,
-            ""
-        );
-        markdown = replace(
-            /本地 `verification\/` 报告及个人账户截图不会发布。/,
-            "本机验收报告及个人账户截图不会发布。"
-        );
-    }
-    if (id === "lab-01") {
-        markdown = replace(
-            /下面第一张是实际 App 新任务输入框，.*?模型执行记录。\n/,
-            ""
-        );
-        markdown = replace(
-            /App 原生新建会话与模型选择的实机配图仍在待补验收清单中。/,
-            "App 的会话和模型选择界面可能随版本变化，请以当前界面为准。"
-        );
-    }
-    if (id === "lab-02") {
-        markdown = replace(
-            /第一张是课程公共的\*\*真实 App 设置截图\*\*，.*?独立的 SDK 会话证据。\n/,
-            ""
-        );
-    }
-    if (id === "appendix") {
-        markdown = replace(
-            /下图是实际三个独立模型会话和协议验证记录，不是 App 的设置界面。\n|下图是与 Lab 1 复用的同一次真实 App 公共设置截图，不把它当作三个 Agent 的执行证明。\n/g,
-            ""
-        );
-        markdown = replace(
-            /^\*\*虚构资料分支、独立 runtime 真实扩展和本人 Outlook 的选定资料匿名化流程均已运行。.*?\n/m,
-            "**公开演示只使用虚构训练资料；真实账户步骤仅供学员在获授权的本地环境中操作。**\n"
-        );
-        markdown = replace(
-            /^### 本次真实资料验收的具体范围\n[\s\S]*?(?=^## 本附录的最终验收表)/m,
-            "### 真实资料的公开边界\n个人邮箱、日历、账户身份和真实采集结果不包含在公开课程页中。公开流程只展示虚构训练资料；真实账户步骤仅供学员在自己的本地、经授权环境中操作。\n\n"
-        );
-        markdown = replace(
-            /^\*\*检查：\*\* `verification\/canvas-rpc\.json`.*\n/m,
-            "**检查：** 在当前 App 环境中分别确认 Canvas 能力发现、打开、动作调用和关闭；本机运行记录不属于公开课程内容。\n"
-        );
-        markdown = replace(
-            /本次制作过程通过独立 Python SDK 会话显式请求扩展能力，已实际完成官方 scaffold、reload\/list\/inspect、open 和动作验证；证据为 `verification\/canvas-extension\.json`。\n/,
-            "独立 SDK runtime 与 App 原生侧栏是不同验收面；本课程仅提供扩展示例和可复现的本地验证步骤。\n"
-        );
-        markdown = replace(
-            /后续又创建了真实 App 验收会话，确认其中缺少 `extensions_manage` \/ `extensions_reload`，能力查询也没有 `hol-weekboard`。因此该原生会话未安装、未打开自定义 Canvas；macOS 权限已经开启，不应再把原因写成系统权限未授权。见 `verification\/native-ui\.json`。\n/,
-            "如果当前 App 会话没有扩展管理工具或 Canvas 能力，请停止原生验收；不要把普通浏览器预览说成 App 原生侧栏。\n"
-        );
-        markdown = replace(
-            /下图是与 Lab 1 复用的同一次真实 App 公共设置截图，不把它当作三个 Agent 的执行证明。\n/g,
-            ""
-        );
-        markdown = replace(
-            /^## 步骤 9 · 本人 Outlook 实操：这是需要授权的最后一段[\s\S]*$/m,
-            "## 步骤 9 · 可选的本人 Outlook 实操\n\n真实账户实操仅供学员在本地、获授权的环境中进行，不属于公开演示数据。只处理本人明确选定的邮件与日历范围；登录信息、MFA、账户标识和原文不得写入提示词、截图或公开文件。执行模型分析前，先按组织政策核准并脱敏输入；拒绝授权或无法确认资料范围时，停止在虚构演示分支即可。\n\n公开课程页不包含任何真实邮件、日历事件、账户资料、采集结果或本地验收记录。\n"
-        );
-        markdown = replace(
-            /^\| 本人 Outlook 邮件与日历 \|.*$/m,
-            "| 本人 Outlook 邮件与日历 | 仅作为学员本地授权实操流程；公开演示使用虚构数据 | 个人资料不会进入公开页面 |"
-        );
-    }
+function renderDiagram(key, lang) {
+    const spec = DIAGRAMS[key];
+    if (!spec) throw new Error(`Unknown diagram key: ${key}`);
 
-    markdown = replace(
-        /\[verification\/README\.md\]\(verification\/README\.md\)/g,
-        "本地验证报告不属于公开发布内容"
-    );
-    markdown = markdown.replace(/(\]\()([^)\s]*README(?:\.traditional)?\.md)(#[^)]*)?\)/g,
-        (whole, prefix, source, hash = "") => {
-            const resolved = path.posix.normalize(path.posix.join(path.posix.dirname(current.source), source));
-            const target = pages.find(page => page.source === resolved);
-            if (!target) return whole;
-            const anchor = hash.replace("#开始前只准备一次", "#开始前-只准备一次")
-                .replace("#開始前只準備一次", "#開始前-只準備一次");
-            return `${prefix}${pageHref(target, current)}${anchor})`;
+    const w = 186;
+    const h = 62;
+    const gx = 124;
+    const gy = 26;
+    const pad = 18;
+    const maxRows = Math.max(...spec.cols.map(col => col.length));
+    const height = pad * 2 + maxRows * h + (maxRows - 1) * gy + 18;
+    const width = pad * 2 + spec.cols.length * w + (spec.cols.length - 1) * gx;
+
+    const pos = new Map();
+    spec.cols.forEach((col, ci) => {
+        const total = col.length * h + (col.length - 1) * gy;
+        const top = (height - total) / 2;
+        col.forEach((node, ri) => {
+            pos.set(node[0], { x: pad + ci * (w + gx), y: top + ri * (h + gy), node });
         });
+    });
 
-    markdown = markdown.replace(/!\[([^\]]*)\]\((screenshots\/[^)]+)\)/g, (whole, alt, href) => {
-        const filename = path.posix.basename(href);
-        if (id !== "home" && publicShots.get(id)?.has(filename)) {
-            return `![${alt}](${assetPrefix(current)}/${id}/${filename})`;
+    const markerId = `ah-${lang}-${key}`;
+    const parts = [
+        `<svg class="dg" viewBox="0 0 ${width} ${height}" role="img" aria-label="${escapeAttr(key)}" xmlns="http://www.w3.org/2000/svg">`,
+        `<defs><marker id="${markerId}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">`,
+        `<path d="M0 0L10 5L0 10z" fill="#4A3D6E"/></marker></defs>`,
+    ];
+    const labels = [];
+
+    for (const [fromId, toId, twLabel, enLabel] of spec.edges) {
+        const a = pos.get(fromId);
+        const b = pos.get(toId);
+        const label = lang === "tw" ? twLabel : enLabel;
+        let x1;
+        let y1;
+        let x2;
+        let y2;
+        if (a.x === b.x) {
+            x1 = a.x + w / 2;
+            y1 = a.y + h;
+            x2 = b.x + w / 2;
+            y2 = b.y;
+        } else {
+            x1 = a.x + w;
+            y1 = a.y + h / 2;
+            x2 = b.x;
+            y2 = b.y + h / 2;
         }
-        return "";
+        const mx = (x1 + x2) / 2;
+        const my = (y1 + y2) / 2;
+        parts.push(
+            `<path d="M${Math.round(x1)} ${Math.round(y1)} C${Math.round(mx)} ${Math.round(y1)} ${Math.round(mx)} ${Math.round(y2)} ${Math.round(x2 - 2)} ${Math.round(y2)}" fill="none" stroke="#8B82A0" stroke-width="1.4" marker-end="url(#${markerId})"/>`
+        );
+        if (label) {
+            labels.push(`<text x="${Math.round(mx)}" y="${Math.round(my - 7)}" class="el">${escapeHtml(label)}</text>`);
+        }
+    }
+
+    for (const { x, y, node } of pos.values()) {
+        const [, kind, twTitle, twSub, enTitle, enSub] = node;
+        const title = lang === "tw" ? twTitle : enTitle;
+        const sub = lang === "tw" ? twSub : enSub;
+        const st = NODE_STYLE[kind];
+        const dash = st.dash ? ` stroke-dasharray="${st.dash}"` : "";
+        parts.push(`<rect x="${Math.round(x)}" y="${Math.round(y)}" width="${w}" height="${h}" rx="10" fill="${st.fill}" stroke="${st.stroke}" stroke-width="1.3"${dash}/>`);
+        parts.push(`<text x="${Math.round(x + w / 2)}" y="${Math.round(y + 26)}" class="nt" fill="${st.text}">${escapeHtml(title)}</text>`);
+        parts.push(`<text x="${Math.round(x + w / 2)}" y="${Math.round(y + 45)}" class="ns" fill="${st.text}">${escapeHtml(sub)}</text>`);
+    }
+
+    parts.push(...labels, "</svg>");
+    return `<figure class="diagram"><div class="dg-scroll">${parts.join("")}</div></figure>`;
+}
+
+async function renderEdition(rawBody, lang, availableImgs) {
+    const ui = UI[lang];
+
+    // Prefix section/heading IDs and intra-page anchors before injecting SVGs so SVG marker IDs stay exact.
+    let body = rawBody
+        .replace(/id="([^"]+)"/g, (_, id) => `id="${lang}-${id}"`)
+        .replace(/href="#([^"]+)"/g, (_, id) => `href="#${lang}-${id}"`);
+
+    body = body.replace(/<shot n="([^"]+)">([\s\S]*?)<\/shot>/g, (_, name, rawCap) => {
+        const cap = rawCap.trim();
+        const focusName = `${name}-focus.webp`;
+        const fullName = `${name}-full.webp`;
+        const hasFocus = availableImgs.has(focusName);
+        const hasFull = availableImgs.has(fullName);
+        if (!hasFocus && !hasFull) {
+            throw new Error(`Missing screenshot for <shot n="${name}"> in site/img/lab-manual/`);
+        }
+        const mainName = hasFocus ? focusName : fullName;
+        const altText = cap.replace(/<[^>]+>/g, "").trim() || name;
+        const capHtml = cap ? `<figcaption>${cap}</figcaption>` : "";
+        const fullHtml = hasFocus && hasFull
+            ? `<details class="full"><summary>${ui.full}</summary><img src="img/lab-manual/${fullName}" alt="${escapeAttr(altText)}" loading="lazy"></details>`
+            : "";
+        return `<figure class="shot"><img src="img/lab-manual/${mainName}" alt="${escapeAttr(altText)}" loading="lazy">${capHtml}${fullHtml}</figure>`;
     });
-    return markdown;
-}
 
-function addHeadingIds(html) {
-    const toc = [];
-    const seen = new Map();
-    const result = html.replace(/<h([1-6])>([\s\S]*?)<\/h\1>/g, (whole, levelText, inner) => {
-        const level = Number(levelText);
-        const title = plainText(inner);
-        const base = title.toLocaleLowerCase().normalize("NFKC")
-            .replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "") || "section";
-        const count = seen.get(base) || 0;
-        seen.set(base, count + 1);
-        const id = count ? `${base}-${count + 1}` : base;
-        if (level === 2 || level === 3) toc.push({ id, title, level });
-        return `<h${levelText} id="${escapeHtml(id)}">${inner}</h${levelText}>`;
+    const promptMatches = [...body.matchAll(/<prompt k="([^"]+)"><\/prompt>/g)];
+    for (const match of promptMatches) {
+        const key = match[1];
+        const promptPath = path.join(promptsDir, `${key}.${lang}.txt`);
+        const promptText = (await readFile(promptPath, "utf8")).trim();
+        const block =
+            `<div class="code prompt"><div class="head"><span>${ui.prompt}</span>` +
+            `<button type="button" class="copy" data-done="${escapeAttr(ui.done)}" data-failed="${escapeAttr(ui.failed)}">${ui.copy}</button></div>` +
+            `<pre>${escapeHtml(promptText)}</pre></div>`;
+        body = body.replace(match[0], () => block);
+    }
+
+    body = body.replace(/<cmd(?: os="(mac|linux|win)")?>([\s\S]*?)<\/cmd>/g, (_, onlyOs, inner) => {
+        const macMatch = inner.match(/<mac>([\s\S]*?)<\/mac>/);
+        const linuxMatch = inner.match(/<linux>([\s\S]*?)<\/linux>/);
+        const winMatch = inner.match(/<win>([\s\S]*?)<\/win>/);
+        const blocks = [];
+        if (macMatch || linuxMatch || winMatch) {
+            if (macMatch) blocks.push(["mac", "macOS", macMatch[1]]);
+            if (linuxMatch) blocks.push(["linux", "Linux", linuxMatch[1]]);
+            if (winMatch) blocks.push(["win", "Windows PowerShell", winMatch[1]]);
+        } else if (onlyOs === "mac") {
+            blocks.push(["mac", "macOS", inner]);
+        } else if (onlyOs === "linux") {
+            blocks.push(["linux", "Linux", inner]);
+        } else if (onlyOs === "win") {
+            blocks.push(["win", "Windows PowerShell", inner]);
+        } else {
+            blocks.push(["all", "macOS · Linux · Windows", inner]);
+        }
+        return blocks
+            .map(([cls, label, text]) =>
+                `<div class="code cmd os-${cls}"><div class="head"><span>${label}</span>` +
+                `<button type="button" class="copy" data-done="${escapeAttr(ui.done)}" data-failed="${escapeAttr(ui.failed)}">${ui.copy}</button></div>` +
+                `<pre>${escapeHtml(text.replace(/^\r?\n|\r?\n$/g, ""))}</pre></div>`
+            )
+            .join("");
     });
-    return { html: result.replace(/<table>/g, '<div class="table-scroll"><table>')
-        .replace(/<\/table>/g, "</table></div>"), toc };
+
+    body = body.replace(/<out label="([^"]+)">([\s\S]*?)<\/out>/g, (_, label, inner) =>
+        `<div class="code output"><div class="head"><span>${escapeHtml(label)}</span></div>` +
+        `<pre>${escapeHtml(inner.replace(/^\r?\n|\r?\n$/g, ""))}</pre></div>`
+    );
+
+    body = body.replace(/<diagram k="([^"]+)"><\/diagram>/g, (_, key) => renderDiagram(key, lang));
+
+    return body;
 }
 
-function pageHref(page, current) {
-    return path.posix.relative(path.posix.dirname(pagePath(current)), pagePath(page));
+function buildToc(body) {
+    const items = [];
+    for (const match of body.matchAll(/<h([23]) id="([^"]+)"[^>]*>([\s\S]*?)<\/h\1>/g)) {
+        const [, level, id, inner] = match;
+        const text = inner.replace(/<[^>]+>/g, "").trim();
+        items.push(`<li class="l${level}"><a href="#${id}">${escapeHtml(text)}</a></li>`);
+    }
+    return `<ol>${items.join("")}</ol>`;
 }
 
-function pagePath(page) {
-    const prefix = page.locale === "zh-TW" ? "zh-TW/" : "";
-    return `${prefix}${page.id === "home" ? "" : `${page.id}/`}index.html`;
-}
-
-function assetPrefix(page) {
-    return path.posix.relative(path.posix.dirname(pagePath(page)), "assets");
-}
-
-function makeToc(toc, current) {
-    if (!toc.length) return '<aside class="article-toc" aria-label="本页目录"><span class="article-toc-title">本页目录</span><p>首页概览</p></aside>';
-    const links = toc.map(item =>
-        `<a class="article-toc-link level-${item.level}" href="#${encodeURIComponent(item.id)}">${escapeHtml(item.title)}</a>`
-    ).join("");
-    return `<aside class="article-toc" aria-label="本页目录"><div class="article-toc-title">本页目录</div>${links}</aside>`;
-}
-
-function makeSidebar(current) {
-    const links = pages.filter(page => page.locale === current.locale).map((page, index) => {
-        const active = page.id === current.id ? ' aria-current="page"' : "";
-        const number = page.badge || (index === 0 ? "⌂" : String(index).padStart(2, "0"));
-        return `<a class="sidebar-link" href="${pageHref(page, current)}"${active}><span class="nav-number">${number}</span><span>${escapeHtml(page.label)}</span></a>`;
-    }).join("");
-    return `<aside class="sidebar" id="sidebar"><div class="sidebar-title">课程导航</div>${links}<div class="sidebar-note">先看目标，再运行代码；每一步都要核对实际输出。</div></aside>`;
-}
-
-function makePageNav(current) {
-    const localizedPages = pages.filter(page => page.locale === current.locale);
-    const index = localizedPages.findIndex(page => page.id === current.id);
-    const previous = localizedPages[index - 1];
-    const next = localizedPages[index + 1];
-    if (!previous && !next) return "";
-    const left = previous
-        ? `<a class="page-nav-item" href="${pageHref(previous, current)}"><span>上一页</span><strong>${escapeHtml(previous.label)}</strong></a>`
-        : '<span></span>';
-    const right = next
-        ? `<a class="page-nav-item next" href="${pageHref(next, current)}"><span>下一页</span><strong>${escapeHtml(next.label)}</strong></a>`
-        : '<span></span>';
-    return `<nav class="page-nav" aria-label="页面导航">${left}${right}</nav>`;
-}
-
-function renderPage(current, article, toc, searchIndex) {
-    const homeHref = pageHref(pages.find(page => page.id === "home" && page.locale === current.locale), current);
-    const assets = assetPrefix(current);
-    const alternate = pages.find(page => page.id === current.id && page.locale !== current.locale);
-    const breadcrumb = current.id === "home"
-        ? '<span>课程首页</span>'
-        : `<a href="${homeHref}">课程首页</a><span aria-hidden="true">/</span><span>${escapeHtml(current.label)}</span>`;
-    const searchJson = JSON.stringify(searchIndex.filter(page => page.locale === current.locale)
-        .map(page => ({ ...page, href: pageHref(page, current) }))).replaceAll("<", "\\u003c");
-    const shell = `<!doctype html>
-<html lang="${current.locale}" data-theme="light">
+function renderRedirectPage() {
+    return `<!doctype html>
+<html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="${escapeHtml(current.id === "home" ? "GitHub Copilot App Python 动手实验（含 Lab 0 课前准备与选做附录）" : current.label)}">
-<title>${escapeHtml(current.label)} · GitHub Copilot App 动手实验</title>
-<link rel="stylesheet" href="${assets}/site.css">
+<title>Redirecting to GitHub Copilot App Learner Manual…</title>
+<meta http-equiv="refresh" content="0; url=../">
+<script>location.replace("../" + location.search + location.hash);</script>
 </head>
-<body>
-<a class="skip-link" href="#main">跳到正文</a>
-<header class="site-header"><div class="header-inner">
-  <div class="header-left">
-    <button class="menu-toggle" id="menu-toggle" aria-controls="sidebar" aria-expanded="false" aria-label="打开课程导航">☰</button>
-    <a class="brand" href="${homeHref}"><span class="brand-mark">C</span><span><strong class="brand-name">GitHub Copilot App</strong><small class="brand-caption">动手实验 · Python 版</small></span></a>
-  </div>
-  <div class="header-actions">
-    <a class="header-button" href="${pageHref(alternate, current)}" hreflang="${alternate.locale}" aria-label="切换语言">${current.locale === "zh-CN" ? "繁體" : "简体"}</a>
-    <div class="search-shell"><input id="site-search" type="search" placeholder="搜索课程…" aria-label="搜索课程" autocomplete="off"><div class="search-results" id="search-results" role="listbox"></div></div>
-    <button class="header-button" id="theme-toggle" aria-label="切换深色主题" title="切换主题">◐</button>
-  </div>
-</div></header>
-${makeSidebar(current)}
-<div class="sidebar-overlay" id="sidebar-overlay"></div>
-<div class="docs-layout"><div class="content-shell">
-  <main class="main-content" id="main">
-    <nav class="breadcrumbs" aria-label="面包屑">${breadcrumb}</nav>
-    <div class="document-meta"><strong>${current.id === "home" ? "课程导览" : escapeHtml(current.label)}</strong><span>源码与公开演示资料</span></div>
-    <article class="article"><!--ARTICLE--></article>
-    ${makePageNav(current)}
-    <footer class="site-footer">此网站只发布课程源文件、虚构练习数据与筛选后的教学截图。个人账户资料、验证日志和本地环境文件不纳入 Pages。</footer>
-  </main>
-  ${makeToc(toc, current)}
-</div></div>
-<button class="scroll-top" id="scroll-top" aria-label="回到顶部" title="回到顶部">↑</button>
-<script>window.HOL_PAGES=/*SEARCH_INDEX*/[];</script>
-<script src="${assets}/site.js" defer></script>
-</body></html>`;
-    const localized = current.locale === "zh-TW" ? toTraditional(shell) : shell;
-    return localized.replace("<!--ARTICLE-->", () => article)
-        .replace("/*SEARCH_INDEX*/[]", () => searchJson);
+<body><p>Redirecting to <a href="../">GitHub Copilot App Learner Manual</a>…</p></body>
+</html>
+`;
 }
 
 async function ensureSafeOutput() {
-    if (!out.startsWith(`${root}${path.sep}`)) throw new Error("Refusing to clean an output path outside the repository.");
-    await rm(out, { recursive: true, force: true });
-    await mkdir(path.join(out, "assets"), { recursive: true });
+    if (!outDir.startsWith(`${root}${path.sep}`)) {
+        throw new Error("Refusing to clean an output path outside the repository.");
+    }
+    await rm(outDir, { recursive: true, force: true });
+    await mkdir(path.join(outDir, "img", "lab-manual"), { recursive: true });
+    await mkdir(path.join(outDir, "lab-manual"), { recursive: true });
 }
 
 await ensureSafeOutput();
-await copyFile(path.join(root, "site/site.css"), path.join(out, "assets/site.css"));
-await copyFile(path.join(root, "site/site.js"), path.join(out, "assets/site.js"));
-await writeFile(path.join(out, ".nojekyll"), "");
 
-const searchIndex = [];
-const articles = [];
-for (const page of pages) {
-    let markdown = await readFile(path.join(root, page.source), "utf8");
-    markdown = sanitizeForPublic(markdown, page);
-    const rendered = marked.parse(markdown, { gfm: true });
-    const { html, toc } = addHeadingIds(rendered);
-    const title = plainText(html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1] || page.label);
-    const summary = plainText(html).slice(0, 220);
-    searchIndex.push({ id: page.id, locale: page.locale, title, summary, text: plainText(html) });
-    articles.push({ page, html, toc });
-}
+const imgFiles = (await readdir(imgSrcDir)).filter(file => file.endsWith(".webp")).sort();
+const availableImgs = new Set(imgFiles);
+await Promise.all(
+    imgFiles.map(file => copyFile(path.join(imgSrcDir, file), path.join(outDir, "img", "lab-manual", file)))
+);
 
-for (const { page, html, toc } of articles) {
-    const destination = path.join(out, pagePath(page));
-    await mkdir(path.dirname(destination), { recursive: true });
-    await writeFile(destination, renderPage(page, html, toc, searchIndex));
-}
+const [template, twSource, enSource] = await Promise.all([
+    readFile(path.join(manualDir, "template.html"), "utf8"),
+    readFile(path.join(manualDir, "zh-TW.html"), "utf8"),
+    readFile(path.join(manualDir, "en.html"), "utf8"),
+]);
 
-for (const lab of labs) {
-    const targetDir = path.join(out, "assets", lab.id);
-    await mkdir(targetDir, { recursive: true });
-    for (const screenshot of lab.screenshots) {
-        const source = path.join(root, lab.sourceDir, "screenshots", screenshot);
-        await copyFile(source, path.join(targetDir, screenshot));
-    }
-}
+const twBody = await renderEdition(twSource, "tw", availableImgs);
+const enBody = await renderEdition(enSource, "en", availableImgs);
 
-console.log(`Built ${pages.length} static pages in ${path.relative(root, out)}; private and unapproved evidence assets were not copied.`);
+const editions = [
+    `<article class="edition" data-lang="tw" lang="zh-Hant" hidden>${twBody}</article>`,
+    `<article class="edition" data-lang="en" lang="en" hidden>${enBody}</article>`,
+].join("\n");
+
+const tocs = [
+    `<nav class="toc" data-lang="tw" hidden>${buildToc(twBody)}</nav>`,
+    `<nav class="toc" data-lang="en" hidden>${buildToc(enBody)}</nav>`,
+].join("\n");
+
+const indexHtml = template
+    .replace("<!--EDITIONS-->", () => editions)
+    .replace("<!--TOCS-->", () => tocs);
+
+await Promise.all([
+    writeFile(path.join(outDir, "index.html"), indexHtml, "utf8"),
+    writeFile(path.join(outDir, "lab-manual", "index.html"), renderRedirectPage(), "utf8"),
+    writeFile(path.join(outDir, ".nojekyll"), "", "utf8"),
+]);
+
+const kb = Math.round(Buffer.byteLength(indexHtml, "utf8") / 1024);
+console.log(`Built bilingual (zh-TW / en) 3-OS manual at _site/index.html (${kb} KB) with ${imgFiles.length} screenshots.`);

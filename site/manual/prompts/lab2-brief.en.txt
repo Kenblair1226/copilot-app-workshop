@@ -1,0 +1,8 @@
+Only edit files under Lab2/Code. Build a Power BI-style Microsoft FY2025 Finance Observatory for non-finance colleagues.
+Use Python for all business logic with the Python GitHub Copilot SDK.
+Allow only one analysis Agent; do not spawn sub-agents and do not use fleet.
+Use data solely from https://www.microsoft.com/investor/reports/ar25/index.html.
+Reconcile revenue, operating income, net income, operating margin, and the sum of the three reporting segments in Python.
+The model only explains the supplied numbers—no web lookups for extra figures and no investment advice.
+Include Overview, Segments view, fiscal year filter, clickable segment filtering, and Data & Sources tabs.
+Run the app and verify it with Playwright instead of providing mockups only.

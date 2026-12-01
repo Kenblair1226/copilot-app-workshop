@@ -1,0 +1,8 @@
+使用會話級 Canvas 擴充功能，不要安裝到我的全域目錄。
+先呼叫 extensions_manage guide 並閱讀它提供的 extensions.md 與 canvas.d.ts，
+確認目前版本的介面，再檢查 Appendix/Code/canvas-extension/extension.mjs。
+執行 python Appendix/Code/install_canvas.py（不帶參數：它會在 ~/.copilot/session-state 中自動找出正在課程根目錄執行的目前會話）。
+接著呼叫 extensions_reload，使用 list、inspect 檢查擴充功能 hol-weekboard。
+用 list_canvas_capabilities 檢查 hol-weekboard，
+再用 open_canvas 開啟 document_id=weekly-demo、instanceId=weekly-main。
+呼叫 complete 後確認檔案狀態，並重新開啟同一份文件檢查持久化。

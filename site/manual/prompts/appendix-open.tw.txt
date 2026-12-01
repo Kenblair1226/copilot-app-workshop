@@ -1,0 +1,1 @@
+請列出 Appendix/Code/output/plan.json 中 traces 的三個 role、model、mode 與 session_id；然後確認 Appendix/Code/app.py 在 8014 埠號執行（未執行就背景啟動），在 App 內建瀏覽器中開啟 http://127.0.0.1:8014/。不要修改任何檔案。

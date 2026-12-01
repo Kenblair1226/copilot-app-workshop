@@ -1,119 +1,122 @@
-# Lab 1 · 第一份作品：楚河汉界
+# Lab 1 · 楚河漢界：把需求說清楚
 
-[简体中文](README.md) | [繁體中文](README.traditional.md)
+[繁體中文](README.md) | [English](README.en.md) · [線上互動學員手冊](https://kenblair1226.github.io/copilot-app-workshop/#tw-lab1)
 
-**故事：** 工作室下周有一次团队活动。你想准备一个能在浏览器打开的中国象棋游戏，不想先学习一门编程语言。你的第一份需求不是“帮我写代码”，而是“帮同事玩起来，并且能证明规则没有乱来”。
+**情境故事：** 團隊下週要辦交流活動，你想準備一款打開瀏覽器就能玩的中國象棋小遊戲，但不想從零手寫程式碼。你交給 AI 的不是一句模糊的「幫我寫象棋」，而是一份包含**檔案邊界、確定性 Python 規則引擎與 Playwright 真實點擊驗收**的清晰規格。
 
-预计 **35 分钟**。先完成 [Lab 0 课前准备与行前提醒](../README.md#lab-0-课前准备与行前提醒)，激活 Python 环境。**所有命令在课程根目录执行。**
+預計 **35 分鐘**。開始前請先完成 [第 0 章 · 課前準備](../README.md#第-0-章--課前準備與認識-copilot-app)。**以下所有終端機指令皆在課程根目錄執行。**
 
-## 作品和边界
+## 作品範圍與邊界
 
-本实验是双人同屏中国象棋，不是人机对战。支持红方先行、马腿、象眼、过河限制、炮架、将帅照面、不能送将、将死/困毙判负、悔棋和重开。不覆盖正式赛事中的长将、长捉与重复局面裁决。
+- 雙人同屏中國象棋（非 AI 人機對戰），支援紅方先行、拐馬腳、塞象眼、過河限制、炮架、將帥照面、不能送將、將死／困斃判負、悔一步與重新開局。
+- 棋局規則全部寫在 `Lab1/Code/xiangqi.py`；前端 `generated.html` 與少量腳本僅負責渲染與呼叫 Python API（`/api/state`、`/api/select`、`/api/move`、`/api/undo`、`/api/reset`）。
 
-业务规则在 `Code/xiangqi.py`；HTML 页面通过 Python 服务读取棋局。少量浏览器脚本只负责显示和点击，不在页面里另外维护一套走棋规则。
+---
 
-## 步骤 1 · 认识 App：把“聊天”变成“在文件夹里做事”
+## 步驟 1 · 開啟 Autopilot 新會話並送出規格提示詞
 
-1. 在 GitHub Copilot App 的 **Sessions** 旁点击 **+**。
-2. 选择 **Open local folder**，打开课程根目录，而不是只打开一张图片或 README。
-3. 新会话命名为“我的第一盘棋”。确认这是本地文件夹会话。
-4. 认识三个区域：左边找会话，中间描述需求，作品文件保存在本地 `Lab1/Code/`。
+在 Copilot App 左側 **Sessions** 下方點選課程資料夾右側的 **+**，確認設定為 **Autopilot（綠色邊框）**、**GPT-6 Luna · Medium**、`This computer`、`Current checkout`。
 
-**检查：** 你能在文件管理器找到 `Lab1/Code/xiangqi.py`。本实验没有 Git 分支，不要把“新会话”误解为自动备份文件。
+![Autopilot 與 GPT-6 Luna 設定](../site/img/lab-manual/1.1-autopilot-luna-focus.webp)
 
-**配图是官方会话说明网页，已用 Playwright 截取，不是 App 自身的截图。**
-
-![官方说明中的新建会话与模式说明](screenshots/02-app-official-guide.png)
-
-## 步骤 2 · 选择 Autopilot 与 GPT-6 Luna，先讲清验收
-
-在输入框下方选择 **Autopilot**，模型选择 **GPT-6 Luna**；也可先输入 `/autopilot` 切换模式，再检查模型选择器。不要选择 Auto 后直接认为已经使用 Luna。
-
-复制这段需求：
+貼上以下需求提示詞並送出（換行用 `Shift+Enter`，送出按 `Enter`）：
 
 ```text
-我在为非计算机专业同事做一个中国象棋小游戏。
-只修改 Lab1/Code，不要创建子 Agent。
-使用 Python 处理走棋规则，HTML/CSS/少量浏览器脚本展示。
-页面中文，双人同屏，红方先走；点击棋子显示合法落点。
-要支持马腿、象眼、炮架、将帅照面、不能送将、悔棋和重新开始。
-不要先加人机对战、账户系统或数据库。
-请先阅读现有代码，再完成和验证。结果要能通过 Playwright 实际点击。
+我正在為非資訊背景的同事做一個中國象棋小遊戲。
+只修改 Lab1/Code，不要建立子 Agent。
+使用 Python 處理走棋規則，HTML/CSS 與少量瀏覽器腳本負責顯示。
+頁面使用繁體中文，雙人同屏對弈，紅方先行；點選棋子顯示合法落點。
+必須支援拐馬腳、塞象眼、炮架、將帥照面、不能送將、悔棋與重新開局。
+不要先加入 AI 人機對戰、帳號系統或資料庫。
+請先閱讀現有程式碼，再完成修改與驗證，結果必須能通過 Playwright 實際點擊驗收。
 ```
 
-**检查：** 模型选择器显示 Luna，模式显示 Autopilot。Autopilot 是连续执行方式，不是跳过所有权限与安全规则。
+![貼上需求提示詞](../site/img/lab-manual/1.2-prompt-input-focus.webp)
 
-下面第一张是实际 App 新任务输入框，已显示 **Autopilot + GPT-6 Luna**，仅裁掉个人账户侧栏；第二张才是 SDK 的真实生成记录。设置截图不代替模型执行记录。
+## 步驟 2 · 第一次送出時信任課程儲存庫，並檢視報告與 Diff
 
-![真实 App 的 Autopilot 与 Luna 设置](screenshots/native-01-autopilot-luna.png)
+首次在課程目錄執行任務時，App 會跳出 **Trust the … repository?**，確認是你在第 0 章下載的課程儲存庫後選擇 **A. Always trust**（macOS：`⌘+Return`；Linux / Windows：`Ctrl+Enter`）。
 
-![实际生成会话与运行入口](screenshots/01-execution-record.png)
+![信任課程儲存庫對話框](../site/img/lab-manual/1.3-trust-dialog-focus.webp)
 
-## 步骤 3 · 生成 HTML，并打开真正的作品
+任務完成後，先閱讀交付報告，再點選底部 **Changes** 確認所有變更嚴格落在 `Lab1/Code/` 內。
 
-如果按课程参考实现复现，在已激活的终端依次运行：
+| 最終交付報告 | Changes Diff 檢視 |
+|---|---|
+| ![最終交付報告](../site/img/lab-manual/1.5-final-report-focus.webp) | ![Changes Diff](../site/img/lab-manual/1.5-changes-diff-focus.webp) |
 
-```bash
-python Lab1/Code/generate.py
-python Lab1/Code/app.py
-```
+## 步驟 3 · 在 App 內建瀏覽器開啟遊戲（或於終端機手動啟動）
 
-第一条通过 **Python Copilot SDK** 调用 `gpt-6-luna` 的 Autopilot 会话，生成 `Code/generated.html`；程序检查必要元素和本地脚本引用，不让生成结果破坏 Python 规则接口。
-
-第二条启动服务。保持终端开启，在浏览器打开：
+在同一個會話送出以下提示詞，讓 Copilot 在背景啟動伺服器並於右側開啟內建瀏覽器：
 
 ```text
-http://127.0.0.1:8011/generated.html
+請啟動 Lab1/Code/app.py 並保持在背景執行，再用內建瀏覽器開啟 http://127.0.0.1:8011/generated.html。
 ```
 
-**检查：** 看到中文页面、32 个棋子、红方先行。`Code/generation.json` 有真实模型、模式和会话记录。若 SDK 报错，停止修复；不要只看备用的 `/` 页面就声称生成成功。
+![內建瀏覽器開啟象棋遊戲](../site/img/lab-manual/1.6-browser-open-focus.webp)
 
-![Luna 实际生成并运行的象棋页面](screenshots/03-generated-game.png)
+<details>
+<summary>若想在終端機手動執行生成與啟動（macOS / Linux / Windows）</summary>
 
-## 步骤 4 · 验证“能看”之外，还“知道怎么走”
-
-点击最左边红色“兵”（棋盘坐标 `0,6`）。绿色点应只在它正前方的空位 `0,5`，不能向后，也不能还没过河就横走。
-
-坐标是方便讲师复核的标记：横向从左到右 0–8，纵向从上到下 0–9。学员只需要点击棋子。
-
-**检查：** 只有一个合法落点。绿色落点来自 Python，不是随便画出的提示。
-
-![点击红兵后的合法落点](screenshots/04-legal-target.png)
-
-## 步骤 5 · 走出第一步，检查轮到谁
-
-点击绿色落点，红兵向前走一步。看左侧状态，而不只是看棋子位置。
-
-**检查：** 状态变为“黑方走棋 · 已走 1 步”。此时不能接着再走一枚红棋。你可以向 App 反馈：“请证明双方轮流走棋，而不只是棋子能拖动。”
-
-![走棋后的真实状态](screenshots/05-first-move.png)
-
-## 步骤 6 · 用一次悔棋验证状态恢复
-
-点击 **悔一步**，再试一次 **重新开局**。
-
-**检查：** 悔棋后红兵回到原处、红方走棋、步数归零；重开后仍有 32 个棋子。尚未走棋就悔棋，应明确提示“还没有走棋”，而不是默默失败。
-
-![悔棋恢复后的棋局](screenshots/06-undo.png)
-
-## 步骤 7 · 换一个屏幕，完成验收
-
-在浏览器设备模式选择约 390 像素宽的手机，或让 App 用 Playwright 调整视口。确认没有横向滚动条，棋盘与按钮仍可使用。
-
-在第二个终端（同样激活环境）运行：
+**macOS / Linux：**
 
 ```bash
-python -m pytest -q tests/test_labs.py -k "initial_board or rules or horse or cannon or flying or crossed or stalemate"
+.venv/bin/python Lab1/Code/generate.py
+.venv/bin/python Lab1/Code/app.py
 ```
 
-**检查：** 规则测试通过；手机页面不横向溢出。结束后回到启动服务的终端，按 `Ctrl+C` 关闭服务。
+**Windows（PowerShell）：**
 
-![手机宽度下的实测页面](screenshots/07-mobile.png)
+```powershell
+.\.venv\Scripts\python.exe Lab1\Code\generate.py
+.\.venv\Scripts\python.exe Lab1\Code\app.py
+```
 
-## 你学到的不是“按一下就完成”
+啟動後以瀏覽器開啟 `http://127.0.0.1:8011/generated.html`。
 
-自然语言负责说明目标，Python 负责执行规则，Playwright 负责实际点击与截图。模型生成页面以后，仍然需要检查用户能不能完成操作。
+</details>
 
-**交付文件：** `Code/generated.html`、`Code/xiangqi.py`、`Code/app.py`、`Code/generation.json`，以及本目录截图。完整自动复核可在课程根目录运行 `python tools/verify.py`。
+## 步驟 4 · 驗證合法落點、輪流走棋、悔一步與重新開局
 
-**排错：** 地址打不开时先看启动终端；端口被占用时不要关闭不认识的进程；确认没有重复启动自己的实验服务。模型列表没有 Luna 时先修复账号权限。App 原生新建会话与模型选择的实机配图仍在待补验收清单中。
+1. 點選最左側的紅色「兵」：僅在正前方出現 **1 個綠色合法落點**（由 Python 後端 `/api/select` 回傳）。
+2. 點選綠色圓點前進一格：狀態切換為「黑方走棋 · 已走 1 步」，此時紅方棋子無法連續行棋。
+3. 依序點選 **悔一步** 與 **重新開局**，確認步數歸零且 32 顆棋子完整歸位；0 步時按悔棋應明確提示而非靜默失敗。
+
+| 點選紅兵顯示唯一合法落點 | 走第一步後輪到黑方 |
+|---|---|
+| ![紅兵唯一合法落點](../site/img/lab-manual/1.7-legal-target-focus.webp) | ![第一步走棋後狀態](../site/img/lab-manual/1.8-first-move-focus.webp) |
+
+| 悔一步恢復原位 | 重新開局 32 顆棋子歸位 |
+|---|---|
+| ![悔一步後恢復原位](../site/img/lab-manual/1.9a-undo-focus.webp) | ![重新開局](../site/img/lab-manual/1.9b-restart-focus.webp) |
+
+## 步驟 5 · 檢查手機寬度（390×844）
+
+App 內建瀏覽器的 `…` 選單不含裝置模擬器，建議直接在同一個會話中交給 Playwright 量測與截圖：
+
+```text
+請用 Playwright 將 http://127.0.0.1:8011/generated.html 設為 390×844 手機寬度截圖，檢查 document.documentElement.scrollWidth 確認沒有橫向捲動條，並告知棋盤與按鈕是否皆可正常點擊。
+```
+
+![Playwright 390px 手機版檢驗結果](../site/img/lab-manual/1.10c-playwright-390-reply-focus.webp)
+
+> 亦可使用系統 Chrome / Edge 開啟 `http://127.0.0.1:8011/generated.html`，按 `⌘+⌥+I`（macOS）或 `Ctrl+Shift+I` / `F12`（Linux / Windows）開啟 DevTools，再按 `⌘+⇧+M`（macOS）或 `Ctrl+Shift+M`（Linux / Windows）切換至 iPhone 12 Pro（390×844）。
+
+## 步驟 6 · 在終端機執行規則單元測試
+
+#### macOS / Linux
+
+```bash
+.venv/bin/python -m pytest -q Lab1/Code/test_xiangqi.py tests/test_labs.py -k "finished_game or initial_board or rules or horse or cannon or flying or crossed or stalemate"
+```
+
+#### Windows（PowerShell）
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest -q Lab1\Code\test_xiangqi.py tests\test_labs.py -k "finished_game or initial_board or rules or horse or cannon or flying or crossed or stalemate"
+```
+
+**檢查：** 核心象棋規則測試（`tests/test_labs.py` 19 項）與 `Lab1/Code/test_xiangqi.py` 全數通過。
+
+**交付檔案：** `Lab1/Code/generated.html`、`Lab1/Code/xiangqi.py`、`Lab1/Code/app.py`、`Lab1/Code/generation.json`。
+

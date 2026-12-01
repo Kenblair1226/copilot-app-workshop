@@ -1,0 +1,1 @@
+請在背景啟動 Lab1/Code/app.py（埠號 8011），然後在 App 內建瀏覽器中開啟 http://127.0.0.1:8011/generated.html。不要修改任何檔案。

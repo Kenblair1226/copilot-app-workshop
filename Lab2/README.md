@@ -1,125 +1,106 @@
-# Lab 2 · 经营观察室：让一个 Agent 讲清一份财报
+# Lab 2 · 經營觀察室：讓一個 Agent 講清一份財報
 
-[简体中文](README.md) | [繁體中文](README.traditional.md)
+[繁體中文](README.md) | [English](README.en.md) · [線上互動學員手冊](https://kenblair1226.github.io/copilot-app-workshop/#tw-lab2)
 
-**故事：** 团建象棋小游戏上线后，同事又抛出一个业务问题：“微软的业务到底怎么样？”你不想把整份年报复制到聊天窗口，也不想凭模型印象回答。你要做一个像 Power BI 一样易读的经营观察室，让每个数字都能回到原文。
+**情境故事：** 非財務背景的同事問你：「微軟今年的財報到底表現如何？」你不想把整份年報直接丟進聊天室，也不想讓 AI 憑記憶猜數字。你的目標是打造一個 Power BI 風格的**財報經營觀察室**：所有加總、比率與年增率都由 Python 精確對帳，單一受限 Agent 只負責用白話解釋已核對的數字。
 
-预计 **45 分钟**。先完成 [Lab 0 课前准备与行前提醒](../README.md#lab-0-课前准备与行前提醒)。**本 Lab 保留 Power BI 风格界面**，使用 Python Copilot SDK 的**一个 Agent**分析，不使用多 Agent。模型是 **GPT-6 Luna**，模式是 **Autopilot**。
+預計 **45 分鐘**。開始前請先完成 [第 0 章 · 課前準備](../README.md#第-0-章--課前準備與認識-copilot-app)。**以下所有終端機指令皆在課程根目錄執行。**
 
-所有命令在课程根目录执行，先激活 Python 环境。页面只是教学作品，不是 Power BI 服务，也不需要 Power BI 许可证。
+> 本頁面為教學用互動作品，不是官方 Power BI 服務，也不構成投資建議。所有數據取自 [Microsoft Annual Report 2025](https://www.microsoft.com/investor/reports/ar25/index.html)（FY2025 為截至 2025 年 6 月 30 日的會計年度，金額單位為百萬美元；FY2024 分部數字採用 2025 年報中的重述數）。
 
-## 步骤 1 · 先确认“讲的是哪一年、什么口径”
+---
 
-打开指定的 [Microsoft Annual Report 2025](https://www.microsoft.com/investor/reports/ar25/index.html)。
+## 步驟 1 · 開啟新會話、確認 Autopilot 並送出規格提示詞
 
-找到 Financial Highlights、Income Statements 和 Segment Results / Note 19。FY2025 是**截至 2025 年 6 月 30 日的财年**，不是 2025 自然年；表格金额通常为**百万美元**，不要混成美元、亿元或十亿美元。
+在 Copilot App 左側 **Sessions** 下點選課程資料夾旁的 **+** 開啟新會話。確認邊框為綠色 **Autopilot**（若前一會話切換過 Plan，新會話會沿用它，請先切回 Autopilot）與 `Current checkout`。
 
-```bash
-python tools/fetch_sources.py
-python Lab2/Code/finance.py
-```
+![確認為 Autopilot 並貼上 Lab 2 規格](../site/img/lab-manual/2.1b-autopilot-prompt-focus.webp)
 
-第一条从官方页面提取相关表格并保存来源信息，第二条打印 Python 解析结果。已经随课程附带本次实际获取的表格快照，断网时可先查看；如果重新抓取失败，不用假数据覆盖快照。
-
-**检查：** FY2025 营收 `281724`、营业利润 `128528`、净利润 `101832`，单位均为百万美元。2024 分部对比采用本份 2025 年报列示的重述数据。
-
-![Playwright 截取的真实微软年报网页](screenshots/02-official-annual-report.png)
-
-## 步骤 2 · 在 App 规定“一个 Agent 就够了”
-
-新建本地会话，打开课程根目录，选择 **GPT-6 Luna** 与 **Autopilot**。发送：
+貼上並送出：
 
 ```text
-只修改 Lab2/Code。为非财务背景同事制作一个 Power BI 风格的微软 FY2025 财报观察室。
-业务代码统一 Python，使用 Python GitHub Copilot SDK。
-只允许一个分析 Agent；不要创建子 Agent，不使用 fleet。
-数据只来自 https://www.microsoft.com/investor/reports/ar25/index.html。
-用 Python 核对营收、营业利润、净利润、营业利润率与三个业务分部之和。
-模型只解释提供的数据，不自行上网补数字，不给投资建议。
-页面要有经营概览、分部视图、财年筛选、点击分部筛选和数据来源。
-请实际运行并用 Playwright 核对，而不是只给设计图。
+只修改 Lab2/Code。為非財務背景的同事製作一個 Power BI 風格的微軟 FY2025 財報經營觀察室。
+業務邏輯統一使用 Python，並採用 Python GitHub Copilot SDK。
+只允許一個分析 Agent；不要建立子 Agent，不要使用 fleet。
+資料來源嚴格限定為 https://www.microsoft.com/investor/reports/ar25/index.html。
+使用 Python 核對營收、營業利益、淨利、營業利益率，以及三個業務分部之和。
+模型僅負責解釋已提供的核對數據，不得自行上網補數字，也不得提供投資建議。
+頁面須具備經營概覽、業務分部、財年切換、點選分部連動篩選與資料來源頁籤。
+請實際執行並使用 Playwright 完成核對，而非僅提供靜態設計圖。
 ```
 
-**检查：** App 设置正确。这里“用一个 Agent”不是只在界面写一个头像；参考代码通过仅提供完成任务工具、禁止子 Agent 工具来限制分析会话。
+## 步驟 2 · 檢視完成報告與 Changes Diff
 
-第一张是课程公共的**真实 App 设置截图**，与 Lab 1 使用同一次设置拍摄，不宣称是另一个已执行的分析会话；第二张是本 Lab 独立的 SDK 会话证据。
+閱讀 Agent 完成報告，確認 Python 對帳、單一 SDK 會話（`available_tools=["task_complete"]`、`custom_agents=[]`）與 Playwright 驗收皆已通過，並檢視 `Lab2/Code/` 的變更內容。
 
-![真实 App 中的 Autopilot 与 Luna 公共设置](screenshots/native-01-autopilot-luna.png)
+| 完成報告 | Changes Diff |
+|---|---|
+| ![Lab 2 最終交付報告](../site/img/lab-manual/2.2a-final-report-focus.webp) | ![Changes 面板](../site/img/lab-manual/2.2b-changes-all-36-focus.webp) |
 
-![一个分析会话的模型、模式与输出](screenshots/01-execution-record.png)
+<details>
+<summary>若想在終端機手動執行擷取、對帳、單 Agent 分析與伺服器啟動（macOS / Linux / Windows）</summary>
 
-## 步骤 3 · 让 Python 计算，让 Agent 解释
+**macOS / Linux：**
 
 ```bash
-python Lab2/Code/analyze.py
+.venv/bin/python tools/fetch_sources.py
+.venv/bin/python Lab2/Code/finance.py
+.venv/bin/python Lab2/Code/analyze.py
+.venv/bin/python Lab2/Code/app.py
 ```
 
-程序读取官方数据，先在 Python 中计算营业利润率，再给唯一的分析会话提交事实和结构化输出约束。
+**Windows（PowerShell）：**
 
-**检查：** `Code/output/analysis.json` 有恰好三条观察，以及 `trace.model = gpt-6-luna`、`trace.mode = autopilot` 和一个会话 ID。事件中的 `agent_id` 不应出现子 Agent。
-
-模型措辞可以不同；下面两点必须一致：不能把营业利润当成净利润，不能把利润率的变化当成营收增长率。按精确数据算出的同比百分比与官网取整百分比略有差异，不代表数据错误。
-
-![Python 数值核对和单 Agent 实际解释](screenshots/01-execution-record.png)
-
-## 步骤 4 · 打开经营概览，不先堆一整页表格
-
-```bash
-python Lab2/Code/app.py
+```powershell
+.\.venv\Scripts\python.exe tools\fetch_sources.py
+.\.venv\Scripts\python.exe Lab2\Code\finance.py
+.\.venv\Scripts\python.exe Lab2\Code\analyze.py
+.\.venv\Scripts\python.exe Lab2\Code\app.py
 ```
 
-保持终端开启，访问：
+</details>
+
+## 步驟 3 · 在 App 內建瀏覽器開啟經營觀察室
+
+在同一個會話送出以下指令，確認 8013 服務執行並在右側內建瀏覽器開啟頁面：
 
 ```text
-http://127.0.0.1:8013/
+請確認 Lab2/Code/app.py 正在 8013 埠號執行（若未啟動請在背景啟動），再用內建瀏覽器開啟 http://127.0.0.1:8013/。
 ```
 
-看到营收、营业利润、营业利润率和净利润四张卡片，以及三个业务分部条形图和 Agent 观察。先用自己的话向同事解释：“营收是做了多少生意，营业利润是在经营层面剩下多少，利润率是两者的比例。”
+![經營觀察室於 App 內建瀏覽器開啟](../site/img/lab-manual/2.3b-dashboard-focus.webp)
 
-**检查：** 全部业务 / FY2025 下营收 `281,724`，营业利润率约 `45.62%`，净利润 `101,832`。不应出现加载错误。
+## 步驟 4 · 核對四張核心 KPI、分部篩選與 FY2024 切換
 
-![运行中的 Power BI 风格经营概览](screenshots/03-overview.png)
+1. **全部業務 · FY2025**：營收 **$281,724M**（年增 **+14.93%**）· 營業利益 **$128,528M** · 營業利益率 **45.62%** · 淨利 **$101,832M**。
+2. 點選 **Intelligent Cloud**：營收 **$106,265M**（年增 **+21.50%**）· 營業利益 **$44,589M** · 營業利益率 **41.96%**；淨利誠實顯示「未揭露」。右側 Agent 的 3 條觀察屬於全年度固定分析，篩選資料視圖時不會重新呼叫模型。
+3. 維持 Intelligent Cloud 並切至 **FY2024**：營收 **$87,464M** · 營業利益 **$37,813M** · 營業利益率 **43.23%**，不偽造年增率。
 
-## 步骤 5 · 点击一项业务，让数字跟着问题变化
+| 四張核心 KPI（全部業務 · FY2025） | Intelligent Cloud 分部連動篩選 |
+|---|---|
+| ![四張核心 KPI 卡片](../site/img/lab-manual/2.4-four-cards-focus.webp) | ![Intelligent Cloud 篩選](../site/img/lab-manual/2.5-intelligent-cloud-focus.webp) |
 
-点击 **Intelligent Cloud** 条形图。
+| FY2024 財年切換 | 業務分部與資料來源頁籤 |
+|---|---|
+| ![FY2024 數值](../site/img/lab-manual/2.6-fy2024-focus.webp) | ![資料與來源頁籤](../site/img/lab-manual/2.7b-sources-tab-focus.webp) |
 
-**检查：** 营收卡片变为 `106,265`；利润卡片改为该分部营业利润，利润率同步重算。净利润位置不伪造分部净利润，而是明确提示“仅营业利润”口径。
+## 步驟 5 · 檢查「業務分部」與「資料與來源」分頁，並執行對帳測試
 
-右侧 Agent 文字仍是针对 FY2025 全公司的三条观察，页面已注明：**筛选只更新数据视图，不会自动重新调用 Agent**。不能让固定解读看起来像刚刚针对筛选条件重新分析。
+確認 **業務分部** 頁籤列出三大業務分部與重述數據，**資料與來源** 頁籤列出官方 AR25 連結、分部加總核對 JSON 與 SHA-256 雜湊值。接著在終端機執行對帳與單 Agent 軌跡測試：
 
-![真实点击后的云业务筛选](screenshots/04-cloud-filter.png)
-
-## 步骤 6 · 换一个财年，别把两个口径拼在一起
-
-保留 Intelligent Cloud 选择，把右上财年切为 **FY2024**。
-
-**检查：** 云业务营收为 `87,464`。由于本课程没有提供可直接比较的 FY2023 分部同比卡片，FY2024 卡片不会编造同比增长率。
-
-点击 **清除分部筛选** 可以回到全部业务，再切回 FY2025。
-
-![财年与分部的交叉筛选](screenshots/05-year-filter.png)
-
-## 步骤 7 · 切换视图，让同一份数据回答不同问题
-
-点击顶部 **业务分部**。
-
-**检查：** 表中出现三个分部，FY2024 / FY2025 数值和同比一目了然。三项 FY2025 营收相加为 `281,724`。这些是数据视图，不是新增的三个 Agent。
+#### macOS / Linux
 
 ```bash
-python -m pytest -q tests/test_labs.py -k "financial or single_agent"
+.venv/bin/python -m pytest -q tests/test_labs.py -k "financial or single_agent"
 ```
 
-![分部对比视图](screenshots/06-segment-view.png)
+#### Windows（PowerShell）
 
-## 步骤 8 · 最后给来源，而不是只给一句“相信 AI”
+```powershell
+.\.venv\Scripts\python.exe -m pytest -q tests\test_labs.py -k "financial or single_agent"
+```
 
-点击 **数据与来源**，查看原文链接、获取时间和 `sha256`。打开链接回到年报核对；哈希用于识别本次抓取内容，不是对未来网站内容永远不变的保证。
+**檢查：** 終端機輸出 **2 passed**（驗證對帳數值完全吻合，且 `Lab2/Code/output/analysis.json` 的 `trace` 為單一 `gpt-6-luna` 會話、無任何子 Agent）。
 
-**检查：** 来源确实是 Microsoft Annual Report 2025，没有混入旧年报、股价网站或模型自编数字。页面标明非投资建议与非 Power BI 产品。
+**交付檔案：** `Lab2/Code/finance.py`、`Lab2/Code/analyze.py`、`Lab2/Code/output/analysis.json`、`Lab2/Code/data/`、`Lab2/Code/app.py`。
 
-![可回溯的来源视图](screenshots/07-source-view.png)
-
-完成后按 `Ctrl+C` 停止服务。
-
-**交付文件：** `Code/finance.py`、`Code/analyze.py`、`Code/output/analysis.json`、`Code/data/`、网页代码与本目录截图。页面、模型和数据三个环节都要通过，不能只完成一个漂亮界面就算验收。

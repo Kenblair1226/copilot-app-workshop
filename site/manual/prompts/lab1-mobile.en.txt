@@ -1,0 +1,1 @@
+Use Playwright to open http://127.0.0.1:8011/generated.html at a 390x844 viewport, capture a screenshot, and report document.documentElement.scrollWidth. Do not modify any files.

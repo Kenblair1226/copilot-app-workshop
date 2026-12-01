@@ -1,0 +1,1 @@
+Start Lab1/Code/app.py in the background on port 8011, then open http://127.0.0.1:8011/generated.html in the App's built-in Browser. Do not modify any files.

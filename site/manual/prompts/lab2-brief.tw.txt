@@ -1,0 +1,8 @@
+只修改 Lab2/Code。為非財務背景同事製作一個 Power BI 風格的微軟 FY2025 財報觀察室。
+業務程式碼統一使用 Python，並採用 Python GitHub Copilot SDK。
+只允許一個分析 Agent；不要建立子 Agent，不使用 fleet。
+資料只來自 https://www.microsoft.com/investor/reports/ar25/index.html。
+用 Python 核對營收、營業利益、淨利、營業利益率與三個業務分部之和。
+模型只負責解釋已提供的數據，不自行上網補數字，也不提供投資建議。
+頁面要有經營概覽、分部視圖、財年篩選、點擊分部篩選與資料來源。
+請實際執行並用 Playwright 核對，而不是只給設計圖。

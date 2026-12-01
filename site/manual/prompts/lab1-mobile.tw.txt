@@ -1,0 +1,1 @@
+請用 Playwright 以 390×844 視口開啟 http://127.0.0.1:8011/generated.html，截圖並回報 document.documentElement.scrollWidth。不要修改任何檔案。

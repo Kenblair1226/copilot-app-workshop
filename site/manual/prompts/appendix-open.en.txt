@@ -1,0 +1,1 @@
+List the three role, model, mode, and session_id entries from traces in Appendix/Code/output/plan.json; then confirm Appendix/Code/app.py is running on port 8014 (start it in the background if needed) and open http://127.0.0.1:8014/ in the App's built-in Browser. Do not modify any files.

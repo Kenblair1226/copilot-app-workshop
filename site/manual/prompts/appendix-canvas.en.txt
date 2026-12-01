@@ -1,0 +1,8 @@
+Use a session-scoped Canvas extension—do not install it into my global directory.
+First call extensions_manage guide and read the extensions.md and canvas.d.ts it points to,
+confirm the current API surface, then inspect Appendix/Code/canvas-extension/extension.mjs.
+Run python Appendix/Code/install_canvas.py with no arguments (it automatically finds the active session running in this course root under ~/.copilot/session-state).
+Then call extensions_reload, and check hol-weekboard with list and inspect.
+Check hol-weekboard via list_canvas_capabilities,
+and open document_id=weekly-demo with instanceId=weekly-main using open_canvas.
+Call complete to verify file persistence, then reopen the same document to confirm state is retained.

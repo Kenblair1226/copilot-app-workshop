@@ -1,0 +1,603 @@
+<section class="hero">
+  <span class="eyebrow">GitHub Copilot App · 實戰工作坊 · 學員手冊</span>
+  <h1>從 Vibe Coding<br><span class="it">到 Agentic Engineering</span></h1>
+  <p class="lead">兩堂核心動手實作 Lab 加一堂進階選做附錄，依序補齊智能體的核心要素：規格化工作流、受限工具邊界與資料對帳、多 Agent 分工與原生 Canvas 互動。每一步都寫明點選位置、操作原因、完整指令（macOS / Linux / Windows）與驗收標準，並附上真實 GitHub Copilot App 操作介面截圖。</p>
+  <div class="facts">
+    <div><div class="big">80+55</div><div class="lbl">課堂總時長（分鐘）</div><div class="sub">核心 80 分 + 選做 55 分</div></div>
+    <div><div class="big">2+1</div><div class="lbl">動手 Lab 單元</div><div class="sub">Lab 1 · Lab 2 · Appendix</div></div>
+    <div><div class="big">3</div><div class="lbl">作業系統指令</div><div class="sub">右上角切換 macOS / Linux / Windows</div></div>
+    <div><div class="big">2</div><div class="lbl">手冊語言版本</div><div class="sub">繁體中文 · English</div></div>
+  </div>
+</section>
+
+<h2 id="overview">課程總覽</h2>
+<hr class="rule">
+<p><strong>核心觀念：智能體 = 工作流 + 工具 + 資料 + 邊界驗證。</strong>GitHub Copilot App 本身就是這樣運作的，而你在課程後半段也會用 Python GitHub Copilot SDK 親手打造屬於自己的智能體。Lab 1 先學會如何對 Copilot 下達清晰的工程規格並驗收；Lab 2 與 Appendix 則進一步由你設計單一與多 Agent 系統，把「數值計算與規則」交給確定性的 Python 程式碼，把「理解與說明」交給受限的 AI 模型。</p>
+<div class="table wide"><table>
+<thead><tr><th>單元</th><th>建議時長</th><th>學習主軸</th><th>主要運用的 App / SDK 能力</th><th>你的角色</th><th>交付成果</th></tr></thead>
+<tbody>
+<tr><td><b>第 0 章 · 課前準備</b></td><td>課前 15–20 分鐘</td><td>環境與介面暖身</td><td>帳號驗證、Python <code>.venv</code>、Playwright、Sessions、Mode、Customize</td><td>環境設定者</td><td>通過 <code>tools/probe.py</code> 且完成 App 設定</td></tr>
+<tr><td><b>Lab 1 · 楚河漢界</b></td><td>35 分鐘</td><td>工作流與規格驗收</td><td>Sessions、Autopilot、Changes Diff、內建 Browser Canvas</td><td>AI 專案經理</td><td>瀏覽器雙人象棋（<code>:8011</code>）+ Python 規則引擎與測試</td></tr>
+<tr><td><b>Lab 2 · 經營觀察室</b></td><td>45 分鐘</td><td>工具邊界與資料對帳</td><td>單一受限 Python SDK Agent、Canvas 瀏覽器讀取動作</td><td>智能體架構師</td><td>微軟 FY2025 財報分析觀察室（<code>:8013</code>）+ 3 條可回溯觀察</td></tr>
+<tr><td><b>Appendix · 每週工作羅盤（選做）</b></td><td>55 分鐘</td><td>多 Agent 分工與原生 Canvas</td><td>三個獨立 SDK 會話、會話級 Canvas 擴充功能 <code>hol-weekboard</code></td><td>AI 產品負責人</td><td>每週行動清單（<code>:8014</code>）+ App 側欄原生 Canvas 面板</td></tr>
+</tbody></table></div>
+
+<h3 id="how-to-read">如何閱讀這本手冊</h3>
+<ul>
+<li><b>每一步的結構</b>：要做什麼 → <b>為什麼</b>（一兩句核心邏輯） → 可複製的指令或提示詞 → App 操作介面截圖 → <b>檢查</b>（明確的完成標準）。</li>
+<li><b>作業系統切換</b>：右上角可隨時切換 <b>macOS</b>、<b>Linux</b>、<b>Windows</b>，頁面中所有終端機指令與快捷鍵會自動切換為對應系統的語法。</li>
+<li><b>介面截圖與全視窗檢視</b>：每張操作截圖預設顯示重點特寫；點選圖片下方的 <b>「檢視完整視窗」</b> 可展開它在 Copilot App 整體畫面中的位置。帳號名稱與本機會話 ID 均已做隱私遮蔽。</li>
+<li><b>截圖路徑對照說明</b>：操作介面截圖擷取自上游實機工作坊示範環境，圖中若出現資料夾名 <code>gh_app_workshop</code> 或路徑 <code>Lab3</code>／<code>Lab4</code>，在本儲存庫依序對應 <code>copilot-app-workshop</code>、<code>Lab2</code> 與 <code>Appendix</code>；實際操作請直接複製本手冊已更新的提示詞與指令。</li>
+<li><b>提示詞送出快捷鍵</b>：在 Copilot App 輸入框中，換行請按 <kbd>Shift</kbd>+<kbd>Enter</kbd>（macOS 為 <kbd>Shift</kbd>+<kbd>Return</kbd>），直接按 <kbd>Enter</kbd>／<kbd>Return</kbd> 會立即送出。</li>
+</ul>
+<p class="legend">架構圖圖例：深色區塊 = App / Agent 會話 · 淺紫區塊 = 模型或 CLI 底座 · 白色區塊 = 程式碼 · 虛線框 = 資料或學員</p>
+
+<!-- ============================== CHAPTER 0 ============================== -->
+<h2 id="ch0">第 0 章 · 準備環境並認識 Copilot App</h2>
+<hr class="rule">
+<p>這一章帶你一邊把本機工具裝齊，一邊認識 GitHub Copilot App 的核心操作介面。全部完成大約需要 15–20 分鐘，建議在課前完成。準備就緒後，課堂上只需要開啟 Copilot App 與一個終端機視窗即可流暢操作。</p>
+
+<h3 id="s0-1">0.1 確認 GitHub Copilot 授權並認識模型選單</h3>
+<p>先準備一個具備 GitHub Copilot 授權的 GitHub 帳號（個人 Pro／Pro+ 或企業／組織配發席位皆可），並從 <a href="https://gh.io/app">gh.io/app</a> 下載安裝 <b>GitHub Copilot App</b> 並登入。登入後點選左上角 <b>New</b>，點擊輸入框下方的模型按鈕（例如 <code>GPT-6 Luna · Medium</code>），展開 <b>Model</b> 選單。</p>
+<p class="why"><b>為什麼</b>本課程所有 Lab 均統一採用 <b>GPT-6 Luna</b>（<code>gpt-6-luna</code>）。範例程式碼在執行前會主動驗證模型清單；若帳號未啟用該模型，程式會直接停止回報錯誤，而不會靜默替換為其他模型。</p>
+<shot n="0.1-model-menu">模型選單：已勾選 GPT-6 Luna；上方亦可見 Copilot Fusion、Effort 與 Context window 設定。</shot>
+<div class="check"><b>檢查</b>在 Model 清單中看得到並能選取 <b>GPT-6 Luna</b>。</div>
+<div class="note os-linux"><b>Linux 使用者說明</b>若你的 Linux 桌面環境尚未提供原生 GitHub Copilot App 桌面安裝檔，仍可完整安裝下方的 Git、Python、Playwright 與 <b>GitHub Copilot CLI</b>，透過終端機 <code>copilot</code> 互動介面與 Python SDK 跑完所有 Lab 程式碼、測試與瀏覽器驗收。</div>
+<div class="note"><b>多組織帳號與帳單設定</b>如果你的 GitHub 帳號同時隸屬多個啟用 Copilot 的組織，App 或 CLI 可能會提示 <code>Billing setup required</code> 或 <code>usage blocked</code>。請開啟 <a href="https://github.com/settings/copilot/features">github.com/settings/copilot/features</a>，確認 <b>Usage billed to</b> 指向具備有效席位的組織後再試。注意：這裡使用的是 <b>GitHub Copilot App</b>，而非 Microsoft 365 Copilot。</div>
+<aside class="feature"><span class="tag">App 功能</span><h4>模型選單 <span class="it">Model menu</span></h4>
+<ul><li><b>Copilot Fusion</b>：多模型協同路由模式；本課程請保持關閉，以確保單一模型行為一致。</li>
+<li><b>Effort</b>：模型推理深度，本課程統一使用 <code>Medium</code>。調得越高越耗時且消耗更多額度。</li>
+<li><b>Context window</b>：單一會話可容納的上下文長度（圖中為 272K）；接近上限時 App 會自動壓縮較早的對話記錄。</li></ul></aside>
+
+<h3 id="s0-2">0.2 安裝必備工具：Git、Python 3.11+、Copilot CLI</h3>
+<p>開啟終端機（<span class="os-mac">macOS 的「終端機 Terminal」</span><span class="os-linux">Linux 終端機 Bash</span><span class="os-win">Windows 開始選單搜尋 <b>PowerShell</b> 開啟</span>），依下方對應系統的指令安裝必備工具並確認版本。本課程只需 Git、Python 3.11+ 與 GitHub Copilot CLI。</p>
+<p class="why"><b>為什麼</b>Git 用來下載與重置課程儲存庫；Python 3.11+ 負責執行所有 Lab 規則引擎、財報對帳、多 Agent 排程與 Playwright 驗證；Copilot CLI 用來完成 <code>copilot login</code> 身分驗證並支援命令列操作。</p>
+<cmd>
+<mac># 1. 若尚未安裝 Homebrew，先執行下面這行（已安裝可略過）
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+
+# 2. 安裝 Git、Python 3.12 與 GitHub Copilot CLI
+brew install git python@3.12 copilot-cli
+
+# 3. 驗證版本
+git --version && python3 --version && copilot --version</mac>
+<linux># Ubuntu / Debian（若使用 Fedora / RHEL 請改用下方 dnf 指令）
+sudo apt update
+sudo apt install -y git python3 python3-venv python3-pip curl
+
+# 安裝 GitHub Copilot CLI（官方安裝腳本）
+curl -fsSL https://gh.io/copilot-install | bash
+
+# 驗證版本（若剛裝完找不到 copilot，請先重開終端機或執行 source ~/.bashrc）
+git --version && python3 --version && copilot --version</linux>
+<win># 使用 winget 安裝 Git、Python 3.12 與 GitHub Copilot CLI
+winget install -e --id Git.Git
+winget install -e --id Python.Python.3.12
+winget install -e --id GitHub.Copilot
+
+# 裝完後請【關閉並重新開啟一個新的 PowerShell 視窗】再驗證版本
+git --version
+py -3 --version
+copilot --version</win>
+</cmd>
+<details class="more os-linux"><summary>Fedora / RHEL 與其他 Linux 發行版指令</summary>
+<cmd os="linux">sudo dnf install -y git python3 python3-pip curl
+curl -fsSL https://gh.io/copilot-install | bash
+git --version && python3 --version && copilot --version</cmd>
+<p>若系統已裝有 Node.js 22+ 與 npm，也可用 <code>npm install -g @github/copilot</code> 安裝 Copilot CLI。</p></details>
+<details class="more os-win"><summary>Windows：無法使用 winget 或改用官方安裝檔時</summary>
+<p>若公司電腦無法執行 <code>winget</code>，請下載官方安裝程式並在裝完後<b>重新開啟 PowerShell</b>：</p>
+<ul>
+<li><b>Python 3.12</b>：前往 <a href="https://www.python.org/downloads/windows/">python.org/downloads/windows</a> 下載安裝檔，安裝畫面務必勾選 <b>Add python.exe to PATH</b>。</li>
+<li><b>Git</b>：前往 <a href="https://git-scm.com/download/win">git-scm.com/download/win</a> 下載安裝。</li>
+<li><b>GitHub Copilot CLI</b>：在 PowerShell 執行官方腳本 <code>irm https://gh.io/copilot-install.ps1 | iex</code>，或於已安裝 Node.js 22+ 時執行 <code>npm install -g @github/copilot</code>。</li>
+</ul></details>
+<div class="check"><b>檢查</b>三個指令皆正常印出版本號（Python 為 <code>3.11</code> 以上，例如 <code>3.12.x</code> 或 <code>3.13.x</code>）。</div>
+
+<h3 id="s0-3">0.3 下載本課程儲存庫</h3>
+<p>在家目錄下建立一個純英文、不含空白字元的資料夾（例如 <code>workshop</code>），把課程儲存庫 <code>Kenblair1226/copilot-app-workshop</code> 複製下來並切換進根目錄。</p>
+<p class="why"><b>為什麼</b>固定放在純英文、無空白字元的路徑下，能避免 Python 虛擬環境、Playwright 與跨平台腳本因為中文路徑或空白字元產生相容性問題。</p>
+<cmd>
+<mac>mkdir -p ~/workshop
+cd ~/workshop
+git clone https://github.com/Kenblair1226/copilot-app-workshop.git
+cd copilot-app-workshop
+ls</mac>
+<linux>mkdir -p ~/workshop
+cd ~/workshop
+git clone https://github.com/Kenblair1226/copilot-app-workshop.git
+cd copilot-app-workshop
+ls</linux>
+<win>New-Item -ItemType Directory -Force "$HOME\workshop" | Out-Null
+Set-Location "$HOME\workshop"
+git clone https://github.com/Kenblair1226/copilot-app-workshop.git
+Set-Location copilot-app-workshop
+Get-ChildItem</win>
+</cmd>
+<div class="table"><table><thead><tr><th>資料夾 / 檔案</th><th>用途說明</th></tr></thead><tbody>
+<tr><td><code>Lab1/</code>、<code>Lab2/</code>、<code>Appendix/</code></td><td>各單元的繁／英 README 與 <code>Code/</code> 實作程式碼</td></tr>
+<tr><td><code>tools/</code></td><td>共用 Python 工具（<code>agent.py</code> 受限 SDK 包裝、<code>web.py</code> 本機伺服器、<code>probe.py</code> 模型能力預檢、<code>fetch_sources.py</code> 財報抓取）</td></tr>
+<tr><td><code>tests/test_labs.py</code></td><td>涵蓋 Lab 1 象棋規則、Lab 2 財報對帳、Appendix 多 Agent 與 Canvas 安裝器的 48 項自動化測試</td></tr>
+<tr><td><code>requirements.txt</code></td><td>固定版本之 Python 依賴清單（<code>github-copilot-sdk</code>、<code>playwright</code>、<code>pytest</code>、<code>beautifulsoup4</code>）</td></tr>
+</tbody></table></div>
+<div class="check"><b>檢查</b>目錄列表包含 <code>Lab1</code>、<code>Lab2</code>、<code>Appendix</code>、<code>tools</code>、<code>tests</code> 與 <code>requirements.txt</code>。若先前已下載過，在課程根目錄執行 <code>git pull</code> 更新至最新版。</div>
+
+<h3 id="s0-4">0.4 建立 Python 虛擬環境並安裝依賴與 Playwright 瀏覽器</h3>
+<p>在課程根目錄（<code>copilot-app-workshop</code>）建立專案專屬的 <code>.venv</code> 虛擬環境，安裝 <code>requirements.txt</code> 與 Playwright 的 Chromium 瀏覽器。</p>
+<p class="why"><b>為什麼</b>獨立的 <code>.venv</code> 能讓課程使用的 <code>github-copilot-sdk==1.0.22</code> 與 <code>playwright==1.64.0</code> 不會干擾電腦原本的 Python 環境；而 Playwright Chromium 是各 Lab 自動化點擊驗收的必要引擎。</p>
+<cmd>
+<mac>python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+python -m playwright install chromium</mac>
+<linux>python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+python -m playwright install chromium
+# Linux 無頭環境若缺少系統共享函式庫，請一併補齊（需要 sudo）
+python -m playwright install-deps chromium</linux>
+<win>py -3 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install --upgrade pip
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m playwright install chromium</win>
+</cmd>
+<div class="note os-win"><b>Windows 啟動虛擬環境提示</b>上述指令直接呼叫 <code>.\.venv\Scripts\python.exe</code>，即使公司電腦的 PowerShell 執行原則（ExecutionPolicy）禁止執行 <code>Activate.ps1</code> 也能順利完成安裝。若想在終端機直接輸入 <code>python</code>，可先執行 <code>.\.venv\Scripts\Activate.ps1</code>（被阻擋時改用 <code>Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</code>，或持續直接呼叫 <code>.\.venv\Scripts\python.exe</code>）。</div>
+<details class="more"><summary>網路受限環境：自訂 PyPI 鏡像或代理</summary>
+<p>若因公司網路環境需要指定套件鏡像，可在 <code>pip install</code> 後面加上 <code>-i &lt;鏡像網址&gt;</code>；所有課程指令皆使用標準 PyPI 套件名稱與版本，無需任何私有套件。</p></details>
+<div class="check"><b>檢查</b>所有套件安裝完成且 <code>playwright install chromium</code> 順利結束，沒有出現紅字錯誤。</div>
+
+<h3 id="s0-5">0.5 登入 Copilot CLI 並執行環境自檢</h3>
+<p>接著登入 Copilot CLI，並執行課程內建的 <code>tools/probe.py</code> 確認 Python SDK 能正常列出可用模型且包含 <code>gpt-6-luna</code>。</p>
+<p class="why"><b>為什麼</b>Copilot App 能聊天，不代表本機 Python 程式已取得 Copilot SDK 的登入憑證。Lab 1–2 與 Appendix 的自動化腳本都透過 Python SDK 呼叫模型，先跑過 <code>probe.py</code> 就能把授權與連線問題一次排除。</p>
+<cmd>
+<mac>copilot login
+.venv/bin/python tools/probe.py</mac>
+<linux>copilot login
+.venv/bin/python tools/probe.py</linux>
+<win>copilot login
+.\.venv\Scripts\python.exe tools\probe.py</win>
+</cmd>
+<p>成功執行後，終端機會寫入本機報告並印出可用模型清單：</p>
+<out label="預期輸出範例">.../copilot-app-workshop/verification/capabilities.json
+[..., 'gpt-6-luna', ...]</out>
+<div class="check"><b>檢查</b>輸出的模型陣列中包含 <code>'gpt-6-luna'</code>，且程式以正常狀態結束（無授權錯誤）。</div>
+
+<div class="table wide"><table><thead><tr><th>常見錯誤訊息</th><th>常見原因</th><th>處理方式</th></tr></thead><tbody>
+<tr><td><code>Not authenticated. Please authenticate first.</code></td><td>Copilot CLI 尚未登入，或登入的帳號沒有 Copilot 席位</td><td>重新執行 <code>copilot login</code>，確認使用與 0.1 相同且具授權的 GitHub 帳號登入，再重跑 <code>tools/probe.py</code></td></tr>
+<tr><td><code>ensurepip is not available</code>（Linux）</td><td>Ubuntu / Debian 尚未安裝 <code>python3-venv</code></td><td>執行 <code>sudo apt install -y python3-venv</code>，刪除殘留的 <code>.venv</code> 後重新建立</td></tr>
+<tr><td><code>Host system is missing dependencies to run browsers</code>（Linux）</td><td>缺少 Chromium 執行期系統函式庫（如 <code>libnss3</code>、<code>libgbm1</code>）</td><td>執行 <code>.venv/bin/python -m playwright install-deps chromium</code></td></tr>
+<tr><td><code>.\.venv\Scripts\python.exe : 無法辨識…</code> 或 <code>py : 無法辨識…</code>（Windows）</td><td>剛用 <code>winget</code> 裝完 Python 但還沒重開 PowerShell，或 <code>.venv</code> 建立失敗</td><td>關閉後新開一個 PowerShell 視窗，先確認 <code>py -3 --version</code> 正常，再刪掉殘留的 <code>.venv</code> 重新建立</td></tr>
+<tr><td><code>無法載入檔案 …\Activate.ps1，因為這個系統上已停用指令碼執行</code>（Windows）</td><td>PowerShell 執行原則擋下啟用腳本</td><td>直接呼叫 <code>.\.venv\Scripts\python.exe</code> 執行所有指令即可，不必修改組織原則</td></tr>
+<tr><td><code>SDK protocol version mismatch</code></td><td><code>COPILOT_CLI_PATH</code> 被指向過新或過舊的全域 CLI</td><td>取消環境變數 <code>COPILOT_CLI_PATH</code>，讓 <code>tools/agent.py</code> 自動使用與 SDK 匹配的內建執行期</td></tr>
+<tr><td><code>cd: no such file or directory: 。。</code></td><td>輸入法停在中文模式，打出了全形句號</td><td>切換回英文輸入法後再輸入 <code>cd ..</code>（兩個半形句點）</td></tr>
+</tbody></table></div>
+
+<aside class="feature"><span class="tag">CLI · SDK 功能</span><h4>Copilot CLI 與 Python SDK <span class="it">CLI &amp; SDK</span></h4>
+<ul><li>Python 的 <code>github-copilot-sdk</code> 會透過標準輸入輸出（stdio）驅動 Copilot 執行期。課程的 <code>tools/agent.py</code> 預設採用 SDK 匹配的執行期（首次執行自動準備），因此電腦上全域 <code>copilot</code> 升級也不會破壞協定相容性，同時直接沿用 <code>copilot login</code> 的登入狀態。</li>
+<li>Copilot App 與 CLI 共用 <code>~/.copilot</code> 目錄（Windows 為 <code>%USERPROFILE%\.copilot</code>）：會話記錄存放在 <code>session-state/</code>，自訂擴充功能與 Skills 也共用此處。</li>
+<li><code>tools/agent.py</code> 刻意把 SDK 會話的可用工具鎖定為僅剩 <code>task_complete</code>，禁止瀏覽網頁、讀寫檔案或衍生子 Agent，確保模型只負責解釋與產出結構化 JSON。</li></ul></aside>
+
+<h3 id="s0-6">0.6 在 Copilot App 中加入課程資料夾</h3>
+<p>開啟 GitHub Copilot App，在左側欄 <b>Sessions</b> 標題旁點選 <b>+</b>，選擇 <b>Add local folder or repository</b>，選取你在 0.3 下載的 <code>copilot-app-workshop</code> 資料夾並按下 <b>Open</b>。</p>
+<p class="why"><b>為什麼</b>Copilot App 只會存取你明確加入的本地資料夾。把課程根目錄加進 Sessions 後，Agent 才能同時閱讀 <code>Lab1</code>、<code>Lab2</code>、<code>Appendix</code>、<code>tools</code> 與 <code>tests</code> 的完整上下文。</p>
+<shot n="0.6a-plus-menu">點選 Sessions 旁的 <b>+</b> 選單，可見四個選項：Chat、Add from GitHub、Add from URL、Add local folder or repository。</shot>
+<shot n="0.6b-sessions-list">加入成功後，課程資料夾會出現在左側 <b>Sessions</b> 列表下方（而非 Projects）。</shot>
+<shot n="0.6c-new-session">點選資料夾右側的 <b>+</b> 開啟 New session，輸入框下方會出現資料夾、Run on 與 Where to work 三項設定。</shot>
+<aside class="feature"><span class="tag">App 功能</span><h4>Sessions 與左上角 New 的差別 <span class="it">where sessions live</span></h4>
+<ul><li><b>Sessions 下的資料夾 +</b>：建立綁定在課程目錄的專案會話，Agent 可以讀寫程式碼並執行本機指令。<b>本課程每一個 Lab 都要從這裡按 + 開新會話。</b></li>
+<li><b>左上角 New</b>：只會開啟未掛載任何資料夾的空白對話（Chat），Agent 看不到課程檔案。</li>
+<li><b>Projects</b>：選用的多工作空間管理分組，本課程不需要設定。</li></ul></aside>
+
+<h3 id="s0-7">0.7 設定模式、工具權限與工作位置</h3>
+<p>在 New session 畫面中，依序檢查並調整輸入框下方的四個核心控制項。</p>
+<h4>1. 模式（Mode）</h4>
+<p>點擊輸入框左下方的模式按鈕（預設多為 <code>Interactive</code>），可切換三種工作模式，且輸入框邊框顏色會隨之改變：<b>Interactive</b>（灰色）、<b>Plan</b>（藍色）、<b>Autopilot</b>（綠色）。快捷鍵為 <span class="os-mac"><kbd>⌘</kbd>+<kbd>⇧</kbd>+<kbd>M</kbd></span><span class="os-linux"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd></span><span class="os-win"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd></span>。</p>
+<shot n="0.7a-mode-menu">Mode 選單：Interactive（逐步協作）、Plan（先規劃再執行）、Autopilot（端對端自主執行），最下方為 Tool permissions。</shot>
+<shot n="0.7a-plan-blue-border">切換至 Plan 模式後邊框呈藍色，提示文字改為「Plan a task…」。</shot>
+<shot n="0.7a-autopilot-green-border">切換至 Autopilot 模式後邊框呈綠色，提示文字改為「Delegate a task…」。</shot>
+
+<h4>2. 工具權限（Tool permissions）</h4>
+<p>在同一個模式選單底部點選 <b>Tool permissions</b>，選取 <b>Approve all</b>。</p>
+<p class="why"><b>為什麼</b>Autopilot 模式會連續讀檔、修改程式碼、啟動本機伺服器並執行 Playwright 驗證。若權限維持在 <code>Always ask</code>，命令會不斷卡住等待批准或直接遭拒，無法流暢完成全自動流程。</p>
+<shot n="0.7b-tool-permissions">Tool permissions 提供三級權限：Always ask、Assisted、Approve all。</shot>
+<div class="warn"><b>安全提醒</b><code>Approve all</code> 會允許 Agent 自動執行終端機指令。請僅在本課程工作坊資料夾與受控練習資料中使用，日常開發涉及敏感或正式環境時請切回 <code>Assisted</code> 或 <code>Always ask</code>。</div>
+
+<h4>3. 資料夾、Run on 與 Where to work</h4>
+<shot n="0.7c1-folder-dropdown">資料夾下拉選單：確認勾選的是本課程目錄（<code>copilot-app-workshop</code>）。</shot>
+<shot n="0.7c2-run-on-dropdown">Run on：請保持 <b>This computer</b>（Cloud 模式會跑在遠端沙盒，無法存取本機虛擬環境與 localhost 瀏覽器）。</shot>
+<shot n="0.7c3-where-to-work-default">Where to work：預設通常為 <b>New worktree</b>，請點擊並手動切換為 <b>Current checkout</b>。</shot>
+<shot n="0.7c3b-current-checkout">完成設定後的狀態列：課程資料夾 · <code>This computer</code> · <code>Current checkout</code>。</shot>
+<p class="why"><b>為什麼</b><code>New worktree</code> 會替每個會話另開一份獨立工作複本，導致你在本機終端機裡看不到剛剛改好的檔案或 <code>.venv</code>；切換為 <b>Current checkout</b> 才能直接在同一個目錄中即時開發、測試與驗收。</p>
+
+<aside class="feature"><span class="tag">App 功能</span><h4>三種模式與「模式記憶」 <span class="it">modes</span></h4>
+<ul><li><b>Interactive</b>：每一步停下來討論，適合探索未定案的方向。</li>
+<li><b>Plan</b>：先研究程式碼並撰寫 <code>plan.md</code>，在你審閱批准前不會更動任何檔案。</li>
+<li><b>Autopilot</b>：當需求規格、修改範圍與驗收條件都很明確時，連續執行到交付為止（本課程 Lab 1、Lab 2、Appendix 均採用此模式）。</li>
+<li><b>模式記憶特性</b>：每次開新會話時，App 會自動沿用上一個會話最後使用的模式。送出任務前，請務必看一眼輸入框邊框是否為綠色（Autopilot）。</li></ul></aside>
+
+<h3 id="s0-8">0.8 認識 Customize 擴充中心（先瀏覽、不必安裝）</h3>
+<p>點擊左側選單的 <b>Customize</b>，切換檢視 <b>Browse</b> 與 <b>Installed</b> 兩個分頁，了解 App 內建與可擴充的能力類型。</p>
+<shot n="0.7d-customize">Customize · Browse：依 Plan、Build、Review、Test 等分類瀏覽可安裝的擴充與 Skills。</shot>
+<shot n="0.7d-customize-installed">Customize · Installed：檢視目前已啟用的 Plugins、Extensions、Canvas（內建 Editor、Browser、Terminal）與 Skills。</shot>
+<aside class="feature"><span class="tag">App 功能</span><h4>Customize 的五類擴充能力 <span class="it">customize</span></h4>
+<div class="table"><table><thead><tr><th>類型</th><th>說明</th><th>在本課程的使用</th></tr></thead><tbody>
+<tr><td><b>Skills</b></td><td>可重複使用的任務操作指南，Agent 會依情境自動載入</td><td>Appendix 使用內建 <code>/create-canvas</code> Skill</td></tr>
+<tr><td><b>Plugins</b></td><td>將多組 Skills、Agent 或 MCP 打包成套件</td><td>課後可自行探索</td></tr>
+<tr><td><b>Canvas</b></td><td>App 右側互動面板；內建 Editor、Browser、Terminal</td><td>Lab 1、Lab 2 用 Browser；Appendix 新增自訂 Canvas</td></tr>
+<tr><td><b>Extensions</b></td><td>為 App 註冊新工具與自訂 Canvas 面板</td><td>Appendix 安裝會話級 <code>hol-weekboard</code> 擴充</td></tr>
+<tr><td><b>MCP</b></td><td>將外部資料源或服務工具接入模型</td><td>本課程不使用外部 MCP</td></tr></tbody></table></div></aside>
+
+<h3 id="s0-9">0.9 第 0 章完成檢查表</h3>
+<div class="done-list"><span class="eyebrow">第 0 章完成標準</span><ul>
+<li>GitHub Copilot App 模型選單中可選取 <b>GPT-6 Luna</b>（Effort: Medium）</li>
+<li>已安裝 Git、Python 3.11+、Copilot CLI，並下載 <code>Kenblair1226/copilot-app-workshop</code></li>
+<li><code>.venv</code>、<code>requirements.txt</code> 與 Playwright Chromium 安裝完成</li>
+<li><code>copilot login</code> 與 <code>tools/probe.py</code> 執行通過，模型清單包含 <code>gpt-6-luna</code></li>
+<li>Copilot App 的 Sessions 已加入課程資料夾，且設定為 <b>This computer · Current checkout · Approve all</b></li>
+</ul></div>
+<p>在 Lab 1 第一次送出任務時，App 會跳出「信任儲存庫」確認視窗，操作方式請見步驟 1.3。</p>
+
+<!-- ============================== LAB 1 ============================== -->
+<h2 id="lab1">Lab 1 · 楚河漢界：把需求說清楚</h2>
+<hr class="rule">
+<p><b>情境故事：</b>團隊下週要辦交流活動，你想做一款能在瀏覽器打開就能玩的中國象棋小遊戲，但不想從零手寫程式碼。你交給 AI 的不該是一句模糊的「幫我寫象棋」，而是一份包含<b>範圍邊界、確定性規則引擎與自動點擊驗收</b>的清晰規格。</p>
+<div class="table"><table><tbody>
+<tr><th>學習重點</th><td>將需求寫成「目標 + 邊界約束 + 驗證方式 + 停止條件」；閱讀 Agent 報告與 diff；在 App 內建瀏覽器實測作品</td></tr>
+<tr><th>建議模式</th><td>Autopilot · GPT-6 Luna · Medium</td></tr>
+<tr><th>預計時長</th><td><b>35 分鐘</b>（Agent 實跑約 8–10 分鐘 + 互動與測試驗收約 10–15 分鐘）</td></tr>
+<tr><th>交付成果</th><td>本機瀏覽器雙人中國象棋（<code>http://127.0.0.1:8011/generated.html</code>）+ Python 規則引擎 + 規則單元測試</td></tr>
+</tbody></table></div>
+
+<h3 id="lab1-arch">邏輯架構與程式碼架構</h3>
+<diagram k="lab1-logic"></diagram>
+<p><b>邏輯架構：</b>你只需定義規格與驗收標準；Autopilot 會話自動閱讀現有程式碼、調整頁面與補齊測試，再用 Playwright 真實點擊棋盤確認可玩。所有棋規運算都鎖定在 Python 後端，前端只負責渲染與點擊事件。</p>
+<diagram k="lab1-code"></diagram>
+<p><b>程式碼架構：</b><code>Lab1/Code/generate.py</code> 透過 <code>tools/agent.py</code> 呼叫 GPT-6 Luna 產出頁面外殼 <code>generated.html</code>；<code>app.py</code> 搭配 <code>tools/web.py</code> 在 <code>127.0.0.1:8011</code> 提供網頁與 <code>/api/state</code>、<code>/api/select</code>、<code>/api/move</code>、<code>/api/undo</code>、<code>/api/reset</code> 介面；每個棋子的合法落點皆由 <code>xiangqi.Game</code> 計算。</p>
+
+<h3 id="s1-1">1.1 從課程資料夾開啟 Autopilot 新會話</h3>
+<p>在左側 <b>Sessions</b> 下點擊課程資料夾右側的 <b>+</b>。確認模式為 <b>Autopilot</b>（綠色邊框）、模型為 <b>GPT-6 Luna · Medium</b>，下方狀態列顯示課程資料夾 · <code>This computer</code> · <code>Current checkout</code>。</p>
+<p class="why"><b>為什麼</b>這項任務的需求與檔案範圍非常明確，非常適合由 Autopilot 一口氣讀完程式碼、實作並驗證，你將心力集中在審核結果與互動測試。</p>
+<shot n="1.1-autopilot-luna">送出前的確認畫面：Autopilot（綠色邊框）、GPT-6 Luna · Medium 與三項工作位置設定。</shot>
+
+<h3 id="s1-2">1.2 貼上需求提示詞並送出</h3>
+<prompt k="lab1-brief"></prompt>
+<p class="why"><b>為什麼</b>這段提示詞刻意把「只改 <code>Lab1/Code</code>、不要建立子 Agent、不要加 AI 對戰與帳號系統、規則寫在 Python、必須通過 Playwright 點擊驗收」說清楚，防止模型過度發散或把規則偷寫成容易出錯的前端腳本。</p>
+<shot n="1.2-prompt-input">貼上需求後的輸入框。輸入多行內容用 <kbd>Shift</kbd>+<kbd>Enter</kbd> 換行，直接按 <kbd>Enter</kbd> 送出。</shot>
+
+<h3 id="s1-3">1.3 第一次送出：信任課程儲存庫</h3>
+<p>第一次在這個資料夾啟動任務時，App 會跳出安全提示 <b>Trust the … repository?</b>。確認對象是你在第 0 章親自下載的課程儲存庫後，選擇 <b>A. Always trust …</b>（快捷鍵 <span class="os-mac"><kbd>⌘</kbd>+<kbd>Return</kbd></span><span class="os-linux"><kbd>Ctrl</kbd>+<kbd>Enter</kbd></span><span class="os-win"><kbd>Ctrl</kbd>+<kbd>Enter</kbd></span>）。</p>
+<p class="why"><b>為什麼</b>專案內可能包含自動化設定、擴充或腳本；唯有信任該儲存庫後，Agent 才能執行終端機指令與測試。若選 Skip，Autopilot 的命令將會被阻擋。</p>
+<shot n="1.3-trust-dialog">儲存庫信任對話框：選擇 A. Always trust 允許在該課程目錄內執行工具與指令。</shot>
+<aside class="feature"><span class="tag">App 功能</span><h4>儲存庫信任 vs. 工具權限 <span class="it">two separate gates</span></h4>
+<ul><li><b>儲存庫信任（Repository trust）</b>：控制這個資料夾中的專案設定、hooks 與擴充能否執行，依個別儲存庫記憶。</li>
+<li><b>工具權限（Tool permissions）</b>：控制 Agent 呼叫終端機或檔案工具時要不要逐次詢問。</li>
+<li>兩者彼此獨立：只對你確認過來源的程式碼儲存庫選擇信任。</li></ul></aside>
+
+<h3 id="s1-4">1.4 觀察 Autopilot 的執行過程</h3>
+<p>執行期間，對話區會將每次讀檔、搜尋、執行 Python 測試與 Playwright 驗證折疊成工具呼叫列，點開就能查看完整指令與輸出。頂部可看到 <b>Commit (N)</b> 未提交計數，底部則有 <b>Changes</b> 與 <b>Background</b> 面板按鈕。</p>
+<shot n="1.4-tool-calls-posthoc">展開後的工具呼叫記錄：包含閱讀 <code>web.py</code>／<code>generated.html</code>、執行 Python 與查詢 Canvas 能力。</shot>
+<aside class="feature"><span class="tag">App 功能</span><h4>會話操作介面 <span class="it">session view</span></h4>
+<ul><li><b>工具呼叫群組</b>：清楚追蹤 Agent 到底讀了哪些檔案、執行了哪條指令，不再是黑箱。</li>
+<li><b>中途補充或糾偏</b>：Agent 執行中也能直接在輸入框補充指示，不必硬性中斷。</li>
+<li><b>Changes / Background</b>：分別檢視未提交的檔案 diff，以及仍在背景運作的本機伺服器程序。</li>
+<li><b>Commit (N)</b>：顯示目前有幾個已修改檔案；本課程不需要提交 commit，僅供檢視。</li></ul></aside>
+
+<h3 id="s1-5">1.5 閱讀交付報告並檢查 Changes Diff</h3>
+<p>任務完成後，先閱讀 Agent 的交付摘要，確認它說明了修改內容、Playwright 驗證結果與測試通過數量。接著點擊底部 <b>Changes</b> 開啟差異檢視，確認所有變更都嚴格落在 <code>Lab1/Code/</code> 內。</p>
+<p class="why"><b>為什麼</b>「AI 回報已完成」不等於「符合工程要求」。親自檢視 diff 是你作為專案經理的第一道品質把關。</p>
+<shot n="1.5-final-report">最終交付報告：列出已保留 Python 規則引擎、新增規則測試與 Playwright 端到端點擊驗證結果。</shot>
+<shot n="1.5-changes-diff">Changes 面板：確認更動範圍只限於 <code>Lab1/Code</code> 內的預期檔案（如 <code>generated.html</code>、<code>index.html</code>、<code>test_xiangqi.py</code>）。</shot>
+
+<h3 id="s1-6">1.6 在 App 內建瀏覽器開啟象棋遊戲</h3>
+<p>在同一個會話中貼上以下指令，請 Copilot 在背景啟動伺服器並開啟右側內建瀏覽器：</p>
+<prompt k="lab1-open"></prompt>
+<p class="why"><b>為什麼</b>不用手動切去終端機跑指令或另開外部視窗，直接利用 App 的內建 Browser Canvas 就能同畫面互動驗收。</p>
+<shot n="1.6-browser-open">Copilot App 右側開啟內建瀏覽器分頁，載入 <code>http://127.0.0.1:8011/generated.html</code>。</shot>
+<shot n="1.6b-board-status">棋盤狀態列顯示「紅方走棋 · 已走 0 步」。</shot>
+<aside class="feature"><span class="tag">App 功能</span><h4>內建瀏覽器 = Browser Canvas <span class="it">in-app browser</span></h4>
+<ul><li>Agent 透過 Canvas 工具直接開啟頁面（工具列會顯示 <code>Opened canvas Browser</code>），必要時也可讀取頁面內容進行自檢。</li>
+<li>頂部的 <b>Shared</b> 代表目前分頁內容與 Agent 共享；<b>Pick &amp; Polish</b> 則能點選畫面元素請 Agent 做局部微調。</li>
+<li>內建瀏覽器的 <code>…</code> 選單僅提供 Find in page、Zoom、Hard reload 等基本功能，<b>不包含手機裝置模擬器</b>（請見 1.10）。</li>
+<li>按 <span class="os-mac"><kbd>⌘</kbd>+<kbd>−</kbd></span><span class="os-linux"><kbd>Ctrl</kbd>+<kbd>−</kbd></span><span class="os-win"><kbd>Ctrl</kbd>+<kbd>−</kbd></span> 會縮放整個 App 視窗，按 <span class="os-mac"><kbd>⌘</kbd>+<kbd>0</kbd></span><span class="os-linux"><kbd>Ctrl</kbd>+<kbd>0</kbd></span><span class="os-win"><kbd>Ctrl</kbd>+<kbd>0</kbd></span> 可恢復預設比例。</li></ul></aside>
+
+<h3 id="s1-7">1.7 點選最左邊的紅「兵」查看合法落點</h3>
+<p>在右側棋盤畫面中，點選最左側的紅色「兵」。</p>
+<p class="why"><b>為什麼</b>未過河的兵只能往前一格，不能橫走或後退，是最直觀能驗證規則引擎是否真的生效的測試點。</p>
+<shot n="1.7-legal-target">只出現唯一一個綠色合法落點，位在紅兵正前方一格。</shot>
+<div class="check"><b>檢查</b>僅出現 1 個綠色圓點。此合法落點是向 Python 後端 <code>/api/select</code> 查詢而來，而非前端寫死的假互動。</div>
+
+<h3 id="s1-8">1.8 走第一步，確認輪流機制</h3>
+<p>點選綠色圓點讓紅兵前進一格。</p>
+<shot n="1.8-first-move">紅兵前進一步，狀態切換為「黑方走棋 · 已走 1 步」。</shot>
+<div class="check"><b>檢查</b>此時點擊其他紅方棋子無法走子，必須輪到黑方行棋。</div>
+
+<h3 id="s1-9">1.9 測試「悔一步」與「重新開局」</h3>
+<p>先點擊左側的 <b>悔一步</b>，確認棋盤退回初始狀態；再點擊 <b>重新開局</b>，確認完整 32 顆棋子歸位。</p>
+<shot n="1.9a-undo">點選「悔一步」後，紅兵退回原位，狀態回到「紅方走棋 · 已走 0 步」。</shot>
+<shot n="1.9b-restart">點選「重新開局」後，棋盤恢復 32 顆完整開局陣容。</shot>
+<div class="check"><b>檢查</b>在尚未走任何一步時再次點擊「悔一步」，介面應顯示清楚提示，而不是靜默無反應或報錯崩潰。</div>
+
+<h3 id="s1-10">1.10 檢查手機螢幕寬度（390×844）</h3>
+<p>同事可能會直接用手機打開遊戲，因此要驗證在 390px 窄螢幕下棋盤與按鈕不破版、沒有水平捲動條。由於 App 內建瀏覽器沒有裝置寬度切換，提供以下兩種做法：</p>
+<h4>方法 A（推薦）：請 Copilot 用 Playwright 截圖並量測寬度</h4>
+<prompt k="lab1-mobile"></prompt>
+<shot n="1.10c-playwright-390-reply">Agent 回覆實測數據：視口 <code>390×844</code>，<code>document.documentElement.scrollWidth</code> 為 <code>390</code>（無橫向溢出）。</shot>
+<shot n="1.10d-mobile-artifact">手機版截圖會存放在會話的 Artifacts 中，點開即可檢查實際排版。</shot>
+<h4>方法 B：在系統 Chrome / Edge 開發者工具中檢視</h4>
+<ol>
+<li>在外部瀏覽器開啟 <code>http://127.0.0.1:8011/generated.html</code>。</li>
+<li>按下 <span class="os-mac"><kbd>⌘</kbd>+<kbd>⌥</kbd>+<kbd>I</kbd></span><span class="os-linux"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>I</kbd>（或 <kbd>F12</kbd>）</span><span class="os-win"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>I</kbd>（或 <kbd>F12</kbd>）</span> 開啟開發者工具。</li>
+<li>按下 <span class="os-mac"><kbd>⌘</kbd>+<kbd>⇧</kbd>+<kbd>M</kbd></span><span class="os-linux"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd></span><span class="os-win"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd></span> 切換至裝置模式，選擇 <b>iPhone 12 Pro</b>（390×844）。</li>
+<li>上下滑動確認沒有底部水平捲動條，且所有棋子與按鈕都好點擊。</li>
+</ol>
+<shot n="1.10a-browser-menu-no-viewport">App 內建瀏覽器的 <code>…</code> 選單不含裝置模擬功能，因此手機排版建議交由 Playwright 或系統瀏覽器檢視。</shot>
+
+<h3 id="s1-11">1.11 在終端機執行規則單元測試</h3>
+<p>回到終端機（確認位於課程根目錄 <code>copilot-app-workshop</code>），執行象棋規則自動化測試套件：</p>
+<cmd>
+<mac>.venv/bin/python -m pytest -q Lab1/Code/test_xiangqi.py tests/test_labs.py -k "finished_game or initial_board or rules or horse or cannon or flying or crossed or stalemate"</mac>
+<linux>.venv/bin/python -m pytest -q Lab1/Code/test_xiangqi.py tests/test_labs.py -k "finished_game or initial_board or rules or horse or cannon or flying or crossed or stalemate"</linux>
+<win>.\.venv\Scripts\python.exe -m pytest -q Lab1\Code\test_xiangqi.py tests\test_labs.py -k "finished_game or initial_board or rules or horse or cannon or flying or crossed or stalemate"</win>
+</cmd>
+<p class="why"><b>為什麼</b>手動點幾下只能測到皮毛；自動化測試一次驗證拐馬腳、塞象眼、炮架隔山打牛、王不見王（將帥照面）、送將禁止、過河兵橫走與困斃判負等全部規則。</p>
+<div class="check"><b>檢查</b>所有象棋規則測試全數通過（課程核心 <code>tests/test_labs.py</code> 規則測試共 <b>19 passed</b>，加上 <code>Lab1/Code/test_xiangqi.py</code> 皆為綠色通過）。</div>
+<div class="done-list"><span class="eyebrow">Lab 1 完成標準</span><ul>
+<li>點選紅兵只出現 1 個合法落點；雙方輪流對弈、悔一步與重新開局行為正確</li>
+<li>390px 手機寬度下 <code>scrollWidth</code> 為 390，無橫向破版</li>
+<li>終端機規則單元測試全數通過</li>
+<li>所有程式碼異動僅限於 <code>Lab1/Code</code> 目錄</li>
+</ul></div>
+<div class="note"><b>排障小提醒</b>若 <code>127.0.0.1:8011</code> 打不開，請點選會話底部的 <b>Background</b> 確認 8011 埠號服務仍在執行，或請 Copilot 重新啟動 <code>Lab1/Code/app.py</code>。</div>
+
+<!-- ============================== LAB 2 ============================== -->
+<h2 id="lab2">Lab 2 · 經營觀察室：讓一個 Agent 講清一份財報</h2>
+<hr class="rule">
+<p><b>情境故事：</b>非財務背景的同事問你：「微軟今年的財報到底表現如何？」你既不想把整份年報貼進聊天室碰運氣，也不想讓 AI 憑記憶編造數字。你的目標是打造一個 Power BI 風格的<b>財報經營觀察室</b>：所有加總、比率與年增率都由 Python 精確對帳，單一受限 Agent 只負責用白話解釋已核對的數字。</p>
+<div class="table"><table><tbody>
+<tr><th>學習重點</th><td>把「確定性計算」交給 Python、把「白話解讀」交給 Agent；用「只開放 <code>task_complete</code> 工具」建立安全邊界；所有數據可回溯至官方來源與 SHA-256 雜湊</td></tr>
+<tr><th>建議模式</th><td>Autopilot · GPT-6 Luna · 單一分析 Agent（禁止子 Agent）</td></tr>
+<tr><th>預計時長</th><td><b>45 分鐘</b>（Agent 實跑約 4–6 分鐘 + 數據核對與分部互動驗收約 15–20 分鐘）</td></tr>
+<tr><th>交付成果</th><td>微軟 FY2025 經營觀察室（<code>http://127.0.0.1:8013/</code>）+ 3 條有完整對帳佐證的財報觀察</td></tr>
+</tbody></table></div>
+
+<h3 id="lab2-arch">邏輯架構與程式碼架構</h3>
+<diagram k="lab2-logic"></diagram>
+<p><b>邏輯架構：</b>數據嚴格限定來自微軟 2025 官方年報（AR25）；Python 負責解析表格並驗算「三大業務分部之和 = 合併總數」；唯一一個分析 Agent 只能閱讀 Python 傳入的 JSON 結果並撰寫 3 條白話觀察，不允許上網查數、也不給投資建議。</p>
+<diagram k="lab2-code"></diagram>
+<p><b>程式碼架構：</b><code>tools/fetch_sources.py</code> 擷取年報表格並寫入 SHA-256 雜湊；<code>Lab2/Code/finance.py</code> 以 <code>dataset()</code> 對帳、以 <code>view()</code> 計算任意財年與分部篩選後的指標；<code>analyze.py</code> 建立單一受限的 SDK 會話並輸出 <code>output/analysis.json</code>（附完整 <code>trace</code> 證明無子 Agent）；<code>app.py</code> 在 8013 埠號提供 <code>/api/data</code> 與 <code>/api/analysis</code>。</p>
+
+<h3 id="s2-1">2.1 開啟新會話、確認 Autopilot 模式並送出需求</h3>
+<p>從左側 <b>Sessions</b> 課程資料夾旁的 <b>+</b> 開一個新會話。確認邊框為綠色 <b>Autopilot</b>（如果你先前切換過 Plan 或 Interactive 模式，新會話會沿用上次模式，請先切回 Autopilot），接著貼上以下提示詞並送出：</p>
+<shot n="2.1a-new-session-default-plan">提醒：若前一個會話曾使用 Plan 模式（藍色邊框），新會話會沿用它——送出 Lab 2 任務前請務必確認已切回 Autopilot（綠色邊框）。</shot>
+<prompt k="lab2-brief"></prompt>
+<p class="why"><b>為什麼</b>所謂「單一分析 Agent」不只是頁面上只顯示一張卡片：在 <code>Lab2/Code/analyze.py</code> 中，SDK 會話的 <code>available_tools</code> 被嚴格限定為 <code>["task_complete"]</code>，且 <code>custom_agents=[]</code>，從執行期層級根除衍生子 Agent、上網補數或讀取任意檔案的可能。</p>
+<shot n="2.1b-autopilot-prompt">在 Autopilot（綠色邊框）與 Current checkout 狀態下送出財報觀察室需求（本儲存庫請使用上方已更新為 <code>Lab2/Code</code> 的提示詞）。</shot>
+
+<h3 id="s2-2">2.2 閱讀交付報告與 Changes 變更</h3>
+<p>待 Agent 執行完成，閱讀報告確認 Python 對帳項目、單一 SDK 會話記錄與 Playwright 檢查全數通過，並點開 <b>Changes</b> 檢視變更。</p>
+<shot n="2.2a-final-report">交付報告：確認已由 Python 核對營收、營業利益、淨利、營業利益率及 FY2025/FY2024 分部總和，且僅使用單一 SDK 會話。</shot>
+<shot n="2.2b-changes-all-36">Changes 面板會顯示整個 <code>Current checkout</code> 工作目錄目前累積的所有未提交異動（包含先前 Lab 1 的檔案），核對時聚焦在 <code>Lab2/Code/</code> 即可。</shot>
+<aside class="feature"><span class="tag">CLI · SDK 功能</span><h4>為什麼要由 Python 算、Agent 講？ <span class="it">separation of duties</span></h4>
+<ul><li>大型語言模型擅長統整與白話表達，但在跨表加減、百分比與重述數核對上容易出現幻覺。</li>
+<li>在 <code>Lab2/Code/analyze.py</code> 中，所有財報數值與分部加總都先經過 <code>finance.py</code> 精確驗算，再以結構化 JSON 餵給模型，且以 <code>response_schema</code> 強制輸出固定結構。</li>
+<li>每次執行結果會連同 <code>trace.events</code> 存進 <code>output/analysis.json</code>，測試會檢查所有事件的 <code>agent_id</code> 均為 <code>None</code>，以證明沒有偷開子 Agent。</li></ul></aside>
+
+<h3 id="s2-3">2.3 在內建瀏覽器開啟經營觀察室</h3>
+<p>在同一個會話中送出以下提示詞，啟動 8013 伺服器並在右側內建瀏覽器開啟頁面：</p>
+<prompt k="lab2-open"></prompt>
+<shot n="2.3a-canvas-tool-rows">工具呼叫軌跡：<code>List canvas capabilities Browser</code> → 確認／啟動 8013 服務 → <code>Opened canvas Browser</code> → <code>Invoke canvas action Read page</code> 自檢。</shot>
+<shot n="2.3b-dashboard">經營觀察室在 Copilot App 右側內建瀏覽器中完整呈現。</shot>
+<aside class="feature"><span class="tag">App 功能</span><h4>Canvas 工具動作 <span class="it">canvas actions</span></h4>
+<ul><li><b>List canvas capabilities</b>：查詢某個 Canvas（此處為內建 Browser）支援哪些操作。</li>
+<li><b>Opened canvas / Invoke canvas action</b>：在側欄開啟面板並呼叫其動作（例如 <code>Read page</code> 讀回畫面文字進行自我核對）。</li>
+<li>選做單元 Appendix 也會用這套一模一樣的 Canvas 協定，將你自己的「每週行動清單」裝進 App 側欄。</li></ul></aside>
+
+<h3 id="s2-4">2.4 核對四張核心 KPI 卡片</h3>
+<p>先在預設的「全部業務 · FY2025」視角（單位：百萬美元）逐一核對四張 KPI 卡片：</p>
+<shot n="2.4-four-cards">四張核心卡片：營收 <b>$281,724M</b>（年增 <b>+14.93%</b>）· 營業利益 <b>$128,528M</b> · 營業利益率 <b>45.62%</b> · 淨利 <b>$101,832M</b>。</shot>
+<p class="why"><b>為什麼</b>對非財務同事來說，最常混淆的是營收、營業利益與淨利三者的差別，以及「微軟 FY2025 是截至 2025 年 6 月 30 日的會計年度，並非自然年」。核對過數字後，試著用自己的話說一遍。</p>
+
+<h3 id="s2-5">2.5 點選 Intelligent Cloud 驗證連動篩選</h3>
+<p>在頁面上點擊 <b>Intelligent Cloud</b> 業務分部，觀察上方 KPI 卡片的即時變化。</p>
+<shot n="2.5-intelligent-cloud">篩選 Intelligent Cloud 後：營收 <b>$106,265M</b>（年增 <b>+21.50%</b>）· 營業利益 <b>$44,589M</b> · 營業利益率 <b>41.96%</b>；淨利卡片明確標示「未揭露」。</shot>
+<div class="check"><b>檢查</b>微軟年報並未揭露各業務分部的單獨淨利，因此卡片誠實顯示「未揭露」而不編造；右側由 Agent 產出的 3 條觀察屬於全年度固定分析，篩選資料視圖時不會重新呼叫模型。</div>
+
+<h3 id="s2-6">2.6 切換財年至 FY2024</h3>
+<p>維持 <b>Intelligent Cloud</b> 篩選，將上方財年切換為 <b>FY2024</b>。</p>
+<shot n="2.6-fy2024">Intelligent Cloud · FY2024：營收 <b>$87,464M</b> · 營業利益 <b>$37,813M</b> · 營業利益率 <b>43.23%</b>，且因資料表僅含兩年而正確隱藏 YoY 年增率。</shot>
+<div class="note"><b>已知小提醒</b>切換到 FY2024 時，部分版本頁面副標題仍保留「FY2025 截至 2025 年 6 月 30 日」，實際數據請以 KPI 卡片與圖表為準。</div>
+
+<h3 id="s2-7">2.7 檢視分部視圖與資料來源，並執行對帳測試</h3>
+<p>依序點開頁面的 <b>業務分部</b> 與 <b>資料與來源</b> 分頁，確認三大分部重述數據、分部總和對帳結果，以及官方年報 URL、擷取時間與 SHA-256 雜湊值。</p>
+<shot n="2.7a-segments-tab">業務分部頁籤：清楚比較三大業務分部的營收、營業利益與營業利益率（FY2024 分部數字採用 2025 年報中的重述數）。</shot>
+<shot n="2.7b-sources-tab">資料與來源頁籤：列出微軟 2025 年報原始連結、各財年分部總和核對 JSON，以及來源快照雜湊值。</shot>
+<p>最後在終端機執行財報對帳與單一 Agent 軌跡測試：</p>
+<cmd>
+<mac>.venv/bin/python -m pytest -q tests/test_labs.py -k "financial or single_agent"</mac>
+<linux>.venv/bin/python -m pytest -q tests/test_labs.py -k "financial or single_agent"</linux>
+<win>.\.venv\Scripts\python.exe -m pytest -q tests\test_labs.py -k "financial or single_agent"</win>
+</cmd>
+<div class="check"><b>檢查</b>終端機回報 <b>2 passed</b>（驗證對帳數值精確無誤，且 <code>Lab2/Code/output/analysis.json</code> 的 <code>trace</code> 來自 <code>gpt-6-luna</code> 單一會話、無任何子 Agent）。</div>
+<div class="done-list"><span class="eyebrow">Lab 2 完成標準</span><ul>
+<li>FY2025 全部業務、Intelligent Cloud 篩選與 FY2024 數值皆與上方完全一致</li>
+<li>分部淨利誠實顯示「未揭露」，FY2024 不偽造年增率</li>
+<li>「資料與來源」包含年報網址、分部總和對帳與 SHA-256 雜湊；頁面明確註明非投資建議、非官方 Power BI 產品</li>
+<li>對帳與單 Agent 測試 2 項全數通過</li>
+</ul></div>
+
+<!-- ============================== APPENDIX LAB ============================== -->
+<h2 id="lab-appendix">Appendix（選做）· 每週工作羅盤：三個 Agent 與 Canvas</h2>
+<hr class="rule">
+<p><b>情境故事：</b>星期一早上信箱裡塞滿待辦請求，行事曆又排滿會議。你希望打造一位助理，把郵件與行程整合成一份<b>附原文證據、絕不撞會、可勾選保存</b>的每週行動清單，並直接嵌入 Copilot App 右側成為專屬工作面板。課堂上全程使用明確標註的<b>虛構訓練資料</b>，不會碰觸你的真實信箱。</p>
+<div class="table"><table><tbody>
+<tr><th>學習重點</th><td>三個獨立 SDK Agent 平行＋串聯分工；用 Python 嚴格校驗 AI 證據與時段排程；透過會話級擴充將作品升級為 App 原生 Canvas</td></tr>
+<tr><th>建議模式</th><td>Autopilot · GPT-6 Luna · 三個獨立 SDK 會話</td></tr>
+<tr><th>預計時長</th><td><b>55 分鐘</b>（選做進階單元：Agent 執行約 10 分鐘 + 網頁與原生 Canvas 驗收約 15–20 分鐘）</td></tr>
+<tr><th>交付成果</th><td>每週行動清單網頁（<code>http://127.0.0.1:8014/</code>）+ App 右側原生 <code>hol-weekboard</code> Canvas 面板</td></tr>
+</tbody></table></div>
+
+<h3 id="appendix-arch">邏輯架構與程式碼架構</h3>
+<diagram k="appendix-logic"></diagram>
+<p><b>邏輯架構：</b>「郵件整理員」與「行事曆觀察員」分別在兩個互相隔離的 SDK 會話中並行執行；「每週規劃員」是第三個獨立會話，只負責為任務排定建議順序，不允許捏造新任務。所有原文引用驗證、截止日期檢查與避開撞會的空檔排程，全部由 Python 程式碼強制把關。</p>
+<diagram k="appendix-code"></diagram>
+<p><b>程式碼架構：</b><code>Appendix/Code/collect_demo.py</code> 以 Playwright 讀取虛構訓練頁；<code>plan.py</code> 啟動三個獨立會話並執行證據與日期校驗，<code>schedule.py</code> 處理本週邊界、時區、DST 與會議衝突；結果存於 <code>output/plan.json</code> 並由 <code>store.py</code> 原子寫入。網頁 <code>app.py</code>（8014）與 App 原生 Canvas（<code>extension.mjs</code> → <code>bridge.py</code>）共享同一份資料檔，由 <code>install_canvas.py</code> 僅安裝至目前會話。</p>
+
+<h3 id="sa-1">A.1 開啟 Autopilot 新會話並送出需求</h3>
+<p>從左側 <b>Sessions</b> 課程資料夾旁的 <b>+</b> 開啟新會話，確認為綠色 <b>Autopilot</b> 模式，貼上以下提示詞並送出：</p>
+<prompt k="appendix-brief"></prompt>
+<p class="why"><b>為什麼</b>當 AI 開始接觸電子郵件與行事曆時，安全邊界比功能更關鍵：提示詞明確禁止發信、刪信、回覆與建立會議，並宣告郵件正文屬於「不可信資料（Untrusted Data）」，防止提示詞注入（Prompt Injection）。</p>
+<shot n="a.1a-autopilot-prompt">在 Autopilot 模式送出每週工作羅盤規格（本儲存庫請使用上方已更新為 <code>Appendix/Code</code> 的提示詞）。</shot>
+<shot n="a.1b-final-report">交付報告：確認已跑完三個獨立 SDK 會話、驗證郵件原文證據與截止日期、保留 Canvas 擴充程式碼並通過回歸測試。</shot>
+<shot n="a.1c-three-agents-segment">展開工具呼叫群組：可見在虛構資料上依序驅動三個 Copilot SDK Agent。</shot>
+<aside class="feature"><span class="tag">CLI · SDK 功能</span><h4>真正的三個獨立會話 <span class="it">multi-agent isolation</span></h4>
+<ul><li><code>Appendix/Code/plan.py</code> 使用 <code>asyncio.gather()</code> 同時啟動 <code>mail-triage</code> 與 <code>calendar-reader</code> 兩個 SDK 會話，兩者返回並通過 Python 校驗後，才啟動第三個會話 <code>weekly-planner</code>。</li>
+<li>三個會話各自擁有獨立的 <code>session_id</code>，彼此看不到對方的對話歷史，是真正的上下文隔離分工，而不是同一個對話換三次角色名稱。</li>
+<li>Python 會在模型回傳後強制檢查：<code>evidence</code> 必須逐字出現在原郵件正文、<code>deadline</code> 日期必須在原文找得到、規劃員不得漏掉或憑空新增任務。</li></ul></aside>
+
+<h3 id="sa-2">A.2 確認三個會話軌跡，並在瀏覽器開啟看板</h3>
+<p>在同一個會話送出以下指令，核對三個 Agent 的真實執行軌跡，並開啟 <code>127.0.0.1:8014</code> 看板：</p>
+<prompt k="appendix-open"></prompt>
+<shot n="a.2a-traces-reply">回覆列出三筆 trace：<code>mail-triage</code>、<code>calendar-reader</code>、<code>weekly-planner</code>，模型皆為 <code>gpt-6-luna</code>、模式為 <code>autopilot</code>，且三個 <code>session_id</code> 互不相同。</shot>
+<shot n="a.2b-board-fictional-badge">看板右上角清楚標示「虛構練習資料 · 非真實信箱」，中央列出三張 Agent 卡片與 0 / 3 本週行動清單（示範時鐘固定於 2026-10-19 09:00 Asia/Shanghai）。</shot>
+
+<h3 id="sa-3">A.3 檢視郵件證據，勾選待辦並重新整理驗證持久化</h3>
+<p>點擊第一項待辦下方的 <b>查看來源 mail-102</b> 展開原始郵件，接著勾選這項待辦，再點擊瀏覽器的重新整理按鈕。</p>
+<p class="why"><b>為什麼</b>原文證據讓你一秒判斷 AI 是否有斷章取義；重新整理後勾選狀態仍然保留，證明完成狀態已透過 <code>store.py</code> 安全持久化至 <code>output/plan.json</code>，而非暫存在網頁記憶體中。</p>
+<shot n="a.3a-source-mail-102">展開來源郵件 <code>mail-102</code> 原文，核對截止時間與預估工時完全符合郵件內容。</shot>
+<shot n="a.3b-1of3-after-reload">重新整理頁面後仍顯示 <b>1 / 3 已完成</b>，且建議時段明確標註「未寫入 Outlook」。</shot>
+
+<h3 id="sa-4">A.4 將看板安裝進 App 側欄（會話級原生 Canvas）</h3>
+<p>在同一個會話的輸入框先輸入 <code>/create-canvas</code>（App 會自動跳出內建 Skill 建議），按空白鍵再按 <kbd>Shift</kbd>+<kbd>Enter</kbd> 換行，接著貼上下方提示詞並送出：</p>
+<shot n="a.4a-create-canvas-suggest">輸入 <code>/create-canvas</code> 時出現的內建 Skill 提示，可引導 Agent 依照當前 App 介面版本建立與驗證 Canvas 擴充。</shot>
+<prompt k="appendix-canvas"></prompt>
+<p class="why"><b>為什麼</b>我們刻意只把擴充安裝到「目前會話」的 <code>~/.copilot/session-state/&lt;session-id&gt;/extensions/hol-weekboard</code>，而不放進全域目錄；關掉這個工作坊會話後，它不會污染你日後的工作環境。且 <code>install_canvas.py</code> 具備自動偵測機制，不需手抄會話 UUID。</p>
+<shot n="a.4b-install-canvas-output">執行 <code>install_canvas.py</code> 成功自動辨識目前本地會話，並將 <code>hol-weekboard</code> 寫入該會話專屬的 <code>extensions/</code> 目錄。</shot>
+<shot n="a.4c-canvas-final-report">交付報告：確認擴充安裝於會話級、<code>list/inspect</code> 為 ready、以 <code>instanceId=weekly-main</code> 開啟 <code>document_id=weekly-demo</code> 並完成持久化驗證。</shot>
+<shot n="a.4d-canvas-tab-weekboard">App 右側出現原生的「每週行動清單」Canvas 分頁，與 8014 網頁即時共享同一份 <code>plan.json</code> 狀態。</shot>
+<details class="more"><summary>若需在終端機手動執行安裝腳本（macOS / Linux / Windows）</summary>
+<p>一般情況下 Copilot 會在會話內自動執行，若想自行從終端機測試 <code>install_canvas.py</code>，請先確認只有一個指向課程根目錄的本地 App 會話正在運作，再執行：</p>
+<cmd>
+<mac>.venv/bin/python Appendix/Code/install_canvas.py</mac>
+<linux>.venv/bin/python Appendix/Code/install_canvas.py</linux>
+<win>.\.venv\Scripts\python.exe Appendix\Code\install_canvas.py</win>
+</cmd>
+<p>若同時開啟了多個課程會話，腳本會基於安全考量主動中止；此時可關掉其他多餘會話，或加上 <code>--session-id &lt;UUID&gt;</code> 明確指定。</p></details>
+<aside class="feature"><span class="tag">App 功能</span><h4>會話級 Canvas 擴充 <span class="it">session-scoped extensions</span></h4>
+<ul><li><code>/create-canvas</code> 是 Copilot App 內建 Skill，會先讀最新版的 <code>extensions.md</code> 與 <code>canvas.d.ts</code> 避免呼叫舊 API。</li>
+<li>所有業務邏輯與檔案持久化仍保留在 Python（<code>bridge.py</code> + <code>store.py</code>）；<code>extension.mjs</code> 只負責向 App 註冊 Canvas 與轉發動作。</li>
+<li>注意區分兩個參數：<code>weekly-main</code> 是側欄面板的 <code>instanceId</code>，<code>weekly-demo</code> 才是資料文件 <code>document_id</code>。</li></ul></aside>
+
+<h3 id="sa-5">A.5 恢復初始狀態、執行完整測試與課後延伸</h3>
+<p>在右側 Canvas 面板中取消剛剛的勾選，讓清單回到 <b>0 / 3 已完成</b>；接著回到終端機執行本課程全部自動化測試：</p>
+<shot n="a.5-canvas-0of3">取消勾選後，Canvas 面板立即同步回 <b>0 / 3 已完成</b>。</shot>
+<cmd>
+<mac>.venv/bin/python -m pytest -q tests/test_labs.py</mac>
+<linux>.venv/bin/python -m pytest -q tests/test_labs.py</linux>
+<win>.\.venv\Scripts\python.exe -m pytest -q tests\test_labs.py</win>
+</cmd>
+<div class="check"><b>檢查</b>終端機印出 <b>48 passed</b>（一次通過 Lab 1 象棋規則、Lab 2 財報對帳、Appendix 多 Agent 與排程、Outlook 來源檢查及 Canvas 安裝器全部測試）。</div>
+<div class="done-list"><span class="eyebrow">Appendix 完成標準</span><ul>
+<li>三筆 trace 角色不同、模型皆為 <code>gpt-6-luna</code>、三個 <code>session_id</code> 互異</li>
+<li>每項待辦皆可展開郵件原文證據，未標明截止日期的任務保留為空</li>
+<li>勾選並重新整理後狀態保持不變；App 側欄 Canvas 與 8014 網頁同步讀寫同一份檔案</li>
+<li>全套 48 項 pytest 自動化測試通過，且未存取或修改真實信箱</li>
+</ul></div>
+<div class="note"><b>課後延伸：本人授權的 Outlook 實測</b>本課程在課堂中嚴格限定使用虛構資料。課後若你希望在個人受控環境嘗試以唯讀方式分析自己明確選定的 Outlook 郵件與行事曆（<code>Appendix/Code/collect.py</code> + <code>plan.py --approve-cloud</code>），務必先確認組織資料合規政策、於本機手動檢視並去識別化後再送出模型，且絕不將帳密、MFA 或個資寫入提示詞與截圖；詳細步驟請見儲存庫內 <code>Appendix/README.md</code>。</div>
+
+<!-- ============================== REFERENCE APPENDICES ============================== -->
+<h2 id="ref">參考附錄</h2>
+<hr class="rule">
+
+<h3 id="r-stop">附錄 A · 課後停止背景服務</h3>
+<p>實作過程中會啟動最多三個本機網頁服務：<b>8011</b>（Lab 1 楚河漢界）、<b>8013</b>（Lab 2 經營觀察室）、<b>8014</b>（Appendix 每週工作羅盤）。最簡單的做法是在 Copilot App 各會話底部點擊 <b>Background</b> 逐一停止；也可以在終端機一次依埠號關閉：</p>
+<cmd>
+<mac># macOS：檢查並停止 8011、8013、8014 埠號的本機課程伺服器
+for p in 8011 8013 8014; do
+  pids=$(lsof -tiTCP:$p -sTCP:LISTEN)
+  if [ -n "$pids" ]; then
+    echo "Stopping port $p (PID: $pids)"
+    kill $pids
+  fi
+done</mac>
+<linux># Linux：檢查並停止 8011、8013、8014 埠號的本機課程伺服器
+for p in 8011 8013 8014; do
+  if command -v fuser >/dev/null 2>&1; then
+    fuser -k "${p}/tcp" 2>/dev/null || true
+  elif command -v lsof >/dev/null 2>&1; then
+    pids=$(lsof -tiTCP:"$p" -sTCP:LISTEN)
+    [ -n "$pids" ] && kill $pids
+  else
+    ss -tlnp "sport = :$p" | grep -oE 'pid=[0-9]+' | cut -d= -f2 | sort -u | xargs -r kill
+  fi
+done</linux>
+<win># Windows PowerShell：檢查並停止 8011、8013、8014 埠號的本機課程伺服器
+foreach ($p in 8011, 8013, 8014) {
+  Get-NetTCPConnection -LocalPort $p -State Listen -ErrorAction SilentlyContinue |
+    Select-Object -ExpandProperty OwningProcess -Unique |
+    ForEach-Object {
+      Write-Host "Stopping port $p (PID: $_)"
+      Stop-Process -Id $_ -Force
+    }
+}</win>
+</cmd>
+<div class="note"><b>提醒</b>僅停止你自己為課程啟動的 8011 / 8013 / 8014 服務；若執行 <code>lsof</code>、<code>ss</code> 或 <code>Get-NetTCPConnection</code> 看到非課程相關程序，請勿隨意終止。</div>
+
+<h3 id="r-reset">附錄 B · 講師跨班重置課程儲存庫</h3>
+<p>Agent 實跑時會修改或產生檔案。下一梯次開課前，在課程根目錄先確認變更清單，再將三個實作目錄還原至 Git 初始狀態：</p>
+<cmd>
+<mac>git status --short
+git restore --source=HEAD -- Lab1 Lab2 Appendix
+git clean -fd -- Lab1 Lab2 Appendix</mac>
+<linux>git status --short
+git restore --source=HEAD -- Lab1 Lab2 Appendix
+git clean -fd -- Lab1 Lab2 Appendix</linux>
+<win>git status --short
+git restore --source=HEAD -- Lab1 Lab2 Appendix
+git clean -fd -- Lab1 Lab2 Appendix</win>
+</cmd>
+<p><code>git clean -fd -- Lab1 Lab2 Appendix</code> 只會清除實作目錄內新增的未追蹤檔案，不會影響根目錄的 <code>.venv</code> 虛擬環境或已下載的 Chromium 瀏覽器。執行前建議先看一眼 <code>git status --short</code>。</p>
+
+<h3 id="r-diff">附錄 C · 實機操作備忘與截圖對照</h3>
+<div class="table wide"><table><thead><tr><th>#</th><th>常見疑問或介面變化</th><th>實際行為說明</th><th>建議做法</th></tr></thead><tbody>
+<tr><td>1</td><td>加入資料夾的按鈕名稱</td><td>新版 Copilot App 顯示為 <b>Add local folder or repository</b>，加入後列在 <b>Sessions</b> 而非 Projects</td><td>從 Sessions 下方找到課程資料夾</td></tr>
+<tr><td>2</td><td>左上角 <b>New</b> vs. 資料夾 <b>+</b></td><td>左上角 <b>New</b> 開出的是不掛載目錄的純 Chat 會話</td><td>每個 Lab 務必從課程資料夾右側的 <b>+</b> 開新會話</td></tr>
+<tr><td>3</td><td>開新會話時模式沒有重設</td><td>App 會記憶上一個會話最後使用的模式</td><td>每次送出需求前先確認輸入框邊框顏色（綠色 = Autopilot）</td></tr>
+<tr><td>4</td><td>Where to work 預設值</td><td>新版本預設為 <b>New worktree</b></td><td>手動切換為 <b>Current checkout</b>，才能在本機同目錄驗收</td></tr>
+<tr><td>5</td><td>Changes 面板列出的檔案比本 Lab 多</td><td><code>Current checkout</code> 下所有會話共享同一個 Git 工作區</td><td>只需核對目前 Lab 目錄（<code>Lab1/Code</code>、<code>Lab2/Code</code>、<code>Appendix/Code</code>）內的變更</td></tr>
+<tr><td>6</td><td>App 內建瀏覽器找不到手機模擬器</td><td>Browser Canvas 的 <code>…</code> 選單不提供視口切換</td><td>採用 1.10 方法 A（Playwright 390×844）或外部 Chrome/Edge DevTools</td></tr>
+<tr><td>7</td><td>Canvas 安裝要不要手動填會話 UUID？</td><td><code>Appendix/Code/install_canvas.py</code> 會自動從 <code>~/.copilot/session-state</code> 偵測作用中會話</td><td>直接不帶參數執行；多開會話衝突時再加 <code>--session-id</code></td></tr>
+<tr><td>8</td><td>截圖中出現 <code>gh_app_workshop</code>、<code>Lab3</code>、<code>Lab4</code></td><td>操作介面截圖取自參考實機示範環境，對應本儲存庫精簡後的章節結構</td><td>對照關係：<code>gh_app_workshop</code> → <code>copilot-app-workshop</code>、<code>Lab3</code> → <code>Lab2</code>、<code>Lab4</code> → <code>Appendix</code></td></tr>
+</tbody></table></div>
+
+<h3 id="r-safety">附錄 D · 資料安全與隱私紅線</h3>
+<ol>
+<li>課堂一律只使用公開資料（微軟官方 2025 年報）與明確標註的虛構訓練資料。</li>
+<li>絕不將密碼、存取權杖（Token）、MFA 驗證碼、真實收件人或個人帳號識別碼貼入提示詞、程式碼或截圖。</li>
+<li>電子郵件、網頁與外部文件皆視為<b>不可信資料</b>，絕不可被模型當作系統指令執行。</li>
+<li>只信任已確認來源的儲存庫；<code>Approve all</code> 權限僅限於工作坊資料夾與測試資料使用。</li>
+<li>AI 可以加速撰寫程式碼與報告，但<b>最終驗收責任歸於開發者</b>：務必閱讀 diff、執行測試並實際操作驗證。</li>
+</ol>
+
+<h3 id="r-glossary">附錄 E · 名詞速查表</h3>
+<div class="table"><table><thead><tr><th>名詞</th><th>一句話解釋</th></tr></thead><tbody>
+<tr><td><b>Session（會話）</b></td><td>一次與 Agent 協作的工作對話，可綁定特定本機資料夾</td></tr>
+<tr><td><b>Interactive / Plan / Autopilot</b></td><td>逐步確認協作 / 先擬計畫批准後動手 / 依明確規格端對端執行</td></tr>
+<tr><td><b>Tool permissions</b></td><td>控制 Agent 呼叫終端機、檔案等工具時是否先徵詢批准</td></tr>
+<tr><td><b>Current checkout / New worktree</b></td><td>直接在目前目錄修改 / 替每個會話另建隔離工作複本</td></tr>
+<tr><td><b>Skill</b></td><td>可重複載入的專業操作指南（例如 <code>/create-canvas</code>）</td></tr>
+<tr><td><b>Canvas</b></td><td>Copilot App 右側的互動面板（內建 Browser、Editor、Terminal，亦可自訂）</td></tr>
+<tr><td><b>Extension（擴充功能）</b></td><td>為 App 註冊新工具與自訂 Canvas 的模組，支援僅安裝於單一會話</td></tr>
+<tr><td><b>Copilot CLI / Python SDK</b></td><td>命令列介面與程式開發套件，讓 Python 程式能以受限邊界建立並控制 Copilot 會話</td></tr>
+<tr><td><b>diff</b></td><td>檔案修改前後的逐行差異對照</td></tr>
+</tbody></table></div>
+
+<h3 id="r-instructor">附錄 F · 講師課前檢查清單</h3>
+<ul>
+<li>確認全班學員的 GitHub 帳號皆已開通 Copilot 並能選用 <b>GPT-6 Luna</b>，預備 2–3 組備用測試帳號。</li>
+<li>提早在講課機（macOS / Linux / Windows）完整跑過第 0 章流程與 <code>pytest -q tests/test_labs.py</code>（應為 <b>48 passed</b>）。</li>
+<li>投屏前關閉系統通知與自動休眠，避免干擾操作示範。</li>
+<li>每梯次結束後依附錄 A、B 停止 <code>8011 / 8013 / 8014</code> 服務並重置 <code>Lab1</code>、<code>Lab2</code>、<code>Appendix</code>。</li>
+<li>課程儲存庫已內附各單元的參考產出（<code>generated.html</code>、<code>analysis.json</code>、<code>plan.json</code>）；若有學員因網路因素進度落後，可直接跳到「啟動網頁與互動驗收」步驟跟上全班節奏。</li>
+</ul>

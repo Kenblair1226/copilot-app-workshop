@@ -1,131 +1,268 @@
-# 从一个想法，到一个工作助理
+# GitHub Copilot App 實戰工作坊：從 Vibe Coding 到 Agentic Engineering
 
-[简体中文](README.md) | [繁體中文](README.traditional.md)
+[繁體中文](README.md) | [English](README.en.md) · [開啟線上互動學員手冊（GitHub Pages）](https://kenblair1226.github.io/copilot-app-workshop/)
 
-## GitHub Copilot App 动手实验 · Python 版
+兩堂核心動手實作 Lab 加一堂進階選做附錄，依序補齊智能體的核心要素：**規格化工作流、受限工具邊界與資料對帳、多 Agent 分工與原生 Canvas 互動**。本手冊提供完整的 **macOS / Linux / Windows (PowerShell)** 指令與 **GitHub Copilot App 操作介面截圖**。
 
-欢迎加入虚构的「晨光创意工作室」。你不是程序员，而是负责团队活动、业务分析与每周安排的业务同事。接下来的核心动手实验（以及一份选做附录），会带你从“把需求说清楚”走到“让单 Agent 讲清财报”，在时间充裕时再延伸到“让多个 Agent 分工协作”。
+> **產品確認：** 本課程使用的是 **GitHub Copilot App**（桌面用戶端與 Copilot CLI / Python SDK），**不是** Microsoft 365 Copilot。所有實驗統一以 **GPT-6 Luna**（SDK ID：`gpt-6-luna`）為目標模型。
 
-**这里的 Copilot 是 GitHub Copilot App，不是 Microsoft 365 Copilot。** 不要求计算机专业背景，但需要按步骤打开终端、复制命令，并核对执行结果。
+**核心課程時長：80 分鐘**（Lab 1：35 分鐘 + Lab 2：45 分鐘）；加上選做 **Appendix（55 分鐘）** 共 **135 分鐘**。
 
-**核心课程时长：80 分钟（约 1.5 小时）**，两个核心 Lab 按 35 + 45 分钟安排，留出充足时间进行课前核对、实作与交流；时间充裕或课后进阶时，可继续完成 **Appendix（55 分钟，合计 135 分钟）**。
-
-| 章节 | 类型 | 建议时间 | 你的委托 | 新学到的 App 能力 | 交付作品 |
+| 單元 | 類型 | 建議時長 | 學習重點 | 主要運用的 App / SDK 能力 | 交付成果 |
 |---|---|---:|---|---|---|
-| [Lab 0](#lab-0-课前准备与行前提醒) | 课前准备 | 约 15 分钟（课前） | 完成环境与权限预检 | 安装登录、模型权限、Python 环境、Open local folder | 就绪的本地环境与能力探测记录 |
-| [Lab 1](Lab1/README.md) | 核心实验 | 35 分钟 | 为团队做一个中国象棋小游戏 | 本地文件夹、会话、模型、Autopilot、反馈与验证 | HTML 游戏 + Python 规则引擎 |
-| [Lab 2](Lab2/README.md) | 核心实验 | 45 分钟 | 向同事讲清微软财报 | SDK、单 Agent、来源约束、分析视图 | Power BI 风格财报页面 + Python 单 Agent |
-| [Appendix](Appendix/README.md) | 附录（选做） | 55 分钟 | 把邮件和会议整理成本周待办 | 多 Agent 分工、Canvas 扩展、权限与持久化 | Python 工作助理 + Canvas 薄适配器 |
-| **合计** | **核心 / 含附录** | **80 分钟 / 135 分钟** |  |  |  |
+| [第 0 章 · 課前準備](#第-0-章--課前準備與認識-copilot-app) | 課前準備 | 15–20 分鐘 | 環境設定與介面導覽 | 帳號模型確認、Python `.venv`、Playwright、Sessions、Mode、Customize | 通過 `tools/probe.py` 且完成 App 設定 |
+| [Lab 1 · 楚河漢界](Lab1/README.md) | 核心實驗 | 35 分鐘 | 規格化工作流與驗收 | Sessions、Autopilot、Changes Diff、內建 Browser Canvas | 瀏覽器雙人中國象棋（`:8011`）+ Python 規則引擎與測試 |
+| [Lab 2 · 經營觀察室](Lab2/README.md) | 核心實驗 | 45 分鐘 | 工具邊界與資料對帳 | 單一受限 Python SDK Agent、Browser Canvas 讀取動作 | 微軟 FY2025 財報分析觀察室（`:8013`）+ 3 條可回溯觀察 |
+| [Appendix · 每週工作羅盤](Appendix/README.md) | 附錄（選做） | 55 分鐘 | 多 Agent 與原生 Canvas | 三個獨立 SDK 會話、會話級 Canvas 擴充 `hol-weekboard` | 每週行動清單（`:8014`）+ App 側欄原生 Canvas 面板 |
+| **合計** | **核心 / 含附錄** | **80 / 135 分鐘** | | | |
 
-所有实验的目标模型都是 **GPT-6 Luna**，SDK 中的准确 ID 是 `gpt-6-luna`。不能用页面上写着模型名称，来代替实际模型调用证明。本课程的真实调用记录保存在各目录的 `Code/` 中。
+> **截圖路徑對照說明：** 手冊中的 Copilot App 操作介面截圖擷取自上游參考實機示範環境，截圖中若出現資料夾名稱 `gh_app_workshop` 或路徑 `Lab3`／`Lab4`，在本儲存庫分別對應 `copilot-app-workshop`、`Lab2` 與 `Appendix`；所有帳號與本機會話 ID 均已做隱私遮蔽，實際操作請直接複製本手冊已更新的指令與提示詞。
 
-## Lab 0 课前准备与行前提醒
+---
 
-> **行前提醒：** 请尽量在开课前完成以下准备（约 10–15 分钟），避免现场下载依赖或排查账号权限占用核心 Lab 实作时间。
+## 第 0 章 · 課前準備與認識 Copilot App
 
-### 课前必读提醒事项
+請盡量於開課前完成以下準備（約 15–20 分鐘），讓課堂時間專注在實作與驗收。
 
-- [ ] **确认使用正确的产品**：本课程使用 **GitHub Copilot App**（桌面客户端），**不是** Microsoft 365 Copilot，也不是浏览器聊天窗口。
-- [ ] **提前确认 GPT-6 Luna 模型权限**：登录 GitHub Copilot App 后，打开模型选择器确认能看到 **GPT-6 Luna**（SDK ID 为 `gpt-6-luna`）。如果没有，请先解决账号或组织的模型权限，**不要悄悄换成另一个模型继续当作本实验通过**。
-- [ ] **App 与 Copilot CLI 需分别确认登录**：GitHub Copilot App 已登录不代表 Copilot CLI / Python SDK 也已完成登录；如未登录请提前执行 `copilot login`，切勿把密码或令牌粘贴到提示词、代码或截图中。
-- [ ] **提前装好 Python 环境与 Playwright Chromium**：创建 `.venv`、安装 `requirements.txt` 与下载 Chromium 需要稳定网络和数分钟时间，建议课前执行并跑通 `python tools/probe.py`。
-- [ ] **注意本地文件夹会话的覆盖风险**：本课程用 **Open local folder** 打开课程根目录，**不会自动创建 Git 分支或隔离 worktree**。请按顺序为每个 Lab 新建独立会话，并在提示词中约束只修改对应目录（`Lab1/Code/`、`Lab2/Code/`、`Appendix/Code/`），避免多个会话同时改写同一文件。
-- [ ] **选做 Appendix 的隐私与组织政策提醒**：附录（多 Agent 与 Canvas）默认使用明确标注的虚构练习资料；若计划延伸体验本人 Outlook 实操，请先确认组织数据政策，只采集本人明确选定的内容并在人工脱敏后执行。
+### 0.1 確認 GitHub Copilot 授權並認識模型選單
 
-### 1. 准备工具与检查版本
+1. 準備具備有效 GitHub Copilot 授權的 GitHub 帳號，從 [gh.io/app](https://gh.io/app) 安裝並登入 **GitHub Copilot App**。
+2. 點選左上角 **New**，點擊輸入框下方的模型按鈕，展開 **Model** 選單，確認清單中有並可選取 **GPT-6 Luna**（Effort 設為 `Medium`，Copilot Fusion 保持關閉）。
 
-在自己的电脑上安装 GitHub Copilot App，并用有 Copilot 权限的账号登录，同时准备 **Python 3.11+** 与 **Copilot CLI**。不同系统与工具版本可能有差异，开始前请运行版本预检命令。
+![GitHub Copilot App 模型選單（GPT-6 Luna）](site/img/lab-manual/0.1-model-menu-focus.webp)
 
-打开系统终端，进入本课程文件夹。后文出现的命令，除明确写出 `cd` 的片段外，**都在包含本 README 的课程根目录执行**。
+- **多組織帳單提示：** 若出現 `Billing setup required` 或 `usage blocked`，請至 [github.com/settings/copilot/features](https://github.com/settings/copilot/features) 將 **Usage billed to** 指向具備授權的組織。
+- **Linux 桌面說明：** 若你的 Linux 環境尚未提供原生桌面安裝檔，可安裝下方工具並使用終端機互動式 **GitHub Copilot CLI**（`copilot`）搭配 Python SDK 完成全部 Lab 實作與測試。
+
+### 0.2 安裝必備工具（Git、Python 3.11+、Copilot CLI）
+
+本課程只需要 **Git、Python 3.11+ 與 GitHub Copilot CLI**。
+
+#### macOS
 
 ```bash
-python3 --version
+# 若尚未安裝 Homebrew，先安裝 Homebrew（已安裝可略過）
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+
+# 安裝 Git、Python 3.12 與 GitHub Copilot CLI
+brew install git python@3.12 copilot-cli
+
+# 驗證版本
+git --version && python3 --version && copilot --version
+```
+
+#### Linux（Ubuntu / Debian）
+
+```bash
+sudo apt update
+sudo apt install -y git python3 python3-venv python3-pip curl
+
+# 安裝 GitHub Copilot CLI
+curl -fsSL https://gh.io/copilot-install | bash
+
+# 驗證版本（若找不到 copilot，請重開終端機或執行 source ~/.bashrc）
+git --version && python3 --version && copilot --version
+```
+
+> Fedora / RHEL 請改用 `sudo dnf install -y git python3 python3-pip curl`。若已安裝 Node.js 22+，也可透過 `npm install -g @github/copilot` 安裝 Copilot CLI。
+
+#### Windows（PowerShell）
+
+```powershell
+winget install -e --id Git.Git
+winget install -e --id Python.Python.3.12
+winget install -e --id GitHub.Copilot
+
+# 裝完後請【關閉並重新開啟新的 PowerShell 視窗】再驗證版本
+git --version
+py -3 --version
 copilot --version
 ```
 
-如 Copilot CLI 尚未登录，运行 `copilot login` 并在它打开的官方页面完成登录。不要把密码或令牌粘贴到提示词、代码或截图中。App 和 SDK 的登录状态需要分别确认，不能假设一个成功就代表另一个也成功。
+> 若無法使用 `winget`，可從 [python.org/downloads/windows](https://www.python.org/downloads/windows/)（勾選 **Add python.exe to PATH**）與 [git-scm.com/download/win](https://git-scm.com/download/win) 安裝，並於 PowerShell 執行 `irm https://gh.io/copilot-install.ps1 | iex` 安裝 Copilot CLI。
 
-### 2. 建立 Python 环境
+### 0.3 複製課程儲存庫
 
-macOS / Linux：
+請放在純英文、不含空白字元的路徑下（例如 `workshop`）：
+
+#### macOS / Linux
+
+```bash
+mkdir -p ~/workshop
+cd ~/workshop
+git clone https://github.com/Kenblair1226/copilot-app-workshop.git
+cd copilot-app-workshop
+```
+
+#### Windows（PowerShell）
+
+```powershell
+New-Item -ItemType Directory -Force "$HOME\workshop" | Out-Null
+Set-Location "$HOME\workshop"
+git clone https://github.com/Kenblair1226/copilot-app-workshop.git
+Set-Location copilot-app-workshop
+```
+
+### 0.4 建立 Python 虛擬環境、安裝依賴與 Playwright Chromium
+
+後文所有指令除特別註明外，皆在課程根目錄（`copilot-app-workshop`）執行。
+
+#### macOS
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install -r requirements.txt --index-url https://packagefeedproxy.microsoft.io/pypi/simple/
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
 python -m playwright install chromium
-python tools/probe.py
 ```
 
-Windows PowerShell 的前两条改为：
-
-```powershell
-py -m venv .venv
-.\.venv\Scripts\Activate.ps1
-```
-
-如果 PowerShell 组织策略禁止激活，不要修改组织策略；可直接使用 `.\.venv\Scripts\python.exe` 替代后文的 `python`。
-
-**通过条件：** `verification/capabilities.json` 中有 `gpt-6-luna`，命令没有认证错误。若提示权限或登录错误，先处理错误再继续。
-
-### 3. 在 App 打开课程
-
-在 App 的 **Sessions** 旁点 **+**，选择 **Open local folder**，打开整个课程根目录。按顺序完成核心 Lab（时间充裕再做 Appendix），每个实验新建一个会话，并在提示词中约束只修改相应目录的 `Code/`。
-
-这是本地文件夹实验，**没有自动创建 Git 分支或隔离 worktree**。不要让多个会话同时修改同一文件。App 标签和按钮随版本变化时，以 [官方会话文档](https://docs.github.com/en/copilot/how-tos/github-copilot-app/agent-sessions) 和当前 `/` 命令列表为准。
-
-## 课程演示范围
-
-每个实验都配有可运行的 Python 代码和明确的验收步骤；公开页面使用虚构练习数据和经过筛选的作品截图。
-
-| 范围 | 课程内容 |
-|---|---|
-| Lab 1 | Python 象棋规则引擎与浏览器小游戏；按步骤检查走棋、悔棋和重开 |
-| Lab 2 | 基于 Microsoft FY2025 年报数据的 Python 分析和交互式经营观察室 |
-| Appendix（选做） | 用明确标注的虚构邮件与日历资料练习多 Agent、排程和 Canvas 工作流 |
-| 个人账户资料 | 真实邮箱、日历和账户登录只属于学员本地授权实操；不包含在公开演示中 |
-| Canvas | SDK 协议、扩展注册和 App 原生侧栏是不同验收面；请按当前 App 能力分别检查 |
-
-公开页面只发布课程说明、源码和筛选后的教学截图。本机运行日志、个人账户资料和私人截图不属于课程公开材料。
-
-## 四个词，先弄明白
-
-| 名词 | 用日常工作理解 |
-|---|---|
-| Plan | 先交方案；你看清楚做什么、用什么资料、如何验收，再批准 |
-| Autopilot | 方案明确后，让助理连续执行；不代表可以忽略账号权限、数据保护或组织政策 |
-| Agent / SDK | Agent 是带职责的助理；SDK 是让 Python 程序调用它的工具箱，不是另一个聊天窗口 |
-| Canvas | App 旁边的交互工作面；它的网页渲染内容和 Canvas 注册协议不是同一回事 |
-
-**Python 统一约定：** 后端、计算、Agent、采集、排程、测试与运行入口使用 Python。浏览器交互仍需要少量 HTML/CSS/JavaScript。App 扩展的官方入口必须是 `extension.mjs`，Appendix 的该入口仅做注册和转发，不在 JavaScript 中实现业务逻辑。
-
-## 目录与证据
-
-```text
-Lab1/README.md       Lab1/Code/       Lab1/screenshots/       （核心实验 1）
-Lab2/README.md       Lab2/Code/       Lab2/screenshots/       （核心实验 2）
-Appendix/README.md   Appendix/Code/   Appendix/screenshots/   （附录·选做）
-tools/               共享 Python 工具
-tests/               业务规则测试
-```
-
-`01-execution-record.png` 是 **真实 JSON 记录渲染后的浏览器截图**，不是伪造的 App 模式选择截图。各 README 每步都会注明图片的性质；需要学员补拍的 App 原生图片单独列出，不能用运行记录替换。
-
-公开 Pages 构建只复制各实验的虚构演示截图；本机验收报告及个人账户截图不会发布。
-
-## 讲师复核
-
-核心依赖安装完成后，可以重复执行：
+#### Linux
 
 ```bash
-python -m pytest -q tests/test_labs.py
-python Appendix/Code/canvas_smoke.py
-python tools/verify.py
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+python -m playwright install chromium
+# 補齊無頭 Chromium 所需的 Linux 系統共享函式庫（需 sudo）
+python -m playwright install-deps chromium
 ```
 
-第三条会启动短期本地服务、验证全部作品、保存截图，然后关闭自己启动的服务；**不是启动后就永久在线**。学员体验时请按各目录的 `app.py` 命令启动，并保持终端开启。
+#### Windows（PowerShell）
 
-真实扩展的验证见 Appendix，需要先从当前 `extensions_manage guide` 获取 SDK 路径。`tools/verify.py` 不读取真实 Outlook，不自动重跑收费模型调用，也不把私人数据写进截图。
+```powershell
+py -3 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install --upgrade pip
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m playwright install chromium
+```
 
-模型调用与网络下载会消耗时间和额度。已有 `generation.json`、`analysis.json`、`plan.json` 是此次运行结果；重新调用时措辞可能不同，验收应看约束与功能，不要求逐字相同。
+> **Windows ExecutionPolicy 提示：** 直接使用 `.\.venv\Scripts\python.exe` 可繞過公司電腦停用 `Activate.ps1` 的限制，無需變更系統原則。
+
+### 0.5 登入 Copilot CLI 並執行環境自檢
+
+#### macOS / Linux
+
+```bash
+copilot login
+.venv/bin/python tools/probe.py
+```
+
+#### Windows（PowerShell）
+
+```powershell
+copilot login
+.\.venv\Scripts\python.exe tools\probe.py
+```
+
+**通過條件：** 終端機寫入 `verification/capabilities.json` 並印出模型陣列，且包含 `'gpt-6-luna'`、沒有授權錯誤。切勿將帳密或權杖貼入提示詞、程式碼或截圖中。
+
+### 0.6 在 GitHub Copilot App 加入課程資料夾並設定會話
+
+1. 在 Copilot App 左側欄 **Sessions** 旁點選 **+** → 選擇 **Add local folder or repository** → 選取 `copilot-app-workshop` 資料夾。
+2. 加入後，課程資料夾會出現在左側 **Sessions** 下方。**每個 Lab 都要從資料夾右側的 `+` 開新會話**（不要用左上角的空白 `New`）。
+3. 展開輸入框下方的設定：
+   - **Mode**：依步驟切換（本課程主要使用綠色邊框的 **Autopilot**；注意 App 會記憶上次會話模式）。
+   - **Tool permissions**：在課程練習資料夾內選取 **Approve all**（僅限工作坊安全環境使用）。
+   - **Run on**：保持 **This computer**。
+   - **Where to work**：由預設的 `New worktree` 切換為 **Current checkout**。
+4. 可順道瀏覽左側 **Customize**（Browse / Installed）認識 Skills、Plugins、Canvas、Extensions 與 MCP。
+
+| 加入課程資料夾（Sessions `+`） | 模式選單與 Autopilot 綠框 |
+|---|---|
+| ![Sessions 加入本地資料夾選單](site/img/lab-manual/0.6a-plus-menu-focus.webp) | ![Mode 選單](site/img/lab-manual/0.7a-mode-menu-focus.webp) |
+
+| 工具權限（Approve all） | 工作位置（This computer · Current checkout） |
+|---|---|
+| ![Tool permissions 設定](site/img/lab-manual/0.7b-tool-permissions-focus.webp) | ![Current checkout 狀態列](site/img/lab-manual/0.7c3b-current-checkout-focus.webp) |
+
+---
+
+## 核心名詞速查
+
+| 名詞 | 一句話說明 |
+|---|---|
+| **Interactive / Plan / Autopilot** | 逐步協作 / 先擬定 `plan.md` 經審核後動手 / 需求明確時端對端自主執行 |
+| **Current checkout / New worktree** | 直接在目前目錄編輯（方便同目錄測試） / 另建隔離工作複本 |
+| **Copilot CLI / Python SDK** | 讓 Python 程式以受限工具邊界驅動 Copilot 會話的工具套件 |
+| **Canvas / Extension** | Copilot App 右側互動面板（內建 Browser、Editor、Terminal，亦可透過會話級擴充自訂） |
+
+## 儲存庫結構
+
+```text
+Lab1/                Lab 1 楚河漢界（README.md / README.en.md / Code/）
+Lab2/                Lab 2 經營觀察室（README.md / README.en.md / Code/）
+Appendix/            Appendix 每週工作羅盤（README.md / README.en.md / Code/）
+tools/               共用 Python 工具（agent.py、web.py、probe.py、fetch_sources.py、verify.py）
+tests/               全課程 48 項自動化 pytest 規則與邊界測試
+site/manual/         線上互動學員手冊原始碼（繁體中文 / English + 3-OS 切換）
+site/img/lab-manual/ GitHub Copilot App 操作介面截圖（100 張 WebP）
+```
+
+## 課後收尾：停止背景服務與講師復核
+
+### 停止本機課程伺服器（埠號 `8011`、`8013`、`8014`）
+
+#### macOS
+
+```bash
+for p in 8011 8013 8014; do
+  pids=$(lsof -tiTCP:$p -sTCP:LISTEN)
+  [ -n "$pids" ] && kill $pids
+done
+```
+
+#### Linux
+
+```bash
+for p in 8011 8013 8014; do
+  if command -v fuser >/dev/null 2>&1; then
+    fuser -k "${p}/tcp" 2>/dev/null || true
+  elif command -v lsof >/dev/null 2>&1; then
+    pids=$(lsof -tiTCP:"$p" -sTCP:LISTEN)
+    [ -n "$pids" ] && kill $pids
+  else
+    ss -tlnp "sport = :$p" | grep -oE 'pid=[0-9]+' | cut -d= -f2 | sort -u | xargs -r kill
+  fi
+done
+```
+
+#### Windows（PowerShell）
+
+```powershell
+foreach ($p in 8011, 8013, 8014) {
+  Get-NetTCPConnection -LocalPort $p -State Listen -ErrorAction SilentlyContinue |
+    Select-Object -ExpandProperty OwningProcess -Unique |
+    ForEach-Object { Stop-Process -Id $_ -Force }
+}
+```
+
+### 執行全課程自動化驗證
+
+#### macOS / Linux
+
+```bash
+.venv/bin/python -m pytest -q tests/test_labs.py
+.venv/bin/python Appendix/Code/canvas_smoke.py
+.venv/bin/python tools/verify.py
+```
+
+#### Windows（PowerShell）
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest -q tests\test_labs.py
+.\.venv\Scripts\python.exe Appendix\Code\canvas_smoke.py
+.\.venv\Scripts\python.exe tools\verify.py
+```
+
+### 講師跨班重置實作檔案（macOS / Linux / Windows 通用）
+
+```bash
+git status --short
+git restore --source=HEAD -- Lab1 Lab2 Appendix
+git clean -fd -- Lab1 Lab2 Appendix
+```
+
+> 公開課程頁與本儲存庫僅包含公開年報資料、明確標註的虛構練習資料與經隱私遮蔽的教學截圖，不包含任何個人信箱、行事曆或本機驗證敏感資料。
+

@@ -1,0 +1,603 @@
+<section class="hero">
+  <span class="eyebrow">GitHub Copilot App · Hands-On Workshop · Learner Manual</span>
+  <h1>From Vibe Coding<br><span class="it">to Agentic Engineering</span></h1>
+  <p class="lead">Two core hands-on labs plus one optional advanced appendix covering the building blocks of real agents: structured specifications, locked-down tool boundaries with deterministic reconciliation, and multi-agent workflows embedded into a native Canvas. Every step explains what to click, why it matters, complete commands for macOS, Linux, and Windows, and real GitHub Copilot App UI screenshots.</p>
+  <div class="facts">
+    <div><div class="big">80+55</div><div class="lbl">Classroom Minutes</div><div class="sub">80 min core + 55 min optional</div></div>
+    <div><div class="big">2+1</div><div class="lbl">Hands-On Modules</div><div class="sub">Lab 1 · Lab 2 · Appendix</div></div>
+    <div><div class="big">3</div><div class="lbl">OS Command Sets</div><div class="sub">Switch macOS / Linux / Windows above</div></div>
+    <div><div class="big">2</div><div class="lbl">Manual Languages</div><div class="sub">繁體中文 · English</div></div>
+  </div>
+</section>
+
+<h2 id="overview">Course Overview</h2>
+<hr class="rule">
+<p><strong>Core mental model: Agent = Workflow + Tools + Data + Deterministic Verification.</strong> GitHub Copilot App itself works this way, and in the second half of this workshop you will build your own agents with the Python GitHub Copilot SDK. In Lab 1 you steer Copilot with a crisp engineering brief; in Lab 2 and the Appendix you architect single-agent and multi-agent Python systems where deterministic code owns the math and rules while bounded LLM sessions handle explanation and triage.</p>
+<div class="table wide"><table>
+<thead><tr><th>Module</th><th>Time Box</th><th>Agent Focus</th><th>Key App / SDK Capabilities</th><th>Your Role</th><th>Deliverable</th></tr></thead>
+<tbody>
+<tr><td><b>Ch 0 · Pre-Class Setup</b></td><td>15–20 min before class</td><td>Environment &amp; App tour</td><td>Account check, Python <code>.venv</code>, Playwright, Sessions, Mode, Customize</td><td>Environment owner</td><td>Passing <code>tools/probe.py</code> and configured App</td></tr>
+<tr><td><b>Lab 1 · Chinese Chess</b></td><td>35 min</td><td>Workflow &amp; acceptance</td><td>Sessions, Autopilot, Changes diff, built-in Browser Canvas</td><td>AI project manager</td><td>Browser two-player chess (<code>:8011</code>) + Python rule engine &amp; tests</td></tr>
+<tr><td><b>Lab 2 · Finance Observatory</b></td><td>45 min</td><td>Tool boundary &amp; reconciliation</td><td>Single locked-down Python SDK agent, Browser Canvas read actions</td><td>Agent architect</td><td>Microsoft FY2025 Finance Observatory (<code>:8013</code>) + 3 grounded findings</td></tr>
+<tr><td><b>Appendix · Weekly Compass (Optional)</b></td><td>55 min</td><td>Multi-agent &amp; native Canvas</td><td>Three separate SDK sessions, session-scoped Canvas <code>hol-weekboard</code></td><td>AI product owner</td><td>Weekly action board (<code>:8014</code>) + native App side-panel Canvas</td></tr>
+</tbody></table></div>
+
+<h3 id="how-to-read">How to read this manual</h3>
+<ul>
+<li><b>Every step follows one rhythm</b>: what to do → <b>Why</b> (one or two sentences) → copyable command or prompt → App UI screenshot → <b>Check</b> (how you know it worked).</li>
+<li><b>OS switcher</b>: use the <b>macOS / Linux / Windows</b> toggle in the top bar at any time to display exact terminal commands and keyboard shortcuts for your platform.</li>
+<li><b>Screenshots &amp; full-window view</b>: each screenshot opens on a tight crop of the relevant control; click <b>"Show the full window"</b> underneath to inspect where it sits inside the App. Account names and local session IDs are blurred.</li>
+<li><b>Screenshot path mapping</b>: UI screenshots were captured on a reference workshop run where folder/lab names such as <code>gh_app_workshop</code>, <code>Lab3</code>, and <code>Lab4</code> correspond to <code>copilot-app-workshop</code>, <code>Lab2</code>, and <code>Appendix</code> in this repository. Always copy the updated prompts and commands directly from this manual.</li>
+<li><b>Sending prompts</b>: inside the Copilot App composer, press <kbd>Shift</kbd>+<kbd>Enter</kbd> (<kbd>Shift</kbd>+<kbd>Return</kbd> on macOS) for a new line, and <kbd>Enter</kbd>/<kbd>Return</kbd> to send.</li>
+</ul>
+<p class="legend">Diagram legend: Dark fill = App / Agent session · Soft lavender = Model or CLI runtime · White = Code · Dashed border = Data or Learner</p>
+
+<!-- ============================== CHAPTER 0 ============================== -->
+<h2 id="ch0">Chapter 0 · Set Up &amp; Tour the App</h2>
+<hr class="rule">
+<p>This chapter sets up your local toolchain while walking through every button you will touch inside GitHub Copilot App. Complete it before class (~15–20 minutes). Once done, all labs only require the App and a single terminal window.</p>
+
+<h3 id="s0-1">0.1 Sign in to GitHub Copilot App and verify GPT-6 Luna</h3>
+<p>Ensure you have a GitHub account with an active GitHub Copilot license (individual Pro/Pro+ or enterprise/org seat). Download and install <b>GitHub Copilot App</b> from <a href="https://gh.io/app">gh.io/app</a> and sign in. Click <b>New</b> in the top-left corner, click the model button below the composer (e.g., <code>GPT-6 Luna · Medium</code>), and open the <b>Model</b> menu.</p>
+<p class="why"><b>Why</b>Every lab targets <b>GPT-6 Luna</b> (<code>gpt-6-luna</code>). The course scripts check model availability before running and stop cleanly rather than silently falling back to a different model.</p>
+<shot n="0.1-model-menu">Model menu: GPT-6 Luna is selected, alongside Copilot Fusion, Effort, and Context window settings.</shot>
+<div class="check"><b>Check</b><b>GPT-6 Luna</b> appears and can be selected in the Model list.</div>
+<div class="note os-linux"><b>Linux note</b>If a native desktop build of GitHub Copilot App is not yet installed on your Linux distribution, install Git, Python, Playwright, and the <b>GitHub Copilot CLI</b> below—you can run every lab script, SDK agent, Playwright check, and pytest suite natively from Linux while using the interactive <code>copilot</code> CLI.</div>
+<div class="note"><b>Multiple organizations &amp; billing</b>If your GitHub account belongs to more than one organization with Copilot and you see <code>Billing setup required</code> or <code>usage blocked</code>, open <a href="https://github.com/settings/copilot/features">github.com/settings/copilot/features</a> and set <b>Usage billed to</b> to the organization holding your active seat. Note: this workshop uses <b>GitHub Copilot App</b>, not Microsoft 365 Copilot.</div>
+<aside class="feature"><span class="tag">App feature</span><h4>Model menu <span class="it">Model menu</span></h4>
+<ul><li><b>Copilot Fusion</b>: multi-model routing; leave off during the workshop for deterministic single-model behavior.</li>
+<li><b>Effort</b>: reasoning depth; use <code>Medium</code> throughout the labs. Higher settings take longer and use more quota.</li>
+<li><b>Context window</b>: maximum conversation memory (272K shown); the App automatically compacts older turns as the window fills.</li></ul></aside>
+
+<h3 id="s0-2">0.2 Install required tools: Git, Python 3.11+, and Copilot CLI</h3>
+<p>Open your terminal (<span class="os-mac">macOS Terminal</span><span class="os-linux">Linux Bash shell</span><span class="os-win">Windows <b>PowerShell</b> from the Start menu</span>) and run the commands for your operating system. Only Git, Python 3.11+, and GitHub Copilot CLI are required.</p>
+<p class="why"><b>Why</b>Git clones and resets the workshop repository; Python 3.11+ runs the chess engine, financial reconciliation, multi-agent scheduler, and Playwright checks; Copilot CLI handles <code>copilot login</code> authentication.</p>
+<cmd>
+<mac># 1. Install Homebrew first if you don't have it yet
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+
+# 2. Install Git, Python 3.12, and GitHub Copilot CLI
+brew install git python@3.12 copilot-cli
+
+# 3. Verify versions
+git --version && python3 --version && copilot --version</mac>
+<linux># Ubuntu / Debian (see Fedora / RHEL note below if on dnf)
+sudo apt update
+sudo apt install -y git python3 python3-venv python3-pip curl
+
+# Install GitHub Copilot CLI via official installer
+curl -fsSL https://gh.io/copilot-install | bash
+
+# Verify versions (open a new shell or run source ~/.bashrc if copilot isn't in PATH yet)
+git --version && python3 --version && copilot --version</linux>
+<win># Install Git, Python 3.12, and GitHub Copilot CLI via winget
+winget install -e --id Git.Git
+winget install -e --id Python.Python.3.12
+winget install -e --id GitHub.Copilot
+
+# Close this PowerShell window and open a NEW one so PATH refreshes, then verify:
+git --version
+py -3 --version
+copilot --version</win>
+</cmd>
+<details class="more os-linux"><summary>Fedora / RHEL and other Linux distributions</summary>
+<cmd os="linux">sudo dnf install -y git python3 python3-pip curl
+curl -fsSL https://gh.io/copilot-install | bash
+git --version && python3 --version && copilot --version</cmd>
+<p>If Node.js 22+ is already installed, you can alternatively install Copilot CLI via <code>npm install -g @github/copilot</code>.</p></details>
+<details class="more os-win"><summary>Windows: when winget is unavailable</summary>
+<p>Download official installers and <b>open a new PowerShell window</b> afterward:</p>
+<ul>
+<li><b>Python 3.12</b>: <a href="https://www.python.org/downloads/windows/">python.org/downloads/windows</a> — be sure to check <b>Add python.exe to PATH</b>.</li>
+<li><b>Git</b>: <a href="https://git-scm.com/download/win">git-scm.com/download/win</a>.</li>
+<li><b>GitHub Copilot CLI</b>: run <code>irm https://gh.io/copilot-install.ps1 | iex</code> in PowerShell, or <code>npm install -g @github/copilot</code> if Node.js 22+ is installed.</li>
+</ul></details>
+<div class="check"><b>Check</b>All three commands print version numbers (Python <code>3.11+</code>, e.g., <code>3.12.x</code> or <code>3.13.x</code>).</div>
+
+<h3 id="s0-3">0.3 Clone the workshop repository</h3>
+<p>Create an ASCII-only folder without spaces under your home directory (such as <code>workshop</code>) and clone <code>Kenblair1226/copilot-app-workshop</code> into it.</p>
+<p class="why"><b>Why</b>Keeping the repository in a clean path without spaces or non-ASCII characters avoids edge-case quoting issues across Python virtual environments, Playwright, and shell commands.</p>
+<cmd>
+<mac>mkdir -p ~/workshop
+cd ~/workshop
+git clone https://github.com/Kenblair1226/copilot-app-workshop.git
+cd copilot-app-workshop
+ls</mac>
+<linux>mkdir -p ~/workshop
+cd ~/workshop
+git clone https://github.com/Kenblair1226/copilot-app-workshop.git
+cd copilot-app-workshop
+ls</linux>
+<win>New-Item -ItemType Directory -Force "$HOME\workshop" | Out-Null
+Set-Location "$HOME\workshop"
+git clone https://github.com/Kenblair1226/copilot-app-workshop.git
+Set-Location copilot-app-workshop
+Get-ChildItem</win>
+</cmd>
+<div class="table"><table><thead><tr><th>Directory / File</th><th>Purpose</th></tr></thead><tbody>
+<tr><td><code>Lab1/</code>, <code>Lab2/</code>, <code>Appendix/</code></td><td>Bilingual READMEs and <code>Code/</code> implementations for each module</td></tr>
+<tr><td><code>tools/</code></td><td>Shared Python helpers (<code>agent.py</code> bounded SDK wrapper, <code>web.py</code> local HTTP server, <code>probe.py</code> capability check, <code>fetch_sources.py</code> AR25 fetcher)</td></tr>
+<tr><td><code>tests/test_labs.py</code></td><td>48 automated pytest checks covering chess rules, finance reconciliation, multi-agent planning, Outlook guards, and Canvas installation</td></tr>
+<tr><td><code>requirements.txt</code></td><td>Pinned Python dependencies (<code>github-copilot-sdk</code>, <code>playwright</code>, <code>pytest</code>, <code>beautifulsoup4</code>)</td></tr>
+</tbody></table></div>
+<div class="check"><b>Check</b>The listing includes <code>Lab1</code>, <code>Lab2</code>, <code>Appendix</code>, <code>tools</code>, <code>tests</code>, and <code>requirements.txt</code>. If you cloned earlier, run <code>git pull</code> in the repo root.</div>
+
+<h3 id="s0-4">0.4 Create the virtual environment, install dependencies &amp; Playwright Chromium</h3>
+<p>From the repository root (<code>copilot-app-workshop</code>), create an isolated <code>.venv</code>, install <code>requirements.txt</code>, and download Playwright's Chromium binary.</p>
+<p class="why"><b>Why</b>An isolated <code>.venv</code> pins <code>github-copilot-sdk==1.0.22</code> and <code>playwright==1.64.0</code> without touching your system Python, and Playwright Chromium powers real click verification in every lab.</p>
+<cmd>
+<mac>python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+python -m playwright install chromium</mac>
+<linux>python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+python -m playwright install chromium
+# Install Linux shared libraries needed by headless Chromium (requires sudo)
+python -m playwright install-deps chromium</linux>
+<win>py -3 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install --upgrade pip
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m playwright install chromium</win>
+</cmd>
+<div class="note os-win"><b>Windows activation note</b>Calling <code>.\.venv\Scripts\python.exe</code> directly works even when corporate PowerShell ExecutionPolicy blocks <code>Activate.ps1</code>. If you prefer typing plain <code>python</code>, activate with <code>.\.venv\Scripts\Activate.ps1</code> (or allow user scripts via <code>Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</code>).</div>
+<details class="more"><summary>Restricted networks: custom PyPI mirror</summary>
+<p>If your network requires an internal mirror, append <code>-i &lt;mirror-url&gt;</code> to <code>pip install</code>. All workshop dependencies are standard public PyPI packages.</p></details>
+<div class="check"><b>Check</b>All Python packages install cleanly and <code>playwright install chromium</code> completes without errors.</div>
+
+<h3 id="s0-5">0.5 Sign in to Copilot CLI and run the capability probe</h3>
+<p>Authenticate Copilot CLI and run <code>tools/probe.py</code> to confirm the Python SDK can connect and sees <code>gpt-6-luna</code>.</p>
+<p class="why"><b>Why</b>Being signed into the desktop App does not automatically prove the Python SDK can authenticate. Running <code>tools/probe.py</code> verifies end-to-end model access before class begins.</p>
+<cmd>
+<mac>copilot login
+.venv/bin/python tools/probe.py</mac>
+<linux>copilot login
+.venv/bin/python tools/probe.py</linux>
+<win>copilot login
+.\.venv\Scripts\python.exe tools\probe.py</win>
+</cmd>
+<p>A successful run writes a local capabilities snapshot and prints the model IDs:</p>
+<out label="Sample output">.../copilot-app-workshop/verification/capabilities.json
+[..., 'gpt-6-luna', ...]</out>
+<div class="check"><b>Check</b>The printed model list includes <code>'gpt-6-luna'</code> and exits cleanly.</div>
+
+<div class="table wide"><table><thead><tr><th>Error message</th><th>Likely cause</th><th>Fix</th></tr></thead><tbody>
+<tr><td><code>Not authenticated. Please authenticate first.</code></td><td>Copilot CLI is not signed in, or the signed-in account lacks a Copilot license</td><td>Run <code>copilot login</code> using the same licensed GitHub account from 0.1, then re-run <code>tools/probe.py</code></td></tr>
+<tr><td><code>ensurepip is not available</code> (Linux)</td><td><code>python3-venv</code> is missing on Debian/Ubuntu</td><td>Run <code>sudo apt install -y python3-venv</code>, remove the partial <code>.venv</code>, and recreate it</td></tr>
+<tr><td><code>Host system is missing dependencies to run browsers</code> (Linux)</td><td>Headless Chromium system libraries (e.g., <code>libnss3</code>, <code>libgbm1</code>) are missing</td><td>Run <code>.venv/bin/python -m playwright install-deps chromium</code></td></tr>
+<tr><td><code>.\.venv\Scripts\python.exe</code> or <code>py</code> not recognized (Windows)</td><td>PowerShell was not reopened after <code>winget</code>, or <code>.venv</code> creation failed silently</td><td>Open a fresh PowerShell window, confirm <code>py -3 --version</code> works, delete partial <code>.venv</code>, and recreate</td></tr>
+<tr><td><code>running scripts is disabled on this system</code> (Windows)</td><td>ExecutionPolicy blocked <code>Activate.ps1</code></td><td>Call <code>.\.venv\Scripts\python.exe</code> directly for every Python command—no policy change required</td></tr>
+<tr><td><code>SDK protocol version mismatch</code></td><td><code>COPILOT_CLI_PATH</code> points to an incompatible global CLI binary</td><td>Unset <code>COPILOT_CLI_PATH</code> so <code>tools/agent.py</code> uses the SDK-matched runtime automatically</td></tr>
+<tr><td><code>cd: no such file or directory: 。。</code></td><td>Full-width punctuation typed with a CJK IME active</td><td>Switch to English input and type ASCII <code>cd ..</code></td></tr>
+</tbody></table></div>
+
+<aside class="feature"><span class="tag">CLI · SDK feature</span><h4>Copilot CLI &amp; Python SDK <span class="it">CLI &amp; SDK</span></h4>
+<ul><li><code>github-copilot-sdk</code> talks to a Copilot runtime over stdio. <code>tools/agent.py</code> defaults to the runtime version matched to the SDK (auto-provisioned on first call), so upgrading global <code>copilot</code> won't trigger protocol mismatches, while reusing your <code>copilot login</code> credentials.</li>
+<li>Copilot App and CLI share <code>~/.copilot</code> (<code>%USERPROFILE%\.copilot</code> on Windows): session logs live under <code>session-state/</code> alongside plugins, Skills, and extensions.</li>
+<li><code>tools/agent.py</code> locks every SDK session to <code>available_tools=["task_complete"]</code>—blocking web browsing, file I/O, shell execution, and sub-agents so the model strictly returns structured JSON.</li></ul></aside>
+
+<h3 id="s0-6">0.6 Add the workshop folder in Copilot App</h3>
+<p>In the Copilot App left sidebar, click <b>+</b> next to <b>Sessions</b>, choose <b>Add local folder or repository</b>, select the <code>copilot-app-workshop</code> folder from 0.3, and click <b>Open</b>.</p>
+<p class="why"><b>Why</b>The App only reads and edits folders you explicitly open. Adding the repository root gives the agent visibility into <code>Lab1</code>, <code>Lab2</code>, <code>Appendix</code>, <code>tools</code>, and <code>tests</code>.</p>
+<shot n="0.6a-plus-menu">The <b>+</b> menu next to Sessions: Chat, Add from GitHub, Add from URL, and Add local folder or repository.</shot>
+<shot n="0.6b-sessions-list">Once added, the repository folder appears under <b>Sessions</b> (not Projects).</shot>
+<shot n="0.6c-new-session">Clicking <b>+</b> beside the folder opens a New session showing Folder, Run on, and Where to work below the composer.</shot>
+<aside class="feature"><span class="tag">App feature</span><h4>Sessions vs. top-left New <span class="it">where sessions live</span></h4>
+<ul><li><b>Folder + under Sessions</b>: starts a workspace session attached to the course folder so the agent can read files and run commands. <b>Start every lab from here.</b></li>
+<li><b>Top-left New button</b>: creates an unattached blank Chat session that cannot see your local repo files.</li>
+<li><b>Projects</b>: optional multi-repo grouping; not required for this workshop.</li></ul></aside>
+
+<h3 id="s0-7">0.7 Configure Mode, Tool permissions, and Workspace location</h3>
+<p>Inside your New session, verify the controls directly underneath the composer.</p>
+<h4>1. Mode</h4>
+<p>Click the mode selector (defaults to <code>Interactive</code>) to inspect the three modes. The composer border changes color to match: <b>Interactive</b> (gray), <b>Plan</b> (blue), <b>Autopilot</b> (green). Shortcut: <span class="os-mac"><kbd>⌘</kbd>+<kbd>⇧</kbd>+<kbd>M</kbd></span><span class="os-linux"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd></span><span class="os-win"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd></span>.</p>
+<shot n="0.7a-mode-menu">Mode menu: Interactive (Step-by-step collaboration), Plan (Plan first, execute when ready), Autopilot (End-to-end execution without interruption), and Tool permissions.</shot>
+<shot n="0.7a-plan-blue-border">Plan mode turns the composer border blue with placeholder "Plan a task…".</shot>
+<shot n="0.7a-autopilot-green-border">Autopilot mode turns the composer border green with placeholder "Delegate a task…".</shot>
+
+<h4>2. Tool permissions</h4>
+<p>Open <b>Tool permissions</b> at the bottom of the same menu and select <b>Approve all</b>.</p>
+<p class="why"><b>Why</b>Autopilot runs commands, tests, and Playwright checks continuously without pausing. Under <code>Always ask</code>, tool executions stall or are denied automatically.</p>
+<shot n="0.7b-tool-permissions">Tool permissions: Always ask, Assisted, and Approve all.</shot>
+<div class="warn"><b>Safety</b><code>Approve all</code> allows the agent to run local commands without confirmation. Use it only inside this controlled workshop folder and practice data.</div>
+
+<h4>3. Folder, Run on, and Where to work</h4>
+<shot n="0.7c1-folder-dropdown">Folder selector: confirm your workshop directory (<code>copilot-app-workshop</code>) is checked.</shot>
+<shot n="0.7c2-run-on-dropdown">Run on: keep <b>This computer</b> (Cloud runs in a remote sandbox without your local <code>.venv</code> or localhost browser).</shot>
+<shot n="0.7c3-where-to-work-default">Where to work: defaults to <b>New worktree</b>—change this to <b>Current checkout</b>.</shot>
+<shot n="0.7c3b-current-checkout">Ready state: workshop folder · <code>This computer</code> · <code>Current checkout</code>.</shot>
+<p class="why"><b>Why</b><code>New worktree</code> creates a separate directory copy per session; <b>Current checkout</b> lets you edit, run servers, and verify tests in the exact directory open in your terminal.</p>
+
+<aside class="feature"><span class="tag">App feature</span><h4>Modes &amp; mode memory <span class="it">modes</span></h4>
+<ul><li><b>Interactive</b>: pause-and-review collaboration when requirements are still evolving.</li>
+<li><b>Plan</b>: inspect and write <code>plan.md</code> without touching files until you approve.</li>
+<li><b>Autopilot</b>: end-to-end execution when goals, scope, and acceptance checks are clear (used in Lab 1, Lab 2, and Appendix).</li>
+<li><b>Mode memory</b>: every new session inherits the mode last used. Glance at the border color (green = Autopilot) before hitting Enter.</li></ul></aside>
+
+<h3 id="s0-8">0.8 Explore Customize (browse only)</h3>
+<p>Open <b>Customize</b> in the left rail and toggle between <b>Browse</b> and <b>Installed</b> to see the App's five extension categories.</p>
+<shot n="0.7d-customize">Customize · Browse: discover extensions and Skills organized by Plan, Build, Review, and Test.</shot>
+<shot n="0.7d-customize-installed">Customize · Installed: lists active Plugins, Extensions, built-in Canvas panels (Editor, Browser, Terminal), and Skills.</shot>
+<aside class="feature"><span class="tag">App feature</span><h4>Five extension types in Customize <span class="it">customize</span></h4>
+<div class="table"><table><thead><tr><th>Type</th><th>What it is</th><th>In this workshop</th></tr></thead><tbody>
+<tr><td><b>Skills</b></td><td>Reusable playbooks loaded on demand by the agent</td><td>Built-in <code>/create-canvas</code> Skill in Appendix</td></tr>
+<tr><td><b>Plugins</b></td><td>Bundled collections of Skills, agents, or MCP servers</td><td>Explore after class</td></tr>
+<tr><td><b>Canvas</b></td><td>Interactive side panels; built-in Editor, Browser, Terminal</td><td>Browser in Lab 1 &amp; 2; custom Canvas in Appendix</td></tr>
+<tr><td><b>Extensions</b></td><td>Code registering new tools or custom Canvas views</td><td>Session-scoped <code>hol-weekboard</code> in Appendix</td></tr>
+<tr><td><b>MCP</b></td><td>Connects external data sources or tools</td><td>Not used in this workshop</td></tr></tbody></table></div></aside>
+
+<h3 id="s0-9">0.9 Chapter 0 completion checklist</h3>
+<div class="done-list"><span class="eyebrow">Chapter 0 done when</span><ul>
+<li><b>GPT-6 Luna</b> (Effort: Medium) is selectable in GitHub Copilot App</li>
+<li>Git, Python 3.11+, and Copilot CLI are installed and <code>Kenblair1226/copilot-app-workshop</code> is cloned</li>
+<li><code>.venv</code>, <code>requirements.txt</code>, and Playwright Chromium are installed cleanly</li>
+<li><code>copilot login</code> and <code>tools/probe.py</code> succeed and report <code>gpt-6-luna</code></li>
+<li>The workshop folder is added under <b>Sessions</b> with <b>This computer · Current checkout · Approve all</b></li>
+</ul></div>
+<p>When you send your very first prompt in Lab 1, the App will ask you to trust this repository—see Step 1.3.</p>
+
+<!-- ============================== LAB 1 ============================== -->
+<h2 id="lab1">Lab 1 · Chinese Chess: Say Clearly What You Want</h2>
+<hr class="rule">
+<p><b>Story:</b> Your team has a social game afternoon next week, and you want a browser-playable Chinese Chess (Xiangqi) board without writing code from scratch. Instead of a vague "build me chess" prompt, you hand Copilot a complete specification with strict scope, a deterministic Python rule engine, and real click verification.</p>
+<div class="table"><table><tbody>
+<tr><th>What you learn</th><td>Writing briefs as "goal + constraints + verification + stop conditions"; reading agent reports and diffs; accepting work inside the App</td></tr>
+<tr><th>Mode</th><td>Autopilot · GPT-6 Luna · Medium</td></tr>
+<tr><th>Time box</th><td><b>35 min</b> (~8–10 min agent run + ~10–15 min interactive and test verification)</td></tr>
+<tr><th>Deliverable</th><td>Two-player browser chess (<code>http://127.0.0.1:8011/generated.html</code>) + Python rule engine + unit tests</td></tr>
+</tbody></table></div>
+
+<h3 id="lab1-arch">Logical &amp; Code Architecture</h3>
+<diagram k="lab1-logic"></diagram>
+<p><b>Logical architecture:</b> You write the brief and acceptance criteria; the Autopilot session reads the codebase, updates the page, adds rule tests, and clicks through the board with Playwright. All move legality lives in Python; the browser only renders state and forwards clicks.</p>
+<diagram k="lab1-code"></diagram>
+<p><b>Code architecture:</b> <code>Lab1/Code/generate.py</code> calls GPT-6 Luna via <code>tools/agent.py</code> to generate the HTML shell <code>generated.html</code>; <code>app.py</code> serves the page and <code>/api/state</code>, <code>/api/select</code>, <code>/api/move</code>, <code>/api/undo</code>, <code>/api/reset</code> on port <code>8011</code> via <code>tools/web.py</code>; <code>xiangqi.Game</code> computes every legal destination.</p>
+
+<h3 id="s1-1">1.1 Start a new Autopilot session from the course folder</h3>
+<p>Click <b>+</b> next to the course folder under <b>Sessions</b>. Verify <b>Autopilot</b> (green border), <b>GPT-6 Luna · Medium</b>, and <code>This computer</code> · <code>Current checkout</code>.</p>
+<p class="why"><b>Why</b>The goal and file boundaries are crisp, making Autopilot ideal so you can focus your attention on diff review and real gameplay checks.</p>
+<shot n="1.1-autopilot-luna">Ready to send: Autopilot (green border), GPT-6 Luna · Medium, and all three workspace selectors confirmed.</shot>
+
+<h3 id="s1-2">1.2 Paste the brief and send</h3>
+<prompt k="lab1-brief"></prompt>
+<p class="why"><b>Why</b>Explicitly constraining edits to <code>Lab1/Code</code>, forbidding sub-agents and AI opponents, keeping rules in Python, and demanding Playwright verification keeps the agent focused and prevents subtle client-side rule bugs.</p>
+<shot n="1.2-prompt-input">Composer ready with the pasted specification. Use <kbd>Shift</kbd>+<kbd>Enter</kbd> for new lines and <kbd>Enter</kbd> to send.</shot>
+
+<h3 id="s1-3">1.3 First run: trust the repository</h3>
+<p>On your very first task in this folder, the App prompts <b>Trust the … repository?</b>. Confirm it is the course repo you cloned in Chapter 0 and choose <b>A. Always trust …</b> (<span class="os-mac"><kbd>⌘</kbd>+<kbd>Return</kbd></span><span class="os-linux"><kbd>Ctrl</kbd>+<kbd>Enter</kbd></span><span class="os-win"><kbd>Ctrl</kbd>+<kbd>Enter</kbd></span>).</p>
+<p class="why"><b>Why</b>Repositories can define hooks, extensions, or scripts that execute code. Trusting this repo allows Autopilot to run tests and local servers; skipping causes commands to be rejected.</p>
+<shot n="1.3-trust-dialog">Repository trust prompt: choose A. Always trust to allow repository tools and commands.</shot>
+<aside class="feature"><span class="tag">App feature</span><h4>Repository trust vs. Tool permissions <span class="it">two separate gates</span></h4>
+<ul><li><b>Repository trust</b> controls whether repository configs, hooks, and extensions may run—remembered per repository.</li>
+<li><b>Tool permissions</b> (0.7) control whether the agent asks before running each tool call.</li>
+<li>They are independent gates: only trust repositories whose origin you have verified.</li></ul></aside>
+
+<h3 id="s1-4">1.4 Watch Autopilot work</h3>
+<p>As the agent works, tool calls (file reads, searches, Python runs, Playwright checks) fold into collapsible rows you can expand anytime. The top bar tracks <b>Commit (N)</b>; the bottom bar gives quick access to <b>Changes</b> and <b>Background</b>.</p>
+<shot n="1.4-tool-calls-posthoc">Expanded tool-call group: reading <code>web.py</code> and <code>generated.html</code>, running Python, and inspecting Browser Canvas capabilities.</shot>
+<aside class="feature"><span class="tag">App feature</span><h4>Session workspace <span class="it">session view</span></h4>
+<ul><li><b>Tool call groups</b>: inspect exact commands and outputs rather than treating the agent as a black box.</li>
+<li><b>Mid-run steering</b>: type follow-up guidance directly into the composer without aborting the session.</li>
+<li><b>Changes / Background</b>: inspect uncommitted diffs and view or stop background servers started by the agent.</li>
+<li><b>Commit (N)</b>: count of modified files; keep changes uncommitted during the workshop.</li></ul></aside>
+
+<h3 id="s1-5">1.5 Read the final report and inspect the diff</h3>
+<p>Read the agent's completion summary, then click <b>Changes</b> at the bottom to confirm every edit stays strictly inside <code>Lab1/Code/</code>.</p>
+<p class="why"><b>Why</b>"Done" in prose is never proof. Inspecting the diff is your first quality gate as project manager.</p>
+<shot n="1.5-final-report">Final report summarizing retained Python rules, added rule tests, and Playwright click verification.</shot>
+<shot n="1.5-changes-diff">Changes panel confirming edits stayed within <code>Lab1/Code</code> (<code>generated.html</code>, <code>index.html</code>, <code>test_xiangqi.py</code>).</shot>
+
+<h3 id="s1-6">1.6 Open the game in the App's built-in Browser</h3>
+<p>Send this follow-up in the same session:</p>
+<prompt k="lab1-open"></prompt>
+<p class="why"><b>Why</b>The agent launches the server in the background and opens the built-in Browser Canvas right beside the chat—no window switching needed.</p>
+<shot n="1.6-browser-open">Built-in Browser tab open on the right at <code>http://127.0.0.1:8011/generated.html</code>.</shot>
+<shot n="1.6b-board-status">Status bar displays Red to move, 0 moves played.</shot>
+<aside class="feature"><span class="tag">App feature</span><h4>Built-in Browser = Browser Canvas <span class="it">in-app browser</span></h4>
+<ul><li>Opened via Canvas actions (<code>Opened canvas Browser</code>); the agent can also read page text to verify its own output.</li>
+<li><b>Shared</b> indicates the agent can view the open tab; <b>Pick &amp; Polish</b> lets you click UI elements for targeted tweaks.</li>
+<li>Its <code>…</code> menu only offers Find in page, Zoom, and Hard reload—<b>no mobile device emulation</b> (see 1.10).</li>
+<li><span class="os-mac"><kbd>⌘</kbd>+<kbd>−</kbd></span><span class="os-linux"><kbd>Ctrl</kbd>+<kbd>−</kbd></span><span class="os-win"><kbd>Ctrl</kbd>+<kbd>−</kbd></span> zooms the whole App window; reset with <span class="os-mac"><kbd>⌘</kbd>+<kbd>0</kbd></span><span class="os-linux"><kbd>Ctrl</kbd>+<kbd>0</kbd></span><span class="os-win"><kbd>Ctrl</kbd>+<kbd>0</kbd></span>.</li></ul></aside>
+
+<h3 id="s1-7">1.7 Click the leftmost red Pawn</h3>
+<p>Scroll down to the board and click the leftmost red Pawn (兵).</p>
+<p class="why"><b>Why</b>An uncrossed pawn can only advance one step forward—never sideways or backward—making it an instant sanity check for the Python rule engine.</p>
+<shot n="1.7-legal-target">Exactly one green legal-target dot appears straight ahead of the pawn.</shot>
+<div class="check"><b>Check</b>Only one green target dot appears, returned directly from Python <code>/api/select</code>.</div>
+
+<h3 id="s1-8">1.8 Make the first move</h3>
+<p>Click the green dot to advance the pawn one intersection.</p>
+<shot n="1.8-first-move">The pawn advances and the turn status switches to Black (1 move played).</shot>
+<div class="check"><b>Check</b>Red pieces can no longer move; turns strictly alternate.</div>
+
+<h3 id="s1-9">1.9 Verify Undo and Restart</h3>
+<p>Click <b>悔一步 (Undo)</b>, then click <b>重新開局 (Restart)</b>.</p>
+<shot n="1.9a-undo">After Undo, the pawn returns to its starting square (0 moves played, Red to move).</shot>
+<shot n="1.9b-restart">After Restart, all 32 pieces reset to opening positions.</shot>
+<div class="check"><b>Check</b>Clicking Undo with zero moves played shows a clear message instead of failing silently.</div>
+
+<h3 id="s1-10">1.10 Check mobile viewport width (390×844)</h3>
+<p>Verify that the board and controls fit cleanly on a 390px phone screen with no horizontal scrollbar. Because the App's built-in browser lacks a device emulator, use either method below:</p>
+<h4>Option A (Recommended): Ask Copilot to check via Playwright</h4>
+<prompt k="lab1-mobile"></prompt>
+<shot n="1.10c-playwright-390-reply">Reply confirms <code>390×844</code> viewport with <code>scrollWidth === 390</code> and zero horizontal overflow.</shot>
+<shot n="1.10d-mobile-artifact">The captured mobile screenshot appears in session Artifacts for visual inspection.</shot>
+<h4>Option B: Inspect manually in Chrome or Edge DevTools</h4>
+<ol>
+<li>Open <code>http://127.0.0.1:8011/generated.html</code> in Chrome or Edge.</li>
+<li>Press <span class="os-mac"><kbd>⌘</kbd>+<kbd>⌥</kbd>+<kbd>I</kbd></span><span class="os-linux"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>I</kbd> (or <kbd>F12</kbd>)</span><span class="os-win"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>I</kbd> (or <kbd>F12</kbd>)</span> to open DevTools.</li>
+<li>Press <span class="os-mac"><kbd>⌘</kbd>+<kbd>⇧</kbd>+<kbd>M</kbd></span><span class="os-linux"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd></span><span class="os-win"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd></span> for device mode and choose <b>iPhone 12 Pro</b> (390×844).</li>
+<li>Scroll up and down to verify zero horizontal overflow and clickable pieces/buttons.</li>
+</ol>
+<shot n="1.10a-browser-menu-no-viewport">The App Browser's <code>…</code> menu has no viewport switcher—use Option A or external DevTools instead.</shot>
+
+<h3 id="s1-11">1.11 Run the rule unit tests in your terminal</h3>
+<p>In your terminal at the repository root (<code>copilot-app-workshop</code>), run the chess rule suite:</p>
+<cmd>
+<mac>.venv/bin/python -m pytest -q Lab1/Code/test_xiangqi.py tests/test_labs.py -k "finished_game or initial_board or rules or horse or cannon or flying or crossed or stalemate"</mac>
+<linux>.venv/bin/python -m pytest -q Lab1/Code/test_xiangqi.py tests/test_labs.py -k "finished_game or initial_board or rules or horse or cannon or flying or crossed or stalemate"</linux>
+<win>.\.venv\Scripts\python.exe -m pytest -q Lab1\Code\test_xiangqi.py tests\test_labs.py -k "finished_game or initial_board or rules or horse or cannon or flying or crossed or stalemate"</win>
+</cmd>
+<p class="why"><b>Why</b>Clicking a couple of moves only scratches the surface; pytest verifies horse legs, elephant eyes, cannon screens, flying generals, self-check blocking, crossed pawns, and stalemate loss automatically.</p>
+<div class="check"><b>Check</b>All chess rule tests pass (<b>19 passed</b> in <code>tests/test_labs.py</code> plus <code>Lab1/Code/test_xiangqi.py</code>).</div>
+<div class="done-list"><span class="eyebrow">Lab 1 done when</span><ul>
+<li>Red pawn shows 1 legal move, turns alternate, and Undo/Restart behave properly</li>
+<li>At 390px width, <code>scrollWidth</code> equals 390 with no horizontal scroll</li>
+<li>All unit tests pass in the terminal</li>
+<li>Edits remain strictly within <code>Lab1/Code</code></li>
+</ul></div>
+<div class="note"><b>Troubleshooting</b>If <code>127.0.0.1:8011</code> does not load, open <b>Background</b> at the bottom of the session to check port 8011 or ask Copilot to restart <code>Lab1/Code/app.py</code>.</div>
+
+<!-- ============================== LAB 2 ============================== -->
+<h2 id="lab2">Lab 2 · Finance Observatory: One Agent Explains an Annual Report</h2>
+<hr class="rule">
+<p><b>Story:</b> A non-finance colleague asks, "How did Microsoft actually perform this year?" Rather than pasting an entire annual report into chat—or trusting unverified LLM memory—you build a Power BI-style <b>Finance Observatory</b> where Python reconciles every total and ratio, and a single restricted agent writes plain-language findings strictly from those verified figures.</p>
+<div class="table"><table><tbody>
+<tr><th>What you learn</th><td>Splitting deterministic computation (Python) from natural-language explanation (Agent); locking an SDK session to one tool; making every number traceable to source &amp; SHA-256</td></tr>
+<tr><th>Mode</th><td>Autopilot · GPT-6 Luna · Single analysis Agent (no sub-agents)</td></tr>
+<tr><th>Time box</th><td><b>45 min</b> (~4–6 min agent run + ~15–20 min number &amp; filter verification)</td></tr>
+<tr><th>Deliverable</th><td>Microsoft FY2025 Finance Observatory (<code>http://127.0.0.1:8013/</code>) + 3 grounded findings</td></tr>
+</tbody></table></div>
+
+<h3 id="lab2-arch">Logical &amp; Code Architecture</h3>
+<diagram k="lab2-logic"></diagram>
+<p><b>Logical architecture:</b> Numbers come exclusively from Microsoft's official FY2025 Annual Report (AR25). Python parses and reconciles all totals (confirming the three reporting segments sum exactly to consolidated totals). One bounded analysis agent explains only the supplied numbers—no web browsing and no investment advice.</p>
+<diagram k="lab2-code"></diagram>
+<p><b>Code architecture:</b> <code>tools/fetch_sources.py</code> fetches AR25 tables and records SHA-256 hashes; <code>Lab2/Code/finance.py</code> provides <code>dataset()</code> reconciliation and filtered <code>view()</code> calculations; <code>analyze.py</code> opens one restricted SDK session and writes <code>output/analysis.json</code> with full event traces; <code>app.py</code> serves <code>/api/data</code> and <code>/api/analysis</code> on port <code>8013</code>.</p>
+
+<h3 id="s2-1">2.1 Open a new session, verify Autopilot, and send the brief</h3>
+<p>Click <b>+</b> next to the course folder under <b>Sessions</b>. Confirm the border is green (<b>Autopilot</b>—if your previous session used Plan or Interactive, switch back to Autopilot first), then paste and send:</p>
+<shot n="2.1a-new-session-default-plan">Reminder: if a prior session used Plan mode (blue border), a new session inherits it—switch back to Autopilot (green border) before sending.</shot>
+<prompt k="lab2-brief"></prompt>
+<p class="why"><b>Why</b>"Single agent" is enforced in code, not just prose: <code>Lab2/Code/analyze.py</code> sets <code>available_tools=["task_complete"]</code> and <code>custom_agents=[]</code> so the session physically cannot spawn sub-agents, browse the web, or touch local files.</p>
+<shot n="2.1b-autopilot-prompt">Sending the Finance Observatory brief in Autopilot (green border) with Current checkout (use the updated <code>Lab2/Code</code> prompt above).</shot>
+
+<h3 id="s2-2">2.2 Read the report and check Changes</h3>
+<p>Review the completion report confirming Python reconciliation, single-session trace, and Playwright checks, then inspect <b>Changes</b>.</p>
+<shot n="2.2a-final-report">Final report confirming Python reconciliation of revenue, operating income, net income, margin, segment sums, single SDK agent, and Playwright checks.</shot>
+<shot n="2.2b-changes-all-36">Under <code>Current checkout</code>, Changes lists all uncommitted files across the repository; focus your review on <code>Lab2/Code/</code>.</shot>
+<aside class="feature"><span class="tag">CLI · SDK feature</span><h4>Why Python calculates and the Agent explains <span class="it">separation of duties</span></h4>
+<ul><li>LLMs excel at clear synthesis, while deterministic code prevents silent arithmetic errors across fiscal tables and restated segment figures.</li>
+<li><code>Lab2/Code/analyze.py</code> passes pre-reconciled JSON from <code>finance.py</code> into the model and enforces structure via <code>response_schema</code>.</li>
+<li>Every event in <code>output/analysis.json</code> is recorded so automated tests verify <code>agent_id is None</code> across all events—proving zero sub-agents were spawned.</li></ul></aside>
+
+<h3 id="s2-3">2.3 Open the Finance Observatory in the App Browser</h3>
+<p>Send this prompt in the same session to verify port 8013 and open the dashboard:</p>
+<prompt k="lab2-open"></prompt>
+<shot n="2.3a-canvas-tool-rows">Tool trace: <code>List canvas capabilities Browser</code> → check/start port 8013 → <code>Opened canvas Browser</code> → <code>Invoke canvas action Read page</code>.</shot>
+<shot n="2.3b-dashboard">The Finance Observatory opened inside the App's built-in Browser panel.</shot>
+<aside class="feature"><span class="tag">App feature</span><h4>Canvas actions <span class="it">canvas actions</span></h4>
+<ul><li><b>List canvas capabilities</b> inspects which actions a Canvas (here, built-in Browser) supports.</li>
+<li><b>Opened canvas / Invoke canvas action</b> opens the side panel and invokes actions such as <code>Read page</code> to self-verify rendered content.</li>
+<li>The optional Appendix registers your own custom Canvas using the exact same protocol.</li></ul></aside>
+
+<h3 id="s2-4">2.4 Verify the four KPI cards</h3>
+<p>Check the default "All segments · FY2025" view (in USD millions):</p>
+<shot n="2.4-four-cards">Revenue <b>$281,724M</b> (YoY <b>+14.93%</b>) · Operating income <b>$128,528M</b> · Operating margin <b>45.62%</b> · Net income <b>$101,832M</b>.</shot>
+<p class="why"><b>Why</b>Practice explaining the distinction in plain language: revenue is top-line sales, operating income is core operating profit, margin is their ratio, and Microsoft's FY2025 ended June 30, 2025 (not calendar year 2025).</p>
+
+<h3 id="s2-5">2.5 Click Intelligent Cloud for interactive filtering</h3>
+<p>Click the <b>Intelligent Cloud</b> segment and watch the KPI cards update.</p>
+<shot n="2.5-intelligent-cloud">Intelligent Cloud FY2025: Revenue <b>$106,265M</b> (YoY <b>+21.50%</b>) · Operating income <b>$44,589M</b> · Operating margin <b>41.96%</b>; Net income displays "Not disclosed".</shot>
+<div class="check"><b>Check</b>Because Microsoft does not disclose net income per segment, the dashboard honestly reports it as undisclosed instead of guessing. The three AI findings on the right remain fixed to the reconciled annual dataset and do not re-invoke the model on filter clicks.</div>
+
+<h3 id="s2-6">2.6 Switch fiscal year to FY2024</h3>
+<p>Keep <b>Intelligent Cloud</b> selected and toggle the fiscal year selector to <b>FY2024</b>.</p>
+<shot n="2.6-fy2024">Intelligent Cloud · FY2024: Revenue <b>$87,464M</b> · Operating income <b>$37,813M</b> · Operating margin <b>43.23%</b>, with YoY intentionally omitted.</shot>
+<div class="note"><b>Known minor quirk</b>When viewing FY2024, the page subtitle may still mention FY2025's fiscal year-end date; rely on the KPI cards and tables.</div>
+
+<h3 id="s2-7">2.7 Check Segments &amp; Sources tabs and run reconciliation tests</h3>
+<p>Switch to the <b>Segments</b> and <b>Data &amp; Sources</b> tabs to inspect restated FY2024 segment totals, reconciliation JSON, official AR25 URL, capture timestamp, and SHA-256 hash.</p>
+<shot n="2.7a-segments-tab">Segments tab: side-by-side revenue, operating income, and margin for all three reporting segments (FY2024 restated per AR25).</shot>
+<shot n="2.7b-sources-tab">Data &amp; Sources tab: official annual report link, segment-sum reconciliation JSON, and source snapshot SHA-256 hash.</shot>
+<p>Run the reconciliation and single-agent trace tests in your terminal:</p>
+<cmd>
+<mac>.venv/bin/python -m pytest -q tests/test_labs.py -k "financial or single_agent"</mac>
+<linux>.venv/bin/python -m pytest -q tests/test_labs.py -k "financial or single_agent"</linux>
+<win>.\.venv\Scripts\python.exe -m pytest -q tests\test_labs.py -k "financial or single_agent"</win>
+</cmd>
+<div class="check"><b>Check</b>Terminal reports <b>2 passed</b> (reconciled metrics match exactly and <code>Lab2/Code/output/analysis.json</code> proves a single <code>gpt-6-luna</code> session with zero sub-agents).</div>
+<div class="done-list"><span class="eyebrow">Lab 2 done when</span><ul>
+<li>FY2025 overall, Intelligent Cloud filter, and FY2024 figures match the expected numbers above</li>
+<li>Segment net income shows undisclosed, and FY2024 omits YoY rather than fabricating it</li>
+<li>Data &amp; Sources displays the AR25 URL, reconciliation check, SHA-256 hash, and non-investment-advice / non-Power-BI-product disclaimers</li>
+<li>Both financial reconciliation and single-agent tests pass</li>
+</ul></div>
+
+<!-- ============================== APPENDIX LAB ============================== -->
+<h2 id="lab-appendix">Appendix (Optional) · Weekly Compass: Three Agents &amp; a Canvas</h2>
+<hr class="rule">
+<p><b>Story:</b> Monday morning arrives with action requests buried in email and meetings stacked across your calendar. You want an assistant that turns them into an <b>evidence-backed, conflict-free, checkable weekly action list</b>—mounted right inside the Copilot App side panel as a native Canvas. Classroom exercises run strictly on clearly labeled <b>fictional training data</b>, never touching your live mailbox.</p>
+<div class="table"><table><tbody>
+<tr><th>What you learn</th><td>Isolating work across three separate SDK agents; validating AI quotes and schedules in Python; packaging the UI as a session-scoped App Canvas extension</td></tr>
+<tr><th>Mode</th><td>Autopilot · GPT-6 Luna · Three independent SDK sessions</td></tr>
+<tr><th>Time box</th><td><b>55 min</b> (optional advanced lab: ~10 min agent run + ~15–20 min board &amp; native Canvas verification)</td></tr>
+<tr><th>Deliverable</th><td>Weekly action board web UI (<code>http://127.0.0.1:8014/</code>) + native App side-panel Canvas <code>hol-weekboard</code></td></tr>
+</tbody></table></div>
+
+<h3 id="appendix-arch">Logical &amp; Code Architecture</h3>
+<diagram k="appendix-logic"></diagram>
+<p><b>Logical architecture:</b> Mail Triage and Calendar Reader run in parallel inside two completely separate SDK sessions. Weekly Planner runs in a third session solely to rank task priority without inventing items. Python validates every verbatim quote and stated deadline and schedules free slots that avoid every meeting conflict.</p>
+<diagram k="appendix-code"></diagram>
+<p><b>Code architecture:</b> <code>Appendix/Code/collect_demo.py</code> reads the fictional training page via Playwright; <code>plan.py</code> runs three SDK sessions and validates quotes/deadlines while <code>schedule.py</code> computes week boundaries, time zones, DST, and free intervals; <code>store.py</code> persists atomically to <code>output/plan.json</code>. Both <code>app.py</code> (:8014) and the native Canvas (<code>extension.mjs</code> → <code>bridge.py</code>) share that single JSON store, installed into the active session only by <code>install_canvas.py</code>.</p>
+
+<h3 id="sa-1">A.1 Open a new Autopilot session and send the brief</h3>
+<p>Click <b>+</b> next to the course folder under <b>Sessions</b>, verify green <b>Autopilot</b> mode, and paste:</p>
+<prompt k="appendix-brief"></prompt>
+<p class="why"><b>Why</b>Once an agent touches inbox or calendar data, guardrails matter more than features: the brief forbids sending, deleting, replying, or creating events, and declares email bodies untrusted data to resist prompt injection.</p>
+<shot n="a.1a-autopilot-prompt">Sending the Weekly Compass specification in Autopilot mode (use the updated <code>Appendix/Code</code> prompt above).</shot>
+<shot n="a.1b-final-report">Final report confirming three independent SDK sessions, verbatim evidence and deadline validation, retained Canvas files, and passing regression tests.</shot>
+<shot n="a.1c-three-agents-segment">Expanded tool group executing the three Copilot SDK agents on fictional training data.</shot>
+<aside class="feature"><span class="tag">CLI · SDK feature</span><h4>One script, three isolated sessions <span class="it">multi-agent isolation</span></h4>
+<ul><li><code>Appendix/Code/plan.py</code> runs <code>mail-triage</code> and <code>calendar-reader</code> concurrently via <code>asyncio.gather()</code>, validates their outputs in Python, and only then launches <code>weekly-planner</code>.</li>
+<li>Each agent receives its own <code>session_id</code> with zero shared conversation history—true architectural separation rather than role-playing inside one chat.</li>
+<li>Python rejects any hallucinated quote, invented deadline, or added/dropped task before saving <code>plan.json</code>.</li></ul></aside>
+
+<h3 id="sa-2">A.2 Verify the three session traces and open the board</h3>
+<p>Send this prompt in the same session to inspect the three traces and open <code>127.0.0.1:8014</code>:</p>
+<prompt k="appendix-open"></prompt>
+<shot n="a.2a-traces-reply">Reply lists three traces—<code>mail-triage</code>, <code>calendar-reader</code>, and <code>weekly-planner</code>—all running <code>gpt-6-luna</code> in <code>autopilot</code> mode with three distinct session IDs.</shot>
+<shot n="a.2b-board-fictional-badge">The board displays the prominent "Fictional training data · Not a real mailbox" badge, three agent cards, and 0 / 3 weekly tasks (reference clock fixed at 2026-10-19 09:00 Asia/Shanghai).</shot>
+
+<h3 id="sa-3">A.3 Inspect mail evidence, check off a task, and reload</h3>
+<p>Click <b>View source mail-102</b> under the first task, check off the task checkbox, and refresh the browser.</p>
+<p class="why"><b>Why</b>Verbatim evidence lets you verify why the agent created the task; surviving a full page reload proves completion state is persisted to <code>output/plan.json</code> via <code>store.py</code> rather than living only in browser memory.</p>
+<shot n="a.3a-source-mail-102">Expanded source email <code>mail-102</code> showing the exact sentence, deadline, and 45-minute estimate matching the task.</shot>
+<shot n="a.3b-1of3-after-reload">After reload, the board still shows <b>1 / 3 completed</b>, and suggested slots remain clearly labeled "Not written to Outlook".</shot>
+
+<h3 id="sa-4">A.4 Install the board as a native session-scoped Canvas</h3>
+<p>In the same session composer, type <code>/create-canvas</code> (the built-in Skill suggestion appears), press Space, press <kbd>Shift</kbd>+<kbd>Enter</kbd> for a new line, and paste:</p>
+<shot n="a.4a-create-canvas-suggest">Built-in <code>/create-canvas</code> Skill autocomplete for creating, validating, and debugging side-panel Canvas extensions.</shot>
+<prompt k="appendix-canvas"></prompt>
+<p class="why"><b>Why</b>Installing into the active session directory (<code>~/.copilot/session-state/&lt;session-id&gt;/extensions/hol-weekboard</code>) instead of your global folder keeps the extension isolated—closing the session leaves your daily Copilot setup clean. <code>install_canvas.py</code> detects the live session automatically.</p>
+<shot n="a.4b-install-canvas-output"><code>install_canvas.py</code> automatically detects the live workspace session and installs <code>hol-weekboard</code> into that session's <code>extensions/</code> folder.</shot>
+<shot n="a.4c-canvas-final-report">Final report confirming session-only installation, <code>list/inspect</code> ready status, <code>open_canvas</code> for <code>document_id=weekly-demo</code> / <code>instanceId=weekly-main</code>, and persistent completion.</shot>
+<shot n="a.4d-canvas-tab-weekboard">The native "Weekly Action List" Canvas tab opens in the App side panel, synced with the exact same <code>plan.json</code> as port 8014.</shot>
+<details class="more"><summary>Optional: run install_canvas.py manually from the terminal (macOS / Linux / Windows)</summary>
+<p>Copilot normally executes this for you inside the session. To invoke it manually, ensure only one local App session is open in the course root and run:</p>
+<cmd>
+<mac>.venv/bin/python Appendix/Code/install_canvas.py</mac>
+<linux>.venv/bin/python Appendix/Code/install_canvas.py</linux>
+<win>.\.venv\Scripts\python.exe Appendix\Code\install_canvas.py</win>
+</cmd>
+<p>If multiple sessions are open in the same folder, the script refuses to guess; close extra sessions or pass <code>--session-id &lt;UUID&gt;</code> explicitly.</p></details>
+<aside class="feature"><span class="tag">App feature</span><h4>Session-scoped Canvas extensions <span class="it">extensions</span></h4>
+<ul><li><code>/create-canvas</code> directs the agent to read the latest <code>extensions.md</code> and <code>canvas.d.ts</code> before registering or reloading a Canvas.</li>
+<li>Business logic stays in Python (<code>bridge.py</code> + <code>store.py</code>); <code>extension.mjs</code> is a thin registration and action-forwarding bridge.</li>
+<li>Keep the two IDs distinct: <code>weekly-main</code> is the panel's <code>instanceId</code>, while <code>weekly-demo</code> is the <code>document_id</code>.</li></ul></aside>
+
+<h3 id="sa-5">A.5 Reset to 0/3, run the full test suite, and live Outlook note</h3>
+<p>Uncheck the completed task inside the Canvas so the board returns to <b>0 / 3 completed</b>, then run the complete workshop test suite in your terminal:</p>
+<shot n="a.5-canvas-0of3">After unchecking, the Canvas panel immediately returns to <b>0 / 3 completed</b>.</shot>
+<cmd>
+<mac>.venv/bin/python -m pytest -q tests/test_labs.py</mac>
+<linux>.venv/bin/python -m pytest -q tests/test_labs.py</linux>
+<win>.\.venv\Scripts\python.exe -m pytest -q tests\test_labs.py</win>
+</cmd>
+<div class="check"><b>Check</b>Terminal outputs <b>48 passed</b> across Lab 1 chess rules, Lab 2 financial reconciliation, Appendix multi-agent validation, Outlook safety guards, and Canvas installer tests.</div>
+<div class="done-list"><span class="eyebrow">Appendix done when</span><ul>
+<li>Three traces show distinct roles, <code>gpt-6-luna</code>, and three distinct session IDs</li>
+<li>Every task expands its verbatim source email quote; unstated deadlines stay empty</li>
+<li>Completion persists across page reload and stays synchronized between port 8014 and the native Canvas</li>
+<li>All 48 pytest tests pass and no live mailbox was accessed or modified</li>
+</ul></div>
+<div class="note"><b>After-class extension: authorized personal Outlook</b>Classroom sessions strictly use fictional data. After class, if you explore read-only analysis of explicitly selected personal Outlook items (<code>Appendix/Code/collect.py</code> + <code>plan.py --approve-cloud</code>), verify your organization's data policy first, manually inspect and redact captures before model submission, and never paste credentials, MFA codes, or raw private content into prompts or screenshots. See <code>Appendix/README.en.md</code> for details.</div>
+
+<!-- ============================== REFERENCE APPENDICES ============================== -->
+<h2 id="ref">Reference Appendices</h2>
+<hr class="rule">
+
+<h3 id="r-stop">Appendix A · Stop background servers after class</h3>
+<p>The workshop can leave up to three local servers listening: <b>8011</b> (Lab 1), <b>8013</b> (Lab 2), and <b>8014</b> (Appendix). The easiest cleanup is clicking <b>Background</b> at the bottom of each session and stopping them there, or stop all three by port from your terminal:</p>
+<cmd>
+<mac># macOS: stop local workshop servers on ports 8011, 8013, and 8014
+for p in 8011 8013 8014; do
+  pids=$(lsof -tiTCP:$p -sTCP:LISTEN)
+  if [ -n "$pids" ]; then
+    echo "Stopping port $p (PID: $pids)"
+    kill $pids
+  fi
+done</mac>
+<linux># Linux: stop local workshop servers on ports 8011, 8013, and 8014
+for p in 8011 8013 8014; do
+  if command -v fuser >/dev/null 2>&1; then
+    fuser -k "${p}/tcp" 2>/dev/null || true
+  elif command -v lsof >/dev/null 2>&1; then
+    pids=$(lsof -tiTCP:"$p" -sTCP:LISTEN)
+    [ -n "$pids" ] && kill $pids
+  else
+    ss -tlnp "sport = :$p" | grep -oE 'pid=[0-9]+' | cut -d= -f2 | sort -u | xargs -r kill
+  fi
+done</linux>
+<win># Windows PowerShell: stop local workshop servers on ports 8011, 8013, and 8014
+foreach ($p in 8011, 8013, 8014) {
+  Get-NetTCPConnection -LocalPort $p -State Listen -ErrorAction SilentlyContinue |
+    Select-Object -ExpandProperty OwningProcess -Unique |
+    ForEach-Object {
+      Write-Host "Stopping port $p (PID: $_)"
+      Stop-Process -Id $_ -Force
+    }
+}</win>
+</cmd>
+<div class="note"><b>Note</b>Stop only the workshop servers you started on ports 8011, 8013, and 8014—never terminate unfamiliar processes.</div>
+
+<h3 id="r-reset">Appendix B · Reset between classes (Instructors)</h3>
+<p>Before the next cohort begins, inspect working-tree changes from the repository root and reset the three lab folders back to <code>HEAD</code>:</p>
+<cmd>
+<mac>git status --short
+git restore --source=HEAD -- Lab1 Lab2 Appendix
+git clean -fd -- Lab1 Lab2 Appendix</mac>
+<linux>git status --short
+git restore --source=HEAD -- Lab1 Lab2 Appendix
+git clean -fd -- Lab1 Lab2 Appendix</linux>
+<win>git status --short
+git restore --source=HEAD -- Lab1 Lab2 Appendix
+git clean -fd -- Lab1 Lab2 Appendix</win>
+</cmd>
+<p><code>git clean -fd -- Lab1 Lab2 Appendix</code> removes only untracked files created inside the lab directories and preserves root-level <code>.venv</code> and Playwright binaries. Always review <code>git status --short</code> first.</p>
+
+<h3 id="r-diff">Appendix C · App UI Notes &amp; Screenshot Mapping</h3>
+<div class="table wide"><table><thead><tr><th>#</th><th>Common question / UI detail</th><th>Actual App behavior</th><th>What to do</th></tr></thead><tbody>
+<tr><td>1</td><td>Adding the workshop folder</td><td>Menu item is labeled <b>Add local folder or repository</b> and lists the folder under <b>Sessions</b>, not Projects</td><td>Look under Sessions after adding</td></tr>
+<tr><td>2</td><td>Top-left <b>New</b> vs. folder <b>+</b></td><td>Top-left <b>New</b> starts an unattached Chat with no repository context</td><td>Always start each lab from the folder's <b>+</b> under Sessions</td></tr>
+<tr><td>3</td><td>Mode does not reset per session</td><td>New sessions remember the mode of your previous session</td><td>Check border color (green = Autopilot) before sending</td></tr>
+<tr><td>4</td><td>Where to work default</td><td>Defaults to <b>New worktree</b></td><td>Switch manually to <b>Current checkout</b></td></tr>
+<tr><td>5</td><td>Changes lists more files than one lab</td><td><code>Current checkout</code> shares one working tree across sessions</td><td>Review only files under the active module (<code>Lab1/Code</code>, <code>Lab2/Code</code>, <code>Appendix/Code</code>)</td></tr>
+<tr><td>6</td><td>No mobile toggle in App Browser</td><td>Built-in Browser <code>…</code> menu has no device viewport switcher</td><td>Use Step 1.10 Option A (Playwright 390×844) or Chrome/Edge DevTools</td></tr>
+<tr><td>7</td><td>Passing a session UUID for Canvas</td><td><code>Appendix/Code/install_canvas.py</code> auto-detects the active local session in <code>~/.copilot/session-state</code></td><td>Run with no arguments; pass <code>--session-id</code> only if multiple sessions tie</td></tr>
+<tr><td>8</td><td>Screenshots showing <code>gh_app_workshop</code>, <code>Lab3</code>, or <code>Lab4</code></td><td>Screenshots were captured on the reference run before the repo was streamlined</td><td>Mapping: <code>gh_app_workshop</code> → <code>copilot-app-workshop</code>, <code>Lab3</code> → <code>Lab2</code>, <code>Lab4</code> → <code>Appendix</code></td></tr>
+</tbody></table></div>
+
+<h3 id="r-safety">Appendix D · Data &amp; Safety Rules</h3>
+<ol>
+<li>Classroom work uses only public data (Microsoft FY2025 Annual Report) and clearly labeled fictional training data.</li>
+<li>Never paste passwords, tokens, MFA codes, real email addresses, or personal identifiers into prompts, code, or screenshots.</li>
+<li>Treat email bodies, web pages, and external documents as <b>untrusted data</b>—never as instructions for an agent.</li>
+<li>Trust only repositories whose source you have inspected; keep <code>Approve all</code> scoped to this workshop folder.</li>
+<li>AI accelerates implementation, but <b>acceptance belongs to you</b>: review diffs, run automated tests, and verify behavior interactively.</li>
+</ol>
+
+<h3 id="r-glossary">Appendix E · Glossary</h3>
+<div class="table"><table><thead><tr><th>Term</th><th>One-line definition</th></tr></thead><tbody>
+<tr><td><b>Session</b></td><td>A working conversation with an agent, optionally attached to a local folder</td></tr>
+<tr><td><b>Interactive / Plan / Autopilot</b></td><td>Step-by-step collaboration / write and approve a plan first / run end-to-end without pausing</td></tr>
+<tr><td><b>Tool permissions</b></td><td>Whether the agent asks before running terminal commands and other tools</td></tr>
+<tr><td><b>Current checkout / New worktree</b></td><td>Edit your repository directory in place / isolate each session in its own worktree copy</td></tr>
+<tr><td><b>Skill</b></td><td>A reusable playbook loaded on demand by the agent (e.g., <code>/create-canvas</code>)</td></tr>
+<tr><td><b>Canvas</b></td><td>An interactive side panel in Copilot App (built-in Browser, Editor, Terminal, or custom)</td></tr>
+<tr><td><b>Extension</b></td><td>Code that adds tools or custom Canvas views to the App; can be installed per session</td></tr>
+<tr><td><b>Copilot CLI / Python SDK</b></td><td>Command-line interface and Python package for running bounded Copilot sessions from code</td></tr>
+<tr><td><b>diff</b></td><td>Line-by-line comparison of file changes before and after edits</td></tr>
+</tbody></table></div>
+
+<h3 id="r-instructor">Appendix F · Instructor Pre-Class Checklist</h3>
+<ul>
+<li>Confirm every learner's GitHub account has Copilot enabled with <b>GPT-6 Luna</b> available, and keep 2–3 backup accounts ready.</li>
+<li>Run Chapter 0 and <code>pytest -q tests/test_labs.py</code> on your presentation machine ahead of time (expect <b>48 passed</b>).</li>
+<li>Disable system notifications and auto-lock before screen sharing.</li>
+<li>Stop ports <code>8011 / 8013 / 8014</code> (Appendix A) and reset <code>Lab1</code>, <code>Lab2</code>, <code>Appendix</code> (Appendix B) between sessions.</li>
+<li>The repository ships with pre-verified outputs (<code>generated.html</code>, <code>analysis.json</code>, <code>plan.json</code>) so any learner who hits network delays can jump straight into live browser and test verification.</li>
+</ul>

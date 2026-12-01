@@ -1,0 +1,7 @@
+I am building a Chinese Chess (Xiangqi) web game for non-technical colleagues.
+Only edit files under Lab1/Code; do not spawn sub-agents.
+Use Python for all move rules and minimal HTML/CSS/JS for the browser UI.
+Keep the board playable for two players on one screen, Red moves first, and clicking a piece shows its legal targets.
+Enforce horse leg blocking, elephant eye blocking, cannon screen, flying generals, no self-check, undo, and restart.
+Do not add AI opponents, user accounts, or a database.
+Read the existing code first, then implement and verify with real Playwright clicks.
