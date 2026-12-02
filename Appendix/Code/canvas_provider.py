@@ -18,10 +18,10 @@ ACTION_SCHEMA = {"type": "object", "properties": {
     "id": {"type": "string"}, "done": {"type": "boolean"}},
     "required": ["id", "done"], "additionalProperties": False}
 DECLARATION = CanvasDeclaration(
-    id="weekly-compass", display_name="每周行动清单",
-    description="查看多 Agent 整理的本周任务，核对来源并保存本地完成状态。",
+    id="weekly-compass", display_name="每週行動清單",
+    description="檢視多 Agent 整理的本週任務，核對來源並儲存本機完成狀態。",
     input_schema=OPEN_SCHEMA,
-    actions=[CanvasAction(name="complete", description="设置本地任务完成状态", input_schema=ACTION_SCHEMA)],
+    actions=[CanvasAction(name="complete", description="設定本機任務完成狀態", input_schema=ACTION_SCHEMA)],
 )
 
 
@@ -43,7 +43,7 @@ class WeeklyCanvas(CanvasHandler):
         self.panels.add(ctx.instance_id)
         return CanvasProviderOpenResult(
             url=f"http://127.0.0.1:{self.server.server_port}/",
-            title="每周行动清单 · 虚构练习数据",
+            title="每週行動清單 · 虛構練習資料",
             status="ready",
         )
 

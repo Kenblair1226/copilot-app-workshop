@@ -20,7 +20,7 @@ def plain(value):
 async def run_json(client, role, prompt, schema, mode="autopilot"):
     models = [plain(model) for model in await client.list_models()]
     if MODEL not in [model["id"] for model in models]:
-        raise RuntimeError("当前账户不可用 gpt-6-luna；不会静默替换其他模型。")
+        raise RuntimeError("目前帳號不可用 gpt-6-luna；不會靜默替換其他模型。")
     async with await client.create_session(
         model=MODEL,
         name=f"HOL {role}",
@@ -48,7 +48,7 @@ async def run_json(client, role, prompt, schema, mode="autopilot"):
             timeout=240,
         )
         if message is None or not message.data.content:
-            raise RuntimeError(f"{role}: 模型未返回结果，停止而不是伪造成功。")
+            raise RuntimeError(f"{role}: 模型未回傳結果，停止而不是偽造成功。")
         text = message.data.content.strip()
         if text.startswith("```"):
             text = text.split("\n", 1)[1].rsplit("```", 1)[0]

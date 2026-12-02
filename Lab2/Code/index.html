@@ -1,28 +1,29 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-TW">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <title>经营观察室 · 微软 FY2025</title>
+  <title>經營觀察室 · 微軟 FY2025</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23e8c85b'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='19' fill='%23202630'%3EM%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="/" aria-label="经营观察室首页">
+    <a class="brand" href="/" aria-label="經營觀察室首頁">
       <span class="brand-mark">M</span>
-      <span>经营观察室</span>
+      <span>經營觀察室</span>
     </a>
     <div class="topbar-meta">
       <span>MICROSOFT · ANNUAL REPORT</span>
-      <span class="privacy">单一分析 Agent</span>
+      <span class="privacy">單一分析 Agent</span>
     </div>
   </header>
 
   <div class="app-shell">
-    <aside class="sidebar" aria-label="工作区">
-      <div class="side-icon active" title="财报观察室">▦</div>
-      <div class="side-caption">财报</div>
+    <aside class="sidebar" aria-label="工作區">
+      <div class="side-icon active" title="財報觀察室">▦</div>
+      <div class="side-caption">財報</div>
       <div class="side-icon" aria-hidden="true">◫</div>
       <div class="side-caption">洞察</div>
       <div class="sidebar-footer">FY<br>25</div>
@@ -31,12 +32,12 @@
     <main>
       <section class="page-heading">
         <div>
-          <p class="eyebrow">年度经营 · 数据观察</p>
-          <h1>把数字，变成看得懂的故事。</h1>
-          <p class="intro">微软财报观察室 · FY2025 截至 2025 年 6 月 30 日 · 金额：百万美元</p>
+          <p class="eyebrow">年度經營 · 資料觀察</p>
+          <h1>把數字，變成看得懂的故事。</h1>
+          <p class="intro">微軟財報觀察室 · FY2025 截至 2025 年 6 月 30 日 · 金額：百萬美元</p>
         </div>
         <label class="year-filter" for="year">
-          <span>查看财年</span>
+          <span>檢視財年</span>
           <select id="year">
             <option value="2025">FY2025</option>
             <option value="2024">FY2024</option>
@@ -44,13 +45,13 @@
         </label>
       </section>
 
-      <nav class="tabs" aria-label="财报视图" role="tablist">
-        <button type="button" class="active" data-view="overview" role="tab" aria-selected="true">经营概览</button>
-        <button type="button" data-view="segments" role="tab" aria-selected="false">业务分部</button>
-        <button type="button" data-view="source" role="tab" aria-selected="false">数据与来源</button>
+      <nav class="tabs" aria-label="財報檢視" role="tablist">
+        <button type="button" class="active" data-view="overview" role="tab" aria-selected="true">經營概覽</button>
+        <button type="button" data-view="segments" role="tab" aria-selected="false">業務分部</button>
+        <button type="button" data-view="source" role="tab" aria-selected="false">資料與來源</button>
       </nav>
 
-      <p id="loading" class="status">正在读取年报数据与单 Agent 分析…</p>
+      <p id="loading" class="status">正在讀取年報資料與單 Agent 分析…</p>
       <p id="error" class="error" role="alert"></p>
 
       <section id="overview" data-panel role="tabpanel">
@@ -60,23 +61,23 @@
             <div class="panel-heading">
               <div>
                 <p class="eyebrow">REVENUE BY SEGMENT</p>
-                <h2>营收来自哪些业务？</h2>
+                <h2>營收來自哪些業務？</h2>
               </div>
-              <span id="selected-segment" class="selection-chip">全部业务</span>
+              <span id="selected-segment" class="selection-chip">全部業務</span>
             </div>
-            <p class="muted">选择一条业务，概览数字会同步筛选。条形图显示分部营收。</p>
+            <p class="muted">選擇一條業務，概覽數字會同步篩選。長條圖顯示分部營收。</p>
             <div id="bars" class="bar-list"></div>
-            <button id="clear" class="quiet-button" type="button">清除分部筛选</button>
+            <button id="clear" class="quiet-button" type="button">清除分部篩選</button>
           </article>
 
           <article class="panel insight-panel">
             <p class="eyebrow">✦ SINGLE-AGENT INSIGHTS</p>
-            <h2 id="analysis-title">正在准备分析…</h2>
+            <h2 id="analysis-title">正在準備分析…</h2>
             <div id="findings" class="findings"></div>
             <p id="trace" class="trace"></p>
           </article>
         </div>
-        <p class="disclaimer">财务事实取自微软年报 · 比率与对账由 Python 计算 · 仅作信息观察，不构成投资建议</p>
+        <p class="disclaimer">財務事實取自微軟年報 · 比率與對帳由 Python 計算 · 僅作資訊觀察，不構成投資建議</p>
       </section>
 
       <section id="segments" data-panel role="tabpanel" hidden>
@@ -84,7 +85,7 @@
           <div class="panel-heading">
             <div>
               <p class="eyebrow">SEGMENT VIEW</p>
-              <h2>业务分部 · 同一张年报口径</h2>
+              <h2>業務分部 · 同一張年報口徑</h2>
             </div>
             <span id="segment-year" class="muted"></span>
           </div>
@@ -93,30 +94,30 @@
             <table>
               <thead>
                 <tr>
-                  <th scope="col">业务分部</th>
-                  <th scope="col">营收</th>
-                  <th scope="col">营业利润</th>
-                  <th scope="col">营业利润率</th>
+                  <th scope="col">業務分部</th>
+                  <th scope="col">營收</th>
+                  <th scope="col">營業利益</th>
+                  <th scope="col">營業利益率</th>
                 </tr>
               </thead>
               <tbody id="segment-table"></tbody>
             </table>
           </div>
-          <p class="muted">点击业务名称可筛选该分部；净利润没有按分部披露。</p>
+          <p class="muted">點擊業務名稱可篩選該分部；淨利未按分部揭露。</p>
         </article>
       </section>
 
       <section id="source" data-panel role="tabpanel" hidden>
         <article class="panel source-panel">
           <p class="eyebrow">SOURCE & METHOD</p>
-          <h2>每一个数字，都能回到原文。</h2>
+          <h2>每一個數字，都能回到原文。</h2>
           <p><a href="https://www.microsoft.com/investor/reports/ar25/index.html" target="_blank" rel="noopener noreferrer">Microsoft Annual Report 2025 ↗</a></p>
-          <p class="muted">财务摘要、分部业绩及综合收益表 · 单位为百万美元</p>
-          <h3>分部之和核对</h3>
+          <p class="muted">財務摘要、分部業績及綜合損益表 · 單位為百萬美元</p>
+          <h3>分部之和核對</h3>
           <pre id="reconciliation"></pre>
-          <h3>来源快照</h3>
+          <h3>來源快照</h3>
           <pre id="provenance"></pre>
-          <p class="product-note">这是 Power BI 风格的教学界面，不是 Microsoft Power BI 产品或嵌入报表。模型只解释下方提供的数据，不联网补数，也不提供投资建议。</p>
+          <p class="product-note">這是 Power BI 風格的教學介面，不是 Microsoft Power BI 產品或嵌入報表。模型只解釋下方提供的資料，不連網補數，也不提供投資建議。</p>
         </article>
       </section>
     </main>

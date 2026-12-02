@@ -7,8 +7,16 @@ const root = path.resolve(import.meta.dirname, "..");
 const site = path.join(root, "_site");
 
 const README_DIRS = ["", "Lab1", "Lab2", "Appendix"];
-// Common Simplified-only characters that should never appear in Traditional Chinese / English manuals
-const SIMPLIFIED_ONLY_RE = /[简体户发设运检计图节页选录验数账览闭关态换击览网标显输写复执载链错请确须进组项总让说给这会时过动开]/;
+// Common Simplified-only characters (encoded as Unicode escapes so this test file contains zero Simplified glyphs)
+const SIMPLIFIED_ONLY_RE = new RegExp(
+    "[" +
+    "\\u7b80\\u4f53\\u6237\\u53d1\\u8bbe\\u8fd0\\u68c0\\u8ba1\\u56fe\\u8282\\u9875\\u9009\\u5f55\\u9a8c\\u6570\\u8d26" +
+    "\\u89c8\\u95ed\\u5173\\u6001\\u6362\\u51fb\\u7f51\\u6807\\u663e\\u8f93\\u5199\\u590d\\u6267\\u8f7d\\u94fe\\u9519" +
+    "\\u8bf7\\u786e\\u987b\\u8fdb\\u7ec4\\u9879\\u603b\\u8ba9\\u8bf4\\u7ed9\\u8fd9\\u4f1a\\u65f6\\u8fc7\\u52a8\\u5f00" +
+    "\\u4e1a\\u52a1\\u51c0\\u6da6\\u8425\\u7b5b\\u90ae\\u5386\\u865a\\u7ec3\\u4e60\\u8bae\\u8bc1\\u8bb0\\u5b66\\u5b9e" +
+    "\\u4e3a\\u4e2a\\u5bf9\\u6ca1\\u8fd8\\u5e05\\u5c06\\u9a6c\\u8f66\\u7ea2\\u76d8\\u62e9\\u70b9\\u73b0\\u8f6e\\u7ed3" +
+    "]"
+);
 
 test("build outputs single-page bilingual manual, redirect, .nojekyll, and all 100 UI screenshots", async () => {
     await access(path.join(site, "index.html"));
@@ -36,7 +44,7 @@ test("site contains only Traditional Chinese and English editions (no Simplified
     assert.match(html, /data-set-lang="tw"/);
     assert.match(html, /data-set-lang="en"/);
     assert.doesNotMatch(html, /data-set-lang="cn"|data-lang="cn"/);
-    assert.doesNotMatch(html, /简体中文|簡體中文/);
+    assert.doesNotMatch(html, /\u7b80\u4f53\u4e2d\u6587|簡體中文/);
     assert.match(html, /<article class="edition" data-lang="tw" lang="zh-Hant"/);
     assert.match(html, /<article class="edition" data-lang="en" lang="en"/);
 
@@ -108,7 +116,7 @@ test("site excludes removed video lab, third-party setup scripts, and private li
     const html = await readFile(path.join(site, "index.html"), "utf8");
     assert.doesNotMatch(html, /HyperFrames|edge-tts|ffmpeg/i);
     assert.doesNotMatch(html, /mykey\.itdnd\.us|bootstrap\.sh|setup\.sh|doctor\.py|packagefeedproxy/i);
-    assert.doesNotMatch(html, /20 [个個]忙碌事件/);
+    assert.doesNotMatch(html, /20 [\u4e2a個]忙碌事件/);
     assert.doesNotMatch(html, /live-calendar-sunday\.png/);
     assert.doesNotMatch(html, /verification\/native-ui/);
     await assert.rejects(access(path.join(site, "Appendix", "Code", "private")));
@@ -153,7 +161,7 @@ test("repository READMEs are Traditional Chinese + English only (no *.traditiona
 
             // Exclude removed content and private live-account details
             assert.doesNotMatch(content, /HyperFrames|edge-tts|ffmpeg/i, `${dir || "root"}/${label}`);
-            assert.doesNotMatch(content, /20 [个個]忙碌事件|live-calendar-sunday\.png|verification\/native-ui/, `${dir || "root"}/${label}`);
+            assert.doesNotMatch(content, /20 [\u4e2a個]忙碌事件|live-calendar-sunday\.png|verification\/native-ui/, `${dir || "root"}/${label}`);
         }
     }
 
@@ -172,4 +180,35 @@ test("repository READMEs are Traditional Chinese + English only (no *.traditiona
     assert.equal(Number(lab2En.match(/Time box: \*\*(\d+) minutes\*\*/)?.[1]), 45);
     assert.equal(Number(appEn.match(/Time box: \*\*(\d+) minutes\*\*/)?.[1]), 55);
 });
+
+test("all repository code, data, and docs contain zero Simplified Chinese or Simplified locale tags", async () => {
+    const SKIP_DIRS = new Set([".git", "_site", "node_modules", ".venv", "__pycache__", ".pytest_cache", ".playwright-mcp"]);
+    const TEXT_EXTS = new Set([".md", ".html", ".htm", ".js", ".mjs", ".css", ".py", ".json", ".txt", ".yml", ".yaml"]);
+    const SIMPLIFIED_LOCALE_RE = new RegExp("\\bzh[-_]" + "CN\\b", "i");
+
+    async function walk(dir) {
+        const entries = await readdir(dir, { withFileTypes: true });
+        const files = [];
+        for (const entry of entries) {
+            if (SKIP_DIRS.has(entry.name)) continue;
+            const full = path.join(dir, entry.name);
+            if (entry.isDirectory()) {
+                files.push(...(await walk(full)));
+            } else if (TEXT_EXTS.has(path.extname(entry.name).toLowerCase())) {
+                files.push(full);
+            }
+        }
+        return files;
+    }
+
+    const files = await walk(root);
+    for (const file of files) {
+        const rel = path.relative(root, file);
+        const text = await readFile(file, "utf8");
+        const simp = text.match(SIMPLIFIED_ONLY_RE);
+        assert.equal(simp, null, `${rel} contains Simplified Chinese character: "${simp?.[0]}"`);
+        assert.doesNotMatch(text, SIMPLIFIED_LOCALE_RE, `${rel} contains Simplified Chinese locale tag`);
+    }
+});
+
 

@@ -47,7 +47,7 @@ async def main(args):
                     await page.goto(opened.url)
                     await page.locator(".task").first.wait_for()
                     assert await page.locator(".task").count() == 3
-                    await page.screenshot(path=str(ROOT / "../screenshots/08-extension-renderer.png"))
+                    await page.screenshot(path=str(ROOT / "output/extension-renderer.png"))
                     await browser.close()
                 first = state["tasks"][0]
                 response = await session.rpc.canvas.action.invoke(CanvasActionInvokeRequest(
@@ -77,7 +77,7 @@ async def main(args):
                     await session.rpc.canvas.close(CanvasCloseRequest(instance_id=f"peer-{index}"))
                     await session.rpc.canvas.close(CanvasCloseRequest(instance_id=instance_id))
                 report["checks"].append("close/reopen x3: persisted state and stable shared Python bridge")
-                (ROOT / "../../verification/canvas-extension.json").write_text(
+                (ROOT / "output/canvas-extension.json").write_text(
                     json.dumps(report, ensure_ascii=False, indent=2))
                 print(json.dumps(report, ensure_ascii=False, indent=2))
             finally:

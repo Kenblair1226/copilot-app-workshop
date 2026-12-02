@@ -29,7 +29,7 @@ def make_server(root, port, get_api=None, post_api=None, files=None):
             if path in public:
                 file = root / public[path]
                 if not file.is_file():
-                    self.reply(404, {"error": "文件尚未生成，请先执行 README 中的前置命令。"})
+                    self.reply(404, {"error": "檔案尚未生成，請先執行 README 中的前置命令。"})
                     return
                 mime = mimetypes.guess_type(file)[0] or "application/octet-stream"
                 self.reply(200, file.read_bytes(), mime + ("; charset=utf-8" if mime.startswith("text/") else ""))
@@ -43,11 +43,11 @@ def make_server(root, port, get_api=None, post_api=None, files=None):
 
         def do_POST(self):
             if self.headers.get("X-Workshop") != "1":
-                self.reply(403, {"error": "需要同源实验页面的 X-Workshop 请求标记。"})
+                self.reply(403, {"error": "需要同源實驗頁面的 X-Workshop 請求標記。"})
                 return
             origin = self.headers.get("Origin")
             if origin and origin != f"http://{self.headers.get('Host')}":
-                self.reply(403, {"error": "拒绝跨来源写入。"})
+                self.reply(403, {"error": "拒絕跨來源寫入。"})
                 return
             length = int(self.headers.get("Content-Length", "0"))
             if not 0 < length <= 16384:
@@ -55,7 +55,7 @@ def make_server(root, port, get_api=None, post_api=None, files=None):
                 return
             try:
                 if not post_api:
-                    raise ValueError("此实验没有写入接口。")
+                    raise ValueError("此實驗沒有寫入介面。")
                 body = json.loads(self.rfile.read(length))
                 if not isinstance(body, dict):
                     raise ValueError("JSON body must be an object")
@@ -68,10 +68,10 @@ def make_server(root, port, get_api=None, post_api=None, files=None):
 
 def serve(root, port, **kwargs):
     server = make_server(root, port, **kwargs)
-    print(f"实验已启动：http://127.0.0.1:{server.server_port}", flush=True)
+    print(f"實驗已啟動：http://127.0.0.1:{server.server_port}", flush=True)
     try:
         server.serve_forever()
     except KeyboardInterrupt:
-        print("\n实验已停止。")
+        print("\n實驗已停止。")
     finally:
         server.server_close()

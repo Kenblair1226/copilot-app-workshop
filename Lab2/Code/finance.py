@@ -34,16 +34,16 @@ def dataset():
     for metric, years in expected_metrics.items():
         for year, expected in years.items():
             if metrics[metric][year] != expected:
-                raise ValueError(f"{metric} FY{year} 不符合指定年报中的核对值。")
+                raise ValueError(f"{metric} FY{year} 不符合指定年報中的核對值。")
     reconciliation = {}
     margins = {}
     for year in ("2025", "2024"):
         revenue_sum = sum(s["revenue"][year] for s in segments)
         income_sum = sum(s["operating_income"][year] for s in segments)
         if revenue_sum != metrics["Revenue"][year]:
-            raise ValueError(f"FY{year} 业务分部营收与总营收不一致，请检查源表。")
+            raise ValueError(f"FY{year} 業務分部營收與總營收不一致，請檢查來源表。")
         if income_sum != metrics["Operating income"][year]:
-            raise ValueError(f"FY{year} 业务分部营业利润与总营业利润不一致，请检查源表。")
+            raise ValueError(f"FY{year} 業務分部營業利益與總營業利益不一致，請檢查來源表。")
         reconciliation[year] = {
             "segment_revenue_sum": revenue_sum,
             "reported_revenue": metrics["Revenue"][year],
@@ -57,7 +57,7 @@ def dataset():
             )
     source = json.loads((ROOT / "data/source.json").read_text())
     if source.get("url") != "https://www.microsoft.com/investor/reports/ar25/index.html":
-        raise ValueError("数据来源不是指定的 Microsoft FY2025 年报。")
+        raise ValueError("資料來源不是指定的 Microsoft FY2025 年報。")
     return {"metrics": metrics, "segments": segments, "reconciliation": reconciliation,
             "validation": {
                 "reported_metrics_match": True,
@@ -71,7 +71,7 @@ def dataset():
 
 def _view(data, year, segment):
     if year not in ("2025", "2024"):
-        raise ValueError("只支持 FY2025 和 FY2024")
+        raise ValueError("僅支援 FY2025 和 FY2024")
     revenue = data["metrics"]["Revenue"][year]
     income = data["metrics"]["Operating income"][year]
     previous = data["metrics"]["Revenue"]["2024"]

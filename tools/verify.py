@@ -26,7 +26,7 @@ def process(command, url, name, cwd=ROOT):
         try:
             for _ in range(160):
                 if child.poll() is not None:
-                    raise RuntimeError(f"{name} 提前退出，请检查 {log_path}")
+                    raise RuntimeError(f"{name} 提前結束，請檢查 {log_path}")
                 try:
                     with urllib.request.urlopen(url, timeout=1) as r:
                         if r.status == 200:
@@ -34,7 +34,7 @@ def process(command, url, name, cwd=ROOT):
                 except (urllib.error.URLError, TimeoutError):
                     time.sleep(.25)
             else:
-                raise RuntimeError(f"{name} 未就绪")
+                raise RuntimeError(f"{name} 未就緒")
             yield
         finally:
             child.terminate()
@@ -76,7 +76,7 @@ def main():
             page.goto("http://127.0.0.1:8011/generated.html")
             expect(page.locator(".cell")).to_have_count(90)
             expect(page.locator(".piece")).to_have_count(32)
-            expect(page.locator("#status")).to_contain_text("红方")
+            expect(page.locator("#status")).to_contain_text("紅方")
             shot(page, "Lab1", "03-generated-game.png")
             page.locator('[data-x="0"][data-y="6"]').click()
             expect(page.locator(".target")).to_have_count(1)
@@ -85,10 +85,10 @@ def main():
             expect(page.locator("#status")).to_contain_text("黑方")
             expect(page.locator("#status")).to_contain_text("1 步")
             shot(page, "Lab1", "05-first-move.png")
-            page.get_by_role("button", name="悔一步", exact=True).click()
+            page.get_by_role("button", name="悔棋", exact=True).click()
             expect(page.locator("#status")).to_contain_text("0 步")
             shot(page, "Lab1", "06-undo.png")
-            page.get_by_role("button", name="重新开局", exact=True).click()
+            page.get_by_role("button", name="重新開局", exact=True).click()
             expect(page.locator(".piece")).to_have_count(32)
             page.set_viewport_size({"width": 390, "height": 1100})
             assert page.evaluate("document.documentElement.scrollWidth<=window.innerWidth")
@@ -99,22 +99,22 @@ def main():
             expect(page.locator("#cards")).to_contain_text("281,724")
             expect(page.locator("#findings .finding")).to_have_count(3)
             shot(page, "Lab2", "03-overview.png")
-            page.get_by_role("button", name="筛选 Intelligent Cloud").click()
+            page.get_by_role("button", name="篩選分部：Intelligent Cloud").click()
             expect(page.locator("#cards")).to_contain_text("106,265")
             shot(page, "Lab2", "04-cloud-filter.png")
             page.locator("#year").select_option("2024")
             expect(page.locator("#cards")).to_contain_text("87,464")
             shot(page, "Lab2", "05-year-filter.png")
-            page.get_by_role("button", name="业务分部", exact=True).click()
+            page.get_by_role("tab", name="業務分部", exact=True).click()
             expect(page.locator("#segment-table tr")).to_have_count(3)
             shot(page, "Lab2", "06-segment-view.png")
-            page.get_by_role("button", name="数据与来源", exact=True).click()
+            page.get_by_role("tab", name="資料與來源", exact=True).click()
             expect(page.locator("#provenance")).to_contain_text("sha256")
             shot(page, "Lab2", "07-source-view.png")
             report["checks"].append("Lab2 totals, single-agent narrative, cloud/year cross-filter and provenance views")
             page.goto("http://127.0.0.1:8014/")
             expect(page.locator(".task")).to_have_count(3)
-            expect(page.locator("#mode")).to_contain_text("虚构")
+            expect(page.locator("#mode")).to_contain_text("虛構")
             shot(page, "Appendix", "04-weekly-board.png")
             page.locator("details").first.locator("summary").click()
             expect(page.locator("blockquote").first).to_be_visible()

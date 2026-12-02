@@ -1,3 +1,4 @@
+// Presentation only: every financial total, margin, and filter view is computed in Python.
 let data;
 let year = "2025";
 let selectedSegment = "all";
@@ -10,26 +11,26 @@ const currentView = () => data.views[year][selectedSegment];
 function renderCards(view) {
   const cards = [
     {
-      label: "营收",
+      label: "營收",
       value: formatNumber(view.revenue),
       note: view.yoy_pct === null
-        ? "FY2025 年报列示的可比口径"
-        : `同比 ${view.yoy_pct >= 0 ? "+" : ""}${formatPercent(view.yoy_pct)}`,
+        ? "FY2025 年報列示的可比口徑"
+        : `年增 ${view.yoy_pct >= 0 ? "+" : ""}${formatPercent(view.yoy_pct)}`,
     },
     {
-      label: "营业利润",
+      label: "營業利益",
       value: formatNumber(view.operating_income),
-      note: "经营活动的利润，不是净利润",
+      note: "本業經營活動的利益，不是淨利",
     },
     {
-      label: "营业利润率",
+      label: "營業利益率",
       value: formatPercent(view.margin_pct),
-      note: "营业利润 ÷ 营收，由 Python 计算",
+      note: "營業利益 ÷ 營收，由 Python 計算",
     },
     {
-      label: "净利润",
-      value: view.net_income === null ? "未披露" : formatNumber(view.net_income),
-      note: view.net_income === null ? "年报不披露分部净利润" : "全公司口径，扣除所得税等项目",
+      label: "淨利",
+      value: view.net_income === null ? "未揭露" : formatNumber(view.net_income),
+      note: view.net_income === null ? "年報未揭露分部淨利" : "全公司口徑，扣除所得稅等項目",
     },
   ];
 
@@ -56,7 +57,7 @@ function renderBars() {
     button.className = "bar-row";
     button.type = "button";
     button.setAttribute("aria-pressed", String(selectedSegment === segment.name));
-    button.setAttribute("aria-label", `筛选分部：${segment.name}`);
+    button.setAttribute("aria-label", `篩選分部：${segment.name}`);
 
     const heading = document.createElement("span");
     heading.className = "bar-heading";
@@ -114,7 +115,7 @@ function renderSegmentTable() {
     return row;
   });
   body.replaceChildren(...rows);
-  document.querySelector("#segment-year").textContent = `金额：百万美元 · ${year === "2025" ? "FY2025" : "FY2024"}`;
+  document.querySelector("#segment-year").textContent = `金額：百萬美元 · ${year === "2025" ? "FY2025" : "FY2024"}`;
 }
 
 function render() {
@@ -123,7 +124,7 @@ function render() {
   renderBars();
   renderSegmentTable();
   document.querySelector("#selected-segment").textContent =
-    selectedSegment === "all" ? "全部业务" : selectedSegment;
+    selectedSegment === "all" ? "全部業務" : selectedSegment;
 }
 
 function renderAnalysis(result) {
@@ -136,15 +137,15 @@ function renderAnalysis(result) {
     const explanation = document.createElement("p");
     explanation.textContent = finding.explanation;
     const metric = document.createElement("small");
-    metric.textContent = `年报指标：${finding.metric}`;
+    metric.textContent = `年報指標：${finding.metric}`;
     item.append(heading, explanation, metric);
     return item;
   });
   document.querySelector("#findings").replaceChildren(...findings);
   const trace = result.trace;
   document.querySelector("#trace").textContent =
-    `真实 SDK 会话 · ${trace.model} / ${trace.reasoning_effort} · ${trace.mode}\n会话 ID 仅保存在本机 analysis.json\n` +
-    `${result.caveat}\n观察固定针对 FY2025；筛选只更新 Python 核对后的数据视图，不会重新调用 Agent。`;
+    `真實 SDK 會話 · ${trace.model} / ${trace.reasoning_effort} · ${trace.mode}\n會話 ID 僅儲存在本機 analysis.json\n` +
+    `${result.caveat}\n觀察固定針對 FY2025；篩選只更新 Python 核對後的資料檢視，不會重新呼叫 Agent。`;
 }
 
 function renderSource() {
@@ -189,8 +190,8 @@ async function load() {
       dataResponse.json(),
       analysisResponse.json(),
     ]);
-    if (!dataResponse.ok) throw new Error(loadedData.error || "财报数据加载失败");
-    if (!analysisResponse.ok) throw new Error(analysis.error || "单 Agent 分析加载失败");
+    if (!dataResponse.ok) throw new Error(loadedData.error || "財報資料載入失敗");
+    if (!analysisResponse.ok) throw new Error(analysis.error || "單 Agent 分析載入失敗");
     data = loadedData;
     render();
     renderAnalysis(analysis);
@@ -199,7 +200,7 @@ async function load() {
   } catch (error) {
     document.querySelector("#loading").hidden = true;
     document.querySelector("#error").textContent =
-      `${error.message}。请运行 Lab2/Code/analyze.py 并检查 Python 服务。`;
+      `${error.message}。請執行 Lab2/Code/analyze.py 並檢查 Python 服務。`;
   }
 }
 

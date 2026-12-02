@@ -69,8 +69,8 @@ process.once("SIGTERM", () => { stop(); process.exit(0); });
 await joinSession({
     canvases: [createCanvas({
         id: "hol-weekboard",
-        displayName: "每周行动清单",
-        description: "展示 Python 多 Agent 生成的虚构练习待办，并保存本地完成状态。",
+        displayName: "每週行動清單",
+        description: "展示 Python 多 Agent 生成的虛構練習待辦，並儲存本機完成狀態。",
         inputSchema: {
             type: "object",
             properties: { document_id: { const: "weekly-demo" } },
@@ -79,11 +79,11 @@ await joinSession({
         open: async ctx => {
             const url = await bridge();
             panels.add(ctx.instanceId);
-            return { title: "每周行动清单 · 虚构练习数据", url };
+            return { title: "每週行動清單 · 虛構練習資料", url };
         },
         actions: [{
             name: "complete",
-            description: "设置一项本地待办的完成状态，不修改 Outlook。",
+            description: "設定一項本機待辦的完成狀態，不修改 Outlook。",
             inputSchema: {
                 type: "object",
                 properties: { id: { type: "string" }, done: { type: "boolean" } },

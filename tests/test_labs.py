@@ -69,8 +69,8 @@ def test_calendar_capture_rejects_ambiguous_timing(label):
 ])
 def test_outlook_rejects_login_or_wrong_origin(url):
     page = Mock(url=url)
-    with pytest.raises(ValueError, match="停止采集"):
-        collect_module.read_outlook_main(page, "日历", 20)
+    with pytest.raises(ValueError, match="停止擷取"):
+        collect_module.read_outlook_main(page, "行事曆", 20)
     page.get_by_role.assert_not_called()
 
 
@@ -82,15 +82,15 @@ def test_outlook_extracts_single_main(host):
     main = page.get_by_role.return_value
     main.count.return_value = 1
     main.inner_text.return_value = "  " + "visible calendar event " * 3 + "  "
-    assert collect_module.read_outlook_main(page, "日历", 20) == main.inner_text.return_value.strip()
+    assert collect_module.read_outlook_main(page, "行事曆", 20) == main.inner_text.return_value.strip()
 
 
 @pytest.mark.parametrize("count", [0, 2])
 def test_outlook_rejects_ambiguous_main(count):
     page = Mock(url="https://outlook.office.com/mail/")
     page.get_by_role.return_value.count.return_value = count
-    with pytest.raises(ValueError, match="唯一确认"):
-        collect_module.read_outlook_main(page, "邮件", 30)
+    with pytest.raises(ValueError, match="唯一確認"):
+        collect_module.read_outlook_main(page, "郵件", 30)
 
 
 def test_outlook_rejects_empty_calendar():
@@ -98,8 +98,8 @@ def test_outlook_rejects_empty_calendar():
     main = page.get_by_role.return_value
     main.count.return_value = 1
     main.inner_text.return_value = " "
-    with pytest.raises(ValueError, match="未加载"):
-        collect_module.read_outlook_main(page, "日历", 20)
+    with pytest.raises(ValueError, match="未載入"):
+        collect_module.read_outlook_main(page, "行事曆", 20)
 
 
 def empty():
@@ -297,11 +297,11 @@ def test_canvas_refuses_when_no_session_or_a_tie(tmp_path):
     course.mkdir()
     home = tmp_path / "copilot"
     (home / "session-state").mkdir(parents=True)
-    with pytest.raises(ValueError, match="没有找到"):
+    with pytest.raises(ValueError, match="沒有找到"):
         canvas_installer.find_session(home, course, lambda pid: True)
     fake_session(home, SESSION_A, course, 101, 1_000)
     fake_session(home, SESSION_B, course, 102, 1_002)
-    with pytest.raises(ValueError, match="多个会话"):
+    with pytest.raises(ValueError, match="多個會話"):
         canvas_installer.find_session(home, course, lambda pid: True)
 
 

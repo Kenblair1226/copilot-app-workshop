@@ -17,7 +17,7 @@ def get_api(path):
     if path == "/api/analysis":
         analysis = json.loads((ROOT / "output/analysis.json").read_text())
         if analysis.get("trace", {}).get("session_id"):
-            analysis["trace"]["session_id"] = "本机 analysis.json 已记录"
+            analysis["trace"]["session_id"] = "本機 analysis.json 已記錄"
         return analysis
     raise ValueError("Unknown API")
 

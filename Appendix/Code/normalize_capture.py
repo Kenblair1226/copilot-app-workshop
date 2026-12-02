@@ -35,7 +35,7 @@ def normalize_event(label, event_id, timezone):
         end = datetime.combine(days[-1], times[1], zone)
         if end <= start:
             raise ValueError("Event end is not after start; review required")
-    return {"id": event_id, "title": f"已脱敏会议 {event_id.rsplit('-', 1)[-1]}",
+    return {"id": event_id, "title": f"已去識別化會議 {event_id.rsplit('-', 1)[-1]}",
             "start": start.isoformat(), "end": end.isoformat()}
 
 
@@ -59,9 +59,9 @@ def normalize(folder, reference_now):
         "data_mode": "live", "needs_review": True, "timezone": timezone,
         "reference_now": reference_now,
         "emails": [{
-            "id": "mail-001", "subject": "完成必修培训（已脱敏）",
+            "id": "mail-001", "subject": "完成必修訓練（已去識別化）",
             "received": "2026-10-21T01:13:00+08:00",
-            "body": "请完成必修培训。明确截止日期为 2026-11-20；本地日期截止约定为当天 23:59:59（Asia/Shanghai）。",
+            "body": "請完成必修訓練。明確截止日期為 2026-11-20；本機日期截止約定為當天 23:59:59（Asia/Shanghai）。",
         }],
         "events": events,
         "normalization": {

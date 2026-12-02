@@ -1,97 +1,33 @@
 {
-  "title": "微软 FY2025 财报观察",
+  "title": "微軟 FY2025 財報觀察（金額：百萬美元）",
   "findings": [
     {
-      "heading": "营收同比增长",
-      "explanation": "FY2025 营收为 281,724 百万美元，FY2024 为 245,122 百万美元；给定计算结果显示同比增长 14.93%。FY2025 指截至 2025-06-30 的财年，并非自然年。",
-      "metric": "营收"
+      "heading": "營收年增表現",
+      "explanation": "FY2025 營收為 281724，FY2024 為 245122；給定計算結果顯示年增 14.93%。這是營收的變化，不代表利益也按相同比例成長。",
+      "metric": "營收：281724（FY2025）；245122（FY2024）；年增 14.93%"
     },
     {
-      "heading": "营业利润率提高",
-      "explanation": "FY2025 营业利润为 128,528 百万美元，FY2024 为 109,433 百万美元。给定计算结果显示，营业利润率从 44.64% 升至 45.62%；这里的营业利润率是营业利润占营收的比例，不是净利润率。",
-      "metric": "营业利润及营业利润率"
+      "heading": "營業利益率高於上年",
+      "explanation": "FY2025 營業利益為 128528，營收為 281724，營業利益率為 45.62%；FY2024 營業利益為 109433，營收為 245122，營業利益率為 44.64%。營業利益率是營業利益佔營收的比例，不是營業利益金額，也不是淨利。",
+      "metric": "營業利益：128528（FY2025）；109433（FY2024）。營業利益率：45.62%（FY2025）；44.64%（FY2024）"
     },
     {
-      "heading": "净利润高于上年",
-      "explanation": "FY2025 净利润为 101,832 百万美元，FY2024 为 88,136 百万美元。净利润是与营业利润不同的指标；本观察只对比给定的两个财年金额，不将其与营收或营业利润率混为一谈。",
-      "metric": "净利润"
+      "heading": "淨利也高於上年",
+      "explanation": "FY2025 淨利為 101832，FY2024 為 88136。淨利是不同於營業利益的指標；這兩個年度的淨利金額不能與營業利益率混為一談。",
+      "metric": "淨利：101832（FY2025）；88136（FY2024）"
     }
   ],
-  "caveat": "金额单位为百万美元；FY2025 为截至 2025-06-30 的财年。",
+  "caveat": "FY2025 指截至 2025-06-30 的財年，並非自然年；FY2024 分部比較數為 FY2025 年報列示的重編數。",
   "trace": {
     "role": "single-financial-analyst",
     "model": "gpt-6-luna",
     "reasoning_effort": "medium",
     "mode": "autopilot",
-    "session_id": "本机 analysis.json 已记录",
-    "timestamp": "2026-11-25T02:39:45.968516+00:00",
+    "session_id": "ae958f27-be6a-4847-8d46-5ff117059746",
+    "timestamp": "2026-12-02T02:49:32.005711+00:00",
     "events": [
       {
-        "type": "SessionEventType.PENDING_MESSAGES_MODIFIED",
-        "agent_id": null
-      },
-      {
-        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-        "agent_id": null
-      },
-      {
-        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-        "agent_id": null
-      },
-      {
-        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-        "agent_id": null
-      },
-      {
-        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-        "agent_id": null
-      },
-      {
-        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-        "agent_id": null
-      },
-      {
-        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-        "agent_id": null
-      },
-      {
-        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-        "agent_id": null
-      },
-      {
-        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-        "agent_id": null
-      },
-      {
-        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-        "agent_id": null
-      },
-      {
-        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-        "agent_id": null
-      },
-      {
-        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-        "agent_id": null
-      },
-      {
-        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-        "agent_id": null
-      },
-      {
-        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-        "agent_id": null
-      },
-      {
-        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-        "agent_id": null
-      },
-      {
-        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-        "agent_id": null
-      },
-      {
-        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
+        "type": "SessionEventType.SESSION_CUSTOM_AGENTS_UPDATED",
         "agent_id": null
       },
       {
@@ -99,51 +35,7 @@
         "agent_id": null
       },
       {
-        "type": "SessionEventType.SESSION_TITLE_CHANGED",
-        "agent_id": null
-      },
-      {
-        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-        "agent_id": null
-      },
-      {
-        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-        "agent_id": null
-      },
-      {
-        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-        "agent_id": null
-      },
-      {
-        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-        "agent_id": null
-      },
-      {
-        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-        "agent_id": null
-      },
-      {
-        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-        "agent_id": null
-      },
-      {
-        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-        "agent_id": null
-      },
-      {
-        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-        "agent_id": null
-      },
-      {
-        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-        "agent_id": null
-      },
-      {
-        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-        "agent_id": null
-      },
-      {
-        "type": "SessionEventType.SESSION_MCP_SERVERS_LOADED",
+        "type": "SessionEventType.SESSION_SKILLS_LOADED",
         "agent_id": null
       },
       {
@@ -151,63 +43,7 @@
         "agent_id": null
       },
       {
-        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-        "agent_id": null
-      },
-      {
-        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-        "agent_id": null
-      },
-      {
-        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-        "agent_id": null
-      },
-      {
-        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-        "agent_id": null
-      },
-      {
-        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-        "agent_id": null
-      },
-      {
-        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-        "agent_id": null
-      },
-      {
-        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-        "agent_id": null
-      },
-      {
-        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-        "agent_id": null
-      },
-      {
-        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-        "agent_id": null
-      },
-      {
-        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-        "agent_id": null
-      },
-      {
-        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-        "agent_id": null
-      },
-      {
-        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-        "agent_id": null
-      },
-      {
-        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-        "agent_id": null
-      },
-      {
-        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-        "agent_id": null
-      },
-      {
-        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
+        "type": "SessionEventType.SYSTEM_MESSAGE",
         "agent_id": null
       },
       {
@@ -219,11 +55,7 @@
         "agent_id": null
       },
       {
-        "type": "SessionEventType.SYSTEM_MESSAGE",
-        "agent_id": null
-      },
-      {
-        "type": "SessionEventType.UNKNOWN",
+        "type": "SessionEventType.SESSION_TITLE_CHANGED",
         "agent_id": null
       },
       {
@@ -239,31 +71,7 @@
         "agent_id": null
       },
       {
-        "type": "SessionEventType.UNKNOWN",
-        "agent_id": null
-      },
-      {
-        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-        "agent_id": null
-      },
-      {
-        "type": "SessionEventType.UNKNOWN",
-        "agent_id": null
-      },
-      {
         "type": "SessionEventType.ASSISTANT_USAGE",
-        "agent_id": null
-      },
-      {
-        "type": "SessionEventType.UNKNOWN",
-        "agent_id": null
-      },
-      {
-        "type": "SessionEventType.MODEL_CALL_FINISHED",
-        "agent_id": null
-      },
-      {
-        "type": "SessionEventType.UNKNOWN",
         "agent_id": null
       },
       {
@@ -275,19 +83,7 @@
         "agent_id": null
       },
       {
-        "type": "SessionEventType.UNKNOWN",
-        "agent_id": null
-      },
-      {
-        "type": "SessionEventType.UNKNOWN",
-        "agent_id": null
-      },
-      {
         "type": "SessionEventType.ASSISTANT_TURN_END",
-        "agent_id": null
-      },
-      {
-        "type": "SessionEventType.UNKNOWN",
         "agent_id": null
       },
       {
@@ -305,9 +101,17 @@
       {
         "type": "SessionEventType.SESSION_SHUTDOWN",
         "agent_id": null
+      },
+      {
+        "type": "SessionEventType.SESSION_BACKGROUND_TASKS_CHANGED",
+        "agent_id": null
+      },
+      {
+        "type": "SessionEventType.SESSION_BACKGROUND_TASKS_CHANGED",
+        "agent_id": null
       }
     ],
-    "permissions": "No shell, browser, file or subagent tools. task_complete only."
+    "permissions": "Single agent; zero tools; no shell, browser, file, or subagent access."
   },
   "source": "https://www.microsoft.com/investor/reports/ar25/index.html",
   "calculated": {

@@ -200,7 +200,7 @@ python -m playwright install-deps chromium</linux>
 
 <h4>2. 工具權限（Tool permissions）</h4>
 <p>在同一個模式選單底部點選 <b>Tool permissions</b>，選取 <b>Approve all</b>。</p>
-<p class="why"><b>為什麼</b>Autopilot 模式會連續讀檔、修改程式碼、啟動本機伺服器並執行 Playwright 驗證。若權限維持在 <code>Always ask</code>，命令會不斷卡住等待批准或直接遭拒，無法流暢完成全自動流程。</p>
+<p class="why"><b>為什麼</b>Autopilot 模式會連續讀檔、修改程式碼、啟動本機伺服器並執行 Playwright 驗證。若權限維持在 <code>Always ask</code>，命令會不斷卡住等待核准或直接遭拒，無法流暢完成全自動流程。</p>
 <shot n="0.7b-tool-permissions">Tool permissions 提供三級權限：Always ask、Assisted、Approve all。</shot>
 <div class="warn"><b>安全提醒</b><code>Approve all</code> 會允許 Agent 自動執行終端機指令。請僅在本課程工作坊資料夾與受控練習資料中使用，日常開發涉及敏感或正式環境時請切回 <code>Assisted</code> 或 <code>Always ask</code>。</div>
 
@@ -213,7 +213,7 @@ python -m playwright install-deps chromium</linux>
 
 <aside class="feature"><span class="tag">App 功能</span><h4>三種模式與「模式記憶」 <span class="it">modes</span></h4>
 <ul><li><b>Interactive</b>：每一步停下來討論，適合探索未定案的方向。</li>
-<li><b>Plan</b>：先研究程式碼並撰寫 <code>plan.md</code>，在你審閱批准前不會更動任何檔案。</li>
+<li><b>Plan</b>：先研究程式碼並撰寫 <code>plan.md</code>，在你審閱核准前不會更動任何檔案。</li>
 <li><b>Autopilot</b>：當需求規格、修改範圍與驗收條件都很明確時，連續執行到交付為止（本課程 Lab 1、Lab 2、Appendix 均採用此模式）。</li>
 <li><b>模式記憶特性</b>：每次開新會話時，App 會自動沿用上一個會話最後使用的模式。送出任務前，請務必看一眼輸入框邊框是否為綠色（Autopilot）。</li></ul></aside>
 
@@ -583,8 +583,8 @@ git clean -fd -- Lab1 Lab2 Appendix</win>
 <h3 id="r-glossary">附錄 E · 名詞速查表</h3>
 <div class="table"><table><thead><tr><th>名詞</th><th>一句話解釋</th></tr></thead><tbody>
 <tr><td><b>Session（會話）</b></td><td>一次與 Agent 協作的工作對話，可綁定特定本機資料夾</td></tr>
-<tr><td><b>Interactive / Plan / Autopilot</b></td><td>逐步確認協作 / 先擬計畫批准後動手 / 依明確規格端對端執行</td></tr>
-<tr><td><b>Tool permissions</b></td><td>控制 Agent 呼叫終端機、檔案等工具時是否先徵詢批准</td></tr>
+<tr><td><b>Interactive / Plan / Autopilot</b></td><td>逐步確認協作 / 先擬計畫核准後動手 / 依明確規格端對端執行</td></tr>
+<tr><td><b>Tool permissions</b></td><td>控制 Agent 呼叫終端機、檔案等工具時是否先徵詢核准</td></tr>
 <tr><td><b>Current checkout / New worktree</b></td><td>直接在目前目錄修改 / 替每個會話另建隔離工作複本</td></tr>
 <tr><td><b>Skill</b></td><td>可重複載入的專業操作指南（例如 <code>/create-canvas</code>）</td></tr>
 <tr><td><b>Canvas</b></td><td>Copilot App 右側的互動面板（內建 Browser、Editor、Terminal，亦可自訂）</td></tr>
@@ -597,7 +597,7 @@ git clean -fd -- Lab1 Lab2 Appendix</win>
 <ul>
 <li>確認全班學員的 GitHub 帳號皆已開通 Copilot 並能選用 <b>GPT-6 Luna</b>，預備 2–3 組備用測試帳號。</li>
 <li>提早在講課機（macOS / Linux / Windows）完整跑過第 0 章流程與 <code>pytest -q tests/test_labs.py</code>（應為 <b>48 passed</b>）。</li>
-<li>投屏前關閉系統通知與自動休眠，避免干擾操作示範。</li>
+<li>投影前關閉系統通知與自動休眠，避免干擾操作示範。</li>
 <li>每梯次結束後依附錄 A、B 停止 <code>8011 / 8013 / 8014</code> 服務並重置 <code>Lab1</code>、<code>Lab2</code>、<code>Appendix</code>。</li>
 <li>課程儲存庫已內附各單元的參考產出（<code>generated.html</code>、<code>analysis.json</code>、<code>plan.json</code>）；若有學員因網路因素進度落後，可直接跳到「啟動網頁與互動驗收」步驟跟上全班節奏。</li>
 </ul>

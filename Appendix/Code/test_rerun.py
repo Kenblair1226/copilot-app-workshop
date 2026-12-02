@@ -97,7 +97,7 @@ class AppendixTargetedTests(unittest.TestCase):
         result = allocate([task], [], SOURCE['reference_now'], SOURCE['timezone'])[0]
         self.assertIsNone(result['scheduled_start'])
         self.assertIsNone(result['scheduled_end'])
-        self.assertIn('过截止时间', result['scheduling_note'])
+        self.assertIn('過截止時間', result['scheduling_note'])
 
     def test_deadline_equal_to_reference_time_cannot_fit(self):
         task = {'id': 'due-now', 'title': 'due-now', 'source_id': 'mail-now',

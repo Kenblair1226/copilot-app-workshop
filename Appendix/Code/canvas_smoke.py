@@ -70,7 +70,8 @@ async def main():
                 report["checks"].append("close lifecycle completed")
             finally:
                 provider.shutdown()
-    target = ROOT / "../../verification/canvas-rpc.json"
+    target = ROOT / "output/canvas-rpc.json"
+    target.parent.mkdir(exist_ok=True)
     target.write_text(json.dumps(report, ensure_ascii=False, indent=2))
     print(json.dumps(report, ensure_ascii=False, indent=2))
 
