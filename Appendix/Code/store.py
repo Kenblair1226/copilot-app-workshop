@@ -11,7 +11,7 @@ class Store:
 
     def read(self):
         with self.lock:
-            return json.loads(self.path.read_text())
+            return json.loads(self.path.read_text(encoding="utf-8"))
 
     def complete(self, task_id, done):
         if type(done) is not bool:
@@ -23,7 +23,7 @@ class Store:
                 raise ValueError("Task not found")
             task["done"] = done
             temporary = self.path.with_suffix(".tmp")
-            temporary.write_text(json.dumps(state, ensure_ascii=False, indent=2))
+            temporary.write_text(json.dumps(state, ensure_ascii=False, indent=2), encoding="utf-8")
             temporary.chmod(self.path.stat().st_mode & 0o777)
             os.replace(temporary, self.path)
             return state

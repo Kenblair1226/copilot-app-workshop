@@ -26,7 +26,7 @@ def render(lab, title, sections, filename="evidence.html"):
     folder = ROOT / lab / "Code/output"
     folder.mkdir(exist_ok=True)
     target = folder / filename
-    target.write_text(f'<!doctype html><html lang="zh-TW"><meta charset="utf-8"><title>{html.escape(title)}</title><style>{STYLE}</style><main>{body}</main></html>')
+    target.write_text(f'<!doctype html><html lang="zh-TW"><meta charset="utf-8"><title>{html.escape(title)}</title><style>{STYLE}</style><main>{body}</main></html>', encoding="utf-8")
     return target
 
 
@@ -35,13 +35,13 @@ def trace_short(trace):
 
 
 def build_all():
-    generation = json.loads((ROOT / "Lab1/Code/generation.json").read_text())
+    generation = json.loads((ROOT / "Lab1/Code/generation.json").read_text(encoding="utf-8"))
     render("Lab1", "第一份作品：一次真實的 HTML 生成", [
-        ("學員操作：新建會話，選擇模式與模型", "App：Sessions → + → Open local folder → 課程根目錄\n選擇 Autopilot 與 GPT-6 Luna，限定只修改 Lab1/Code。\n本卡片是操作文字，不是該介面已經點擊成功的證明。"),
+        ("學員操作：新建會話，選擇模式與模型", "App：Sessions → + → Open local folder → 課程根目錄\n選擇 Autopilot 與 MAI-Code-2，限定只修改 Lab1/Code。\n本卡片是操作文字，不是該介面已經點擊成功的證明。"),
         ("Python SDK 實際生成記錄", trace_short(generation)),
         ("驗收路徑", "python Lab1/Code/generate.py\npython Lab1/Code/app.py\n瀏覽器：http://127.0.0.1:8011/generated.html\n32 顆棋子、90 個交點、雙人走棋、合法落點、悔棋和重新開始。"),
     ])
-    analysis = json.loads((ROOT / "Lab2/Code/output/analysis.json").read_text())
+    analysis = json.loads((ROOT / "Lab2/Code/output/analysis.json").read_text(encoding="utf-8"))
     render("Lab2", "一個 Agent，三條財報觀察", [
         ("單 Agent 實際記錄", trace_short(analysis["trace"])),
         ("Python 核對的官方資料（百萬美元）", {
@@ -52,9 +52,9 @@ def build_all():
         ("模型實際解釋", analysis["findings"]),
         ("邊界", "Power BI 風格教學介面，不是 Power BI 產品。\n一個模型會話，沒有工具可建立子 Agent。\n沒有投資建議；所有篩選均為本機資料檢視。"),
     ])
-    plan = json.loads((ROOT / "Appendix/Code/output/plan.json").read_text())
-    canvas = json.loads((ROOT / "verification/canvas-rpc.json").read_text())
-    extension = json.loads((ROOT / "verification/canvas-extension.json").read_text())
+    plan = json.loads((ROOT / "Appendix/Code/output/plan.json").read_text(encoding="utf-8"))
+    canvas = json.loads((ROOT / "verification/canvas-rpc.json").read_text(encoding="utf-8"))
+    extension = json.loads((ROOT / "verification/canvas-extension.json").read_text(encoding="utf-8"))
     render("Appendix", "多 Agent 工作助理：已驗證什麼，未驗證什麼", [
         ("三個獨立會話", [trace_short(t) for t in plan["traces"]]),
         ("Playwright 資料邊界", "示範：3 封虛構郵件 + 3 個虛構行事曆事件，已從頁面 DOM 讀取並核對。\n示範時鐘：2026-10-19 09:00 / Asia/Shanghai。\n真人分支：瀏覽器本人登入 → 限定範圍讀取 → 人工去識別化核對 → 明確允許模型分析。"),
@@ -69,7 +69,7 @@ def build_all():
         ("真實通過項", extension["checks"]),
         ("仍需現場驗收", "同一份擴充在 Copilot App 原生側欄的展示和實機截圖。\n真實 Outlook 的匿名化分支另見 outlook-live.json；私人原件不公開。"),
     ], filename="extension-evidence.html")
-    live = json.loads((ROOT / "verification/outlook-live.json").read_text())
+    live = json.loads((ROOT / "verification/outlook-live.json").read_text(encoding="utf-8"))
     render("Appendix", "已登入 Outlook：只公開檢查項，不公開原件", [
         ("範圍", live["scope"]),
         ("資料保護", {"original_content_sent_to_model": live["original_content_sent_to_model"],

@@ -20,7 +20,7 @@ async def main():
     report = {"scope": "Python SDK runtime RPC only, NOT Copilot App native UI", "checks": []}
     async with client() as copilot:
         async with await copilot.create_session(
-            model="gpt-6-luna", available_tools=[], enable_config_discovery=False,
+            model="mai-code-2", available_tools=[], enable_config_discovery=False,
             skip_custom_instructions=True, canvases=[DECLARATION],
             canvas_handler=provider,
             canvas_provider=CanvasProviderIdentity(id="hol:weekly", name="HOL Python Provider"),
@@ -72,7 +72,7 @@ async def main():
                 provider.shutdown()
     target = ROOT / "output/canvas-rpc.json"
     target.parent.mkdir(exist_ok=True)
-    target.write_text(json.dumps(report, ensure_ascii=False, indent=2))
+    target.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps(report, ensure_ascii=False, indent=2))
 
 

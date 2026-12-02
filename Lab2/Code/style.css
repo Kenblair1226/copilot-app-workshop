@@ -78,6 +78,17 @@ button, select { font: inherit; }
   text-align: center;
 }
 
+.side-link {
+  display: block;
+  width: 100%;
+  margin: 0 0 15px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
 .side-icon {
   display: grid;
   width: 37px;
@@ -89,8 +100,8 @@ button, select { font: inherit; }
   font-size: 19px;
 }
 
-.side-icon.active { background: #f4edda; color: #896d1e; }
-.side-caption { margin: 5px 0 25px; color: #8b95a3; font-size: 9px; }
+.side-link.active .side-icon { background: #f4edda; color: #896d1e; }
+.side-caption { display: block; margin: 5px 0 0; color: #8b95a3; font-size: 9px; }
 .sidebar-footer { position: absolute; bottom: 25px; width: 100%; color: #a3aab4; font-size: 10px; line-height: 1.6; }
 
 main {
@@ -148,6 +159,9 @@ h1 { margin: 0; font-size: clamp(24px, 2.4vw, 33px); font-weight: 650; letter-sp
 .quiet-button:hover { background: #f7f8fa; }
 
 .insight-panel { background: #fffefa; }
+.insight-page { max-width: 980px; }
+.insight-page .findings { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.insight-page .finding { min-width: 0; padding: 16px 0 0; }
 .findings { margin-top: 13px; }
 .finding { padding: 12px 0; border-top: 1px solid #ece9e1; }
 .finding h3 { margin: 0; font-size: 12px; }
@@ -178,6 +192,7 @@ pre { overflow: auto; padding: 14px; border: 1px solid #edf0f3; border-radius: 6
 @media (max-width: 920px) {
   .metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .overview-grid { grid-template-columns: 1fr; }
+  .insight-page .findings { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 600px) {

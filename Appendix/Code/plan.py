@@ -9,7 +9,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from tools.agent import client, run_json
+from tools.agent import MODEL, client, run_json
 from schedule import allocate, week_bounds, aware
 
 ROOT = Path(__file__).parent
@@ -94,20 +94,20 @@ def validate_traces(traces):
     if len({trace.get("session_id") for trace in traces}) != 3 or not all(
             trace.get("session_id") for trace in traces):
         raise ValueError("三個角色必須各自使用不同的 Copilot SDK 會話。")
-    if any(trace.get("model") != "gpt-6-luna" or trace.get("mode") != "autopilot"
+    if any(trace.get("model") != MODEL or trace.get("mode") != "autopilot"
            for trace in traces):
         raise ValueError("三個角色必須使用同一指定模型與 Autopilot 模式。")
 
 
 def atomic_write_json(path, value, mode):
     temporary = path.with_suffix(path.suffix + ".tmp")
-    temporary.write_text(json.dumps(value, ensure_ascii=False, indent=2))
+    temporary.write_text(json.dumps(value, ensure_ascii=False, indent=2), encoding="utf-8")
     temporary.chmod(mode)
     os.replace(temporary, path)
 
 
 async def main(args):
-    source = json.loads(args.input.read_text())
+    source = json.loads(args.input.read_text(encoding="utf-8"))
     validate_source(source)
     if source["needs_review"]:
         raise ValueError("擷取資料還未人工核對、去識別化；不會提交到模型。")
@@ -166,7 +166,7 @@ async def main(args):
     folder.mkdir(exist_ok=True, mode=0o700 if live else 0o755)
     target = folder / "plan.json"
     atomic_write_json(target, output, 0o600 if live else 0o644)
-    print(f"3 個獨立 GPT-6 Luna 會話已完成，待辦儲存於 {target}，沒有寫入 Outlook。")
+    print(f"3 個獨立 MAI-Code-2 會話已完成，待辦儲存於 {target}，沒有寫入 Outlook。")
 
 
 if __name__ == "__main__":

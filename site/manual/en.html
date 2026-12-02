@@ -37,11 +37,11 @@
 <hr class="rule">
 <p>This chapter sets up your local toolchain while walking through every button you will touch inside GitHub Copilot App. Complete it before class (~15–20 minutes). Once done, all labs only require the App and a single terminal window.</p>
 
-<h3 id="s0-1">0.1 Sign in to GitHub Copilot App and verify GPT-6 Luna</h3>
-<p>Ensure you have a GitHub account with an active GitHub Copilot license (individual Pro/Pro+ or enterprise/org seat). Download and install <b>GitHub Copilot App</b> from <a href="https://gh.io/app">gh.io/app</a> and sign in. Click <b>New</b> in the top-left corner, click the model button below the composer (e.g., <code>GPT-6 Luna · Medium</code>), and open the <b>Model</b> menu.</p>
-<p class="why"><b>Why</b>Every lab targets <b>GPT-6 Luna</b> (<code>gpt-6-luna</code>). The course scripts check model availability before running and stop cleanly rather than silently falling back to a different model.</p>
-<shot n="0.1-model-menu">Model menu: GPT-6 Luna is selected, alongside Copilot Fusion, Effort, and Context window settings.</shot>
-<div class="check"><b>Check</b><b>GPT-6 Luna</b> appears and can be selected in the Model list.</div>
+<h3 id="s0-1">0.1 Sign in to GitHub Copilot App and verify MAI-Code-2</h3>
+<p>Ensure you have a GitHub account with an active GitHub Copilot license (individual Pro/Pro+ or enterprise/org seat). Download and install <b>GitHub Copilot App</b> from <a href="https://gh.io/app">gh.io/app</a> and sign in. Click <b>New</b> in the top-left corner, click the model button below the composer (e.g., <code>MAI-Code-2 · Medium</code>), and open the <b>Model</b> menu.</p>
+<p class="why"><b>Why</b>Every lab targets <b>MAI-Code-2</b> (<code>mai-code-2</code>). The course scripts check model availability before running and stop cleanly rather than silently falling back to a different model.</p>
+<shot n="0.1-model-menu">Model menu reference: select MAI-Code-2 in the list, alongside Copilot Fusion, Effort, and Context window settings.</shot>
+<div class="check"><b>Check</b><b>MAI-Code-2</b> appears and can be selected in the Model list.</div>
 <div class="note os-linux"><b>Linux note</b>If a native desktop build of GitHub Copilot App is not yet installed on your Linux distribution, install Git, Python, Playwright, and the <b>GitHub Copilot CLI</b> below—you can run every lab script, SDK agent, Playwright check, and pytest suite natively from Linux while using the interactive <code>copilot</code> CLI.</div>
 <div class="note"><b>Multiple organizations &amp; billing</b>If your GitHub account belongs to more than one organization with Copilot and you see <code>Billing setup required</code> or <code>usage blocked</code>, open <a href="https://github.com/settings/copilot/features">github.com/settings/copilot/features</a> and set <b>Usage billed to</b> to the organization holding your active seat. Note: this workshop uses <b>GitHub Copilot App</b>, not Microsoft 365 Copilot.</div>
 <aside class="feature"><span class="tag">App feature</span><h4>Model menu <span class="it">Model menu</span></h4>
@@ -149,7 +149,7 @@ python -m playwright install-deps chromium</linux>
 <div class="check"><b>Check</b>All Python packages install cleanly and <code>playwright install chromium</code> completes without errors.</div>
 
 <h3 id="s0-5">0.5 Sign in to Copilot CLI and run the capability probe</h3>
-<p>Authenticate Copilot CLI and run <code>tools/probe.py</code> to confirm the Python SDK can connect and sees <code>gpt-6-luna</code>.</p>
+<p>Authenticate Copilot CLI and run <code>tools/probe.py</code> to confirm the Python SDK can connect and sees <code>mai-code-2</code>.</p>
 <p class="why"><b>Why</b>Being signed into the desktop App does not automatically prove the Python SDK can authenticate. Running <code>tools/probe.py</code> verifies end-to-end model access before class begins.</p>
 <cmd>
 <mac>copilot login
@@ -161,8 +161,8 @@ python -m playwright install-deps chromium</linux>
 </cmd>
 <p>A successful run writes a local capabilities snapshot and prints the model IDs:</p>
 <out label="Sample output">.../copilot-app-workshop/verification/capabilities.json
-[..., 'gpt-6-luna', ...]</out>
-<div class="check"><b>Check</b>The printed model list includes <code>'gpt-6-luna'</code> and exits cleanly.</div>
+[..., 'mai-code-2', ...]</out>
+<div class="check"><b>Check</b>The printed model list includes <code>'mai-code-2'</code> and exits cleanly.</div>
 
 <div class="table wide"><table><thead><tr><th>Error message</th><th>Likely cause</th><th>Fix</th></tr></thead><tbody>
 <tr><td><code>Not authenticated. Please authenticate first.</code></td><td>Copilot CLI is not signed in, or the signed-in account lacks a Copilot license</td><td>Run <code>copilot login</code> using the same licensed GitHub account from 0.1, then re-run <code>tools/probe.py</code></td></tr>
@@ -231,10 +231,10 @@ python -m playwright install-deps chromium</linux>
 
 <h3 id="s0-9">0.9 Chapter 0 completion checklist</h3>
 <div class="done-list"><span class="eyebrow">Chapter 0 done when</span><ul>
-<li><b>GPT-6 Luna</b> (Effort: Medium) is selectable in GitHub Copilot App</li>
+<li><b>MAI-Code-2</b> (Effort: Medium) is selectable in GitHub Copilot App</li>
 <li>Git, Python 3.11+, and Copilot CLI are installed and <code>Kenblair1226/copilot-app-workshop</code> is cloned</li>
 <li><code>.venv</code>, <code>requirements.txt</code>, and Playwright Chromium are installed cleanly</li>
-<li><code>copilot login</code> and <code>tools/probe.py</code> succeed and report <code>gpt-6-luna</code></li>
+<li><code>copilot login</code> and <code>tools/probe.py</code> succeed and report <code>mai-code-2</code></li>
 <li>The workshop folder is added under <b>Sessions</b> with <b>This computer · Current checkout · Approve all</b></li>
 </ul></div>
 <p>When you send your very first prompt in Lab 1, the App will ask you to trust this repository—see Step 1.3.</p>
@@ -245,7 +245,7 @@ python -m playwright install-deps chromium</linux>
 <p><b>Story:</b> Your team has a social game afternoon next week, and you want a browser-playable Chinese Chess (Xiangqi) board without writing code from scratch. Instead of a vague "build me chess" prompt, you hand Copilot a complete specification with strict scope, a deterministic Python rule engine, and real click verification.</p>
 <div class="table"><table><tbody>
 <tr><th>What you learn</th><td>Writing briefs as "goal + constraints + verification + stop conditions"; reading agent reports and diffs; accepting work inside the App</td></tr>
-<tr><th>Mode</th><td>Autopilot · GPT-6 Luna · Medium</td></tr>
+<tr><th>Mode</th><td>Autopilot · MAI-Code-2 · Medium</td></tr>
 <tr><th>Time box</th><td><b>35 min</b> (~8–10 min agent run + ~10–15 min interactive and test verification)</td></tr>
 <tr><th>Deliverable</th><td>Two-player browser chess (<code>http://127.0.0.1:8011/generated.html</code>) + Python rule engine + unit tests</td></tr>
 </tbody></table></div>
@@ -254,12 +254,12 @@ python -m playwright install-deps chromium</linux>
 <diagram k="lab1-logic"></diagram>
 <p><b>Logical architecture:</b> You write the brief and acceptance criteria; the Autopilot session reads the codebase, updates the page, adds rule tests, and clicks through the board with Playwright. All move legality lives in Python; the browser only renders state and forwards clicks.</p>
 <diagram k="lab1-code"></diagram>
-<p><b>Code architecture:</b> <code>Lab1/Code/generate.py</code> calls GPT-6 Luna via <code>tools/agent.py</code> to generate the HTML shell <code>generated.html</code>; <code>app.py</code> serves the page and <code>/api/state</code>, <code>/api/select</code>, <code>/api/move</code>, <code>/api/undo</code>, <code>/api/reset</code> on port <code>8011</code> via <code>tools/web.py</code>; <code>xiangqi.Game</code> computes every legal destination.</p>
+<p><b>Code architecture:</b> <code>Lab1/Code/generate.py</code> calls MAI-Code-2 via <code>tools/agent.py</code> to generate the HTML shell <code>generated.html</code>; <code>app.py</code> serves the page and <code>/api/state</code>, <code>/api/select</code>, <code>/api/move</code>, <code>/api/undo</code>, <code>/api/reset</code> on port <code>8011</code> via <code>tools/web.py</code>; <code>xiangqi.Game</code> computes every legal destination.</p>
 
 <h3 id="s1-1">1.1 Start a new Autopilot session from the course folder</h3>
-<p>Click <b>+</b> next to the course folder under <b>Sessions</b>. Verify <b>Autopilot</b> (green border), <b>GPT-6 Luna · Medium</b>, and <code>This computer</code> · <code>Current checkout</code>.</p>
+<p>Click <b>+</b> next to the course folder under <b>Sessions</b>. Verify <b>Autopilot</b> (green border), <b>MAI-Code-2 · Medium</b>, and <code>This computer</code> · <code>Current checkout</code>.</p>
 <p class="why"><b>Why</b>The goal and file boundaries are crisp, making Autopilot ideal so you can focus your attention on diff review and real gameplay checks.</p>
-<shot n="1.1-autopilot-luna">Ready to send: Autopilot (green border), GPT-6 Luna · Medium, and all three workspace selectors confirmed.</shot>
+<shot n="1.1-autopilot-luna">Ready-to-send reference: Autopilot (green border), MAI-Code-2 · Medium, and all three workspace selectors confirmed.</shot>
 
 <h3 id="s1-2">1.2 Paste the brief and send</h3>
 <prompt k="lab1-brief"></prompt>
@@ -357,7 +357,7 @@ python -m playwright install-deps chromium</linux>
 <p><b>Story:</b> A non-finance colleague asks, "How did Microsoft actually perform this year?" Rather than pasting an entire annual report into chat—or trusting unverified LLM memory—you build a Power BI-style <b>Finance Observatory</b> where Python reconciles every total and ratio, and a single restricted agent writes plain-language findings strictly from those verified figures.</p>
 <div class="table"><table><tbody>
 <tr><th>What you learn</th><td>Splitting deterministic computation (Python) from natural-language explanation (Agent); locking an SDK session to one tool; making every number traceable to source &amp; SHA-256</td></tr>
-<tr><th>Mode</th><td>Autopilot · GPT-6 Luna · Single analysis Agent (no sub-agents)</td></tr>
+<tr><th>Mode</th><td>Autopilot · MAI-Code-2 · Single analysis Agent (no sub-agents)</td></tr>
 <tr><th>Time box</th><td><b>45 min</b> (~4–6 min agent run + ~15–20 min number &amp; filter verification)</td></tr>
 <tr><th>Deliverable</th><td>Microsoft FY2025 Finance Observatory (<code>http://127.0.0.1:8013/</code>) + 3 grounded findings</td></tr>
 </tbody></table></div>
@@ -419,7 +419,7 @@ python -m playwright install-deps chromium</linux>
 <linux>.venv/bin/python -m pytest -q tests/test_labs.py -k "financial or single_agent"</linux>
 <win>.\.venv\Scripts\python.exe -m pytest -q tests\test_labs.py -k "financial or single_agent"</win>
 </cmd>
-<div class="check"><b>Check</b>Terminal reports <b>2 passed</b> (reconciled metrics match exactly and <code>Lab2/Code/output/analysis.json</code> proves a single <code>gpt-6-luna</code> session with zero sub-agents).</div>
+<div class="check"><b>Check</b>Terminal reports <b>2 passed</b> (reconciled metrics match exactly and <code>Lab2/Code/output/analysis.json</code> proves a single <code>mai-code-2</code> session with zero sub-agents).</div>
 <div class="done-list"><span class="eyebrow">Lab 2 done when</span><ul>
 <li>FY2025 overall, Intelligent Cloud filter, and FY2024 figures match the expected numbers above</li>
 <li>Segment net income shows undisclosed, and FY2024 omits YoY rather than fabricating it</li>
@@ -433,7 +433,7 @@ python -m playwright install-deps chromium</linux>
 <p><b>Story:</b> Monday morning arrives with action requests buried in email and meetings stacked across your calendar. You want an assistant that turns them into an <b>evidence-backed, conflict-free, checkable weekly action list</b>—mounted right inside the Copilot App side panel as a native Canvas. Classroom exercises run strictly on clearly labeled <b>fictional training data</b>, never touching your live mailbox.</p>
 <div class="table"><table><tbody>
 <tr><th>What you learn</th><td>Isolating work across three separate SDK agents; validating AI quotes and schedules in Python; packaging the UI as a session-scoped App Canvas extension</td></tr>
-<tr><th>Mode</th><td>Autopilot · GPT-6 Luna · Three independent SDK sessions</td></tr>
+<tr><th>Mode</th><td>Autopilot · MAI-Code-2 · Three independent SDK sessions</td></tr>
 <tr><th>Time box</th><td><b>55 min</b> (optional advanced lab: ~10 min agent run + ~15–20 min board &amp; native Canvas verification)</td></tr>
 <tr><th>Deliverable</th><td>Weekly action board web UI (<code>http://127.0.0.1:8014/</code>) + native App side-panel Canvas <code>hol-weekboard</code></td></tr>
 </tbody></table></div>
@@ -459,7 +459,7 @@ python -m playwright install-deps chromium</linux>
 <h3 id="sa-2">A.2 Verify the three session traces and open the board</h3>
 <p>Send this prompt in the same session to inspect the three traces and open <code>127.0.0.1:8014</code>:</p>
 <prompt k="appendix-open"></prompt>
-<shot n="a.2a-traces-reply">Reply lists three traces—<code>mail-triage</code>, <code>calendar-reader</code>, and <code>weekly-planner</code>—all running <code>gpt-6-luna</code> in <code>autopilot</code> mode with three distinct session IDs.</shot>
+<shot n="a.2a-traces-reply">Reply lists three traces—<code>mail-triage</code>, <code>calendar-reader</code>, and <code>weekly-planner</code>—all running <code>mai-code-2</code> in <code>autopilot</code> mode with three distinct session IDs.</shot>
 <shot n="a.2b-board-fictional-badge">The board displays the prominent "Fictional training data · Not a real mailbox" badge, three agent cards, and 0 / 3 weekly tasks (reference clock fixed at 2026-10-19 09:00 Asia/Shanghai).</shot>
 
 <h3 id="sa-3">A.3 Inspect mail evidence, check off a task, and reload</h3>
@@ -499,7 +499,7 @@ python -m playwright install-deps chromium</linux>
 </cmd>
 <div class="check"><b>Check</b>Terminal outputs <b>48 passed</b> across Lab 1 chess rules, Lab 2 financial reconciliation, Appendix multi-agent validation, Outlook safety guards, and Canvas installer tests.</div>
 <div class="done-list"><span class="eyebrow">Appendix done when</span><ul>
-<li>Three traces show distinct roles, <code>gpt-6-luna</code>, and three distinct session IDs</li>
+<li>Three traces show distinct roles, <code>mai-code-2</code>, and three distinct session IDs</li>
 <li>Every task expands its verbatim source email quote; unstated deadlines stay empty</li>
 <li>Completion persists across page reload and stays synchronized between port 8014 and the native Canvas</li>
 <li>All 48 pytest tests pass and no live mailbox was accessed or modified</li>
@@ -595,7 +595,7 @@ git clean -fd -- Lab1 Lab2 Appendix</win>
 
 <h3 id="r-instructor">Appendix F · Instructor Pre-Class Checklist</h3>
 <ul>
-<li>Confirm every learner's GitHub account has Copilot enabled with <b>GPT-6 Luna</b> available, and keep 2–3 backup accounts ready.</li>
+<li>Confirm every learner's GitHub account has Copilot enabled with <b>MAI-Code-2</b> available, and keep 2–3 backup accounts ready.</li>
 <li>Run Chapter 0 and <code>pytest -q tests/test_labs.py</code> on your presentation machine ahead of time (expect <b>48 passed</b>).</li>
 <li>Disable system notifications and auto-lock before screen sharing.</li>
 <li>Stop ports <code>8011 / 8013 / 8014</code> (Appendix A) and reset <code>Lab1</code>, <code>Lab2</code>, <code>Appendix</code> (Appendix B) between sessions.</li>

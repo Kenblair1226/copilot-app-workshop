@@ -38,10 +38,10 @@
 <p>這一章帶你一邊把本機工具裝齊，一邊認識 GitHub Copilot App 的核心操作介面。全部完成大約需要 15–20 分鐘，建議在課前完成。準備就緒後，課堂上只需要開啟 Copilot App 與一個終端機視窗即可流暢操作。</p>
 
 <h3 id="s0-1">0.1 確認 GitHub Copilot 授權並認識模型選單</h3>
-<p>先準備一個具備 GitHub Copilot 授權的 GitHub 帳號（個人 Pro／Pro+ 或企業／組織配發席位皆可），並從 <a href="https://gh.io/app">gh.io/app</a> 下載安裝 <b>GitHub Copilot App</b> 並登入。登入後點選左上角 <b>New</b>，點擊輸入框下方的模型按鈕（例如 <code>GPT-6 Luna · Medium</code>），展開 <b>Model</b> 選單。</p>
-<p class="why"><b>為什麼</b>本課程所有 Lab 均統一採用 <b>GPT-6 Luna</b>（<code>gpt-6-luna</code>）。範例程式碼在執行前會主動驗證模型清單；若帳號未啟用該模型，程式會直接停止回報錯誤，而不會靜默替換為其他模型。</p>
-<shot n="0.1-model-menu">模型選單：已勾選 GPT-6 Luna；上方亦可見 Copilot Fusion、Effort 與 Context window 設定。</shot>
-<div class="check"><b>檢查</b>在 Model 清單中看得到並能選取 <b>GPT-6 Luna</b>。</div>
+<p>先準備一個具備 GitHub Copilot 授權的 GitHub 帳號（個人 Pro／Pro+ 或企業／組織配發席位皆可），並從 <a href="https://gh.io/app">gh.io/app</a> 下載安裝 <b>GitHub Copilot App</b> 並登入。登入後點選左上角 <b>New</b>，點擊輸入框下方的模型按鈕（例如 <code>MAI-Code-2 · Medium</code>），展開 <b>Model</b> 選單。</p>
+<p class="why"><b>為什麼</b>本課程所有 Lab 均統一採用 <b>MAI-Code-2</b>（<code>mai-code-2</code>）。範例程式碼在執行前會主動驗證模型清單；若帳號未啟用該模型，程式會直接停止回報錯誤，而不會靜默替換為其他模型。</p>
+<shot n="0.1-model-menu">模型選單示意：請於清單中勾選 MAI-Code-2；上方亦可見 Copilot Fusion、Effort 與 Context window 設定。</shot>
+<div class="check"><b>檢查</b>在 Model 清單中看得到並能選取 <b>MAI-Code-2</b>。</div>
 <div class="note os-linux"><b>Linux 使用者說明</b>若你的 Linux 桌面環境尚未提供原生 GitHub Copilot App 桌面安裝檔，仍可完整安裝下方的 Git、Python、Playwright 與 <b>GitHub Copilot CLI</b>，透過終端機 <code>copilot</code> 互動介面與 Python SDK 跑完所有 Lab 程式碼、測試與瀏覽器驗收。</div>
 <div class="note"><b>多組織帳號與帳單設定</b>如果你的 GitHub 帳號同時隸屬多個啟用 Copilot 的組織，App 或 CLI 可能會提示 <code>Billing setup required</code> 或 <code>usage blocked</code>。請開啟 <a href="https://github.com/settings/copilot/features">github.com/settings/copilot/features</a>，確認 <b>Usage billed to</b> 指向具備有效席位的組織後再試。注意：這裡使用的是 <b>GitHub Copilot App</b>，而非 Microsoft 365 Copilot。</div>
 <aside class="feature"><span class="tag">App 功能</span><h4>模型選單 <span class="it">Model menu</span></h4>
@@ -149,7 +149,7 @@ python -m playwright install-deps chromium</linux>
 <div class="check"><b>檢查</b>所有套件安裝完成且 <code>playwright install chromium</code> 順利結束，沒有出現紅字錯誤。</div>
 
 <h3 id="s0-5">0.5 登入 Copilot CLI 並執行環境自檢</h3>
-<p>接著登入 Copilot CLI，並執行課程內建的 <code>tools/probe.py</code> 確認 Python SDK 能正常列出可用模型且包含 <code>gpt-6-luna</code>。</p>
+<p>接著登入 Copilot CLI，並執行課程內建的 <code>tools/probe.py</code> 確認 Python SDK 能正常列出可用模型且包含 <code>mai-code-2</code>。</p>
 <p class="why"><b>為什麼</b>Copilot App 能聊天，不代表本機 Python 程式已取得 Copilot SDK 的登入憑證。Lab 1–2 與 Appendix 的自動化腳本都透過 Python SDK 呼叫模型，先跑過 <code>probe.py</code> 就能把授權與連線問題一次排除。</p>
 <cmd>
 <mac>copilot login
@@ -161,8 +161,8 @@ python -m playwright install-deps chromium</linux>
 </cmd>
 <p>成功執行後，終端機會寫入本機報告並印出可用模型清單：</p>
 <out label="預期輸出範例">.../copilot-app-workshop/verification/capabilities.json
-[..., 'gpt-6-luna', ...]</out>
-<div class="check"><b>檢查</b>輸出的模型陣列中包含 <code>'gpt-6-luna'</code>，且程式以正常狀態結束（無授權錯誤）。</div>
+[..., 'mai-code-2', ...]</out>
+<div class="check"><b>檢查</b>輸出的模型陣列中包含 <code>'mai-code-2'</code>，且程式以正常狀態結束（無授權錯誤）。</div>
 
 <div class="table wide"><table><thead><tr><th>常見錯誤訊息</th><th>常見原因</th><th>處理方式</th></tr></thead><tbody>
 <tr><td><code>Not authenticated. Please authenticate first.</code></td><td>Copilot CLI 尚未登入，或登入的帳號沒有 Copilot 席位</td><td>重新執行 <code>copilot login</code>，確認使用與 0.1 相同且具授權的 GitHub 帳號登入，再重跑 <code>tools/probe.py</code></td></tr>
@@ -231,10 +231,10 @@ python -m playwright install-deps chromium</linux>
 
 <h3 id="s0-9">0.9 第 0 章完成檢查表</h3>
 <div class="done-list"><span class="eyebrow">第 0 章完成標準</span><ul>
-<li>GitHub Copilot App 模型選單中可選取 <b>GPT-6 Luna</b>（Effort: Medium）</li>
+<li>GitHub Copilot App 模型選單中可選取 <b>MAI-Code-2</b>（Effort: Medium）</li>
 <li>已安裝 Git、Python 3.11+、Copilot CLI，並下載 <code>Kenblair1226/copilot-app-workshop</code></li>
 <li><code>.venv</code>、<code>requirements.txt</code> 與 Playwright Chromium 安裝完成</li>
-<li><code>copilot login</code> 與 <code>tools/probe.py</code> 執行通過，模型清單包含 <code>gpt-6-luna</code></li>
+<li><code>copilot login</code> 與 <code>tools/probe.py</code> 執行通過，模型清單包含 <code>mai-code-2</code></li>
 <li>Copilot App 的 Sessions 已加入課程資料夾，且設定為 <b>This computer · Current checkout · Approve all</b></li>
 </ul></div>
 <p>在 Lab 1 第一次送出任務時，App 會跳出「信任儲存庫」確認視窗，操作方式請見步驟 1.3。</p>
@@ -245,7 +245,7 @@ python -m playwright install-deps chromium</linux>
 <p><b>情境故事：</b>團隊下週要辦交流活動，你想做一款能在瀏覽器打開就能玩的中國象棋小遊戲，但不想從零手寫程式碼。你交給 AI 的不該是一句模糊的「幫我寫象棋」，而是一份包含<b>範圍邊界、確定性規則引擎與自動點擊驗收</b>的清晰規格。</p>
 <div class="table"><table><tbody>
 <tr><th>學習重點</th><td>將需求寫成「目標 + 邊界約束 + 驗證方式 + 停止條件」；閱讀 Agent 報告與 diff；在 App 內建瀏覽器實測作品</td></tr>
-<tr><th>建議模式</th><td>Autopilot · GPT-6 Luna · Medium</td></tr>
+<tr><th>建議模式</th><td>Autopilot · MAI-Code-2 · Medium</td></tr>
 <tr><th>預計時長</th><td><b>35 分鐘</b>（Agent 實跑約 8–10 分鐘 + 互動與測試驗收約 10–15 分鐘）</td></tr>
 <tr><th>交付成果</th><td>本機瀏覽器雙人中國象棋（<code>http://127.0.0.1:8011/generated.html</code>）+ Python 規則引擎 + 規則單元測試</td></tr>
 </tbody></table></div>
@@ -254,12 +254,12 @@ python -m playwright install-deps chromium</linux>
 <diagram k="lab1-logic"></diagram>
 <p><b>邏輯架構：</b>你只需定義規格與驗收標準；Autopilot 會話自動閱讀現有程式碼、調整頁面與補齊測試，再用 Playwright 真實點擊棋盤確認可玩。所有棋規運算都鎖定在 Python 後端，前端只負責渲染與點擊事件。</p>
 <diagram k="lab1-code"></diagram>
-<p><b>程式碼架構：</b><code>Lab1/Code/generate.py</code> 透過 <code>tools/agent.py</code> 呼叫 GPT-6 Luna 產出頁面外殼 <code>generated.html</code>；<code>app.py</code> 搭配 <code>tools/web.py</code> 在 <code>127.0.0.1:8011</code> 提供網頁與 <code>/api/state</code>、<code>/api/select</code>、<code>/api/move</code>、<code>/api/undo</code>、<code>/api/reset</code> 介面；每個棋子的合法落點皆由 <code>xiangqi.Game</code> 計算。</p>
+<p><b>程式碼架構：</b><code>Lab1/Code/generate.py</code> 透過 <code>tools/agent.py</code> 呼叫 MAI-Code-2 產出頁面外殼 <code>generated.html</code>；<code>app.py</code> 搭配 <code>tools/web.py</code> 在 <code>127.0.0.1:8011</code> 提供網頁與 <code>/api/state</code>、<code>/api/select</code>、<code>/api/move</code>、<code>/api/undo</code>、<code>/api/reset</code> 介面；每個棋子的合法落點皆由 <code>xiangqi.Game</code> 計算。</p>
 
 <h3 id="s1-1">1.1 從課程資料夾開啟 Autopilot 新會話</h3>
-<p>在左側 <b>Sessions</b> 下點擊課程資料夾右側的 <b>+</b>。確認模式為 <b>Autopilot</b>（綠色邊框）、模型為 <b>GPT-6 Luna · Medium</b>，下方狀態列顯示課程資料夾 · <code>This computer</code> · <code>Current checkout</code>。</p>
+<p>在左側 <b>Sessions</b> 下點擊課程資料夾右側的 <b>+</b>。確認模式為 <b>Autopilot</b>（綠色邊框）、模型為 <b>MAI-Code-2 · Medium</b>，下方狀態列顯示課程資料夾 · <code>This computer</code> · <code>Current checkout</code>。</p>
 <p class="why"><b>為什麼</b>這項任務的需求與檔案範圍非常明確，非常適合由 Autopilot 一口氣讀完程式碼、實作並驗證，你將心力集中在審核結果與互動測試。</p>
-<shot n="1.1-autopilot-luna">送出前的確認畫面：Autopilot（綠色邊框）、GPT-6 Luna · Medium 與三項工作位置設定。</shot>
+<shot n="1.1-autopilot-luna">送出前的確認畫面示意：Autopilot（綠色邊框）、MAI-Code-2 · Medium 與三項工作位置設定。</shot>
 
 <h3 id="s1-2">1.2 貼上需求提示詞並送出</h3>
 <prompt k="lab1-brief"></prompt>
@@ -357,7 +357,7 @@ python -m playwright install-deps chromium</linux>
 <p><b>情境故事：</b>非財務背景的同事問你：「微軟今年的財報到底表現如何？」你既不想把整份年報貼進聊天室碰運氣，也不想讓 AI 憑記憶編造數字。你的目標是打造一個 Power BI 風格的<b>財報經營觀察室</b>：所有加總、比率與年增率都由 Python 精確對帳，單一受限 Agent 只負責用白話解釋已核對的數字。</p>
 <div class="table"><table><tbody>
 <tr><th>學習重點</th><td>把「確定性計算」交給 Python、把「白話解讀」交給 Agent；用「只開放 <code>task_complete</code> 工具」建立安全邊界；所有數據可回溯至官方來源與 SHA-256 雜湊</td></tr>
-<tr><th>建議模式</th><td>Autopilot · GPT-6 Luna · 單一分析 Agent（禁止子 Agent）</td></tr>
+<tr><th>建議模式</th><td>Autopilot · MAI-Code-2 · 單一分析 Agent（禁止子 Agent）</td></tr>
 <tr><th>預計時長</th><td><b>45 分鐘</b>（Agent 實跑約 4–6 分鐘 + 數據核對與分部互動驗收約 15–20 分鐘）</td></tr>
 <tr><th>交付成果</th><td>微軟 FY2025 經營觀察室（<code>http://127.0.0.1:8013/</code>）+ 3 條有完整對帳佐證的財報觀察</td></tr>
 </tbody></table></div>
@@ -419,7 +419,7 @@ python -m playwright install-deps chromium</linux>
 <linux>.venv/bin/python -m pytest -q tests/test_labs.py -k "financial or single_agent"</linux>
 <win>.\.venv\Scripts\python.exe -m pytest -q tests\test_labs.py -k "financial or single_agent"</win>
 </cmd>
-<div class="check"><b>檢查</b>終端機回報 <b>2 passed</b>（驗證對帳數值精確無誤，且 <code>Lab2/Code/output/analysis.json</code> 的 <code>trace</code> 來自 <code>gpt-6-luna</code> 單一會話、無任何子 Agent）。</div>
+<div class="check"><b>檢查</b>終端機回報 <b>2 passed</b>（驗證對帳數值精確無誤，且 <code>Lab2/Code/output/analysis.json</code> 的 <code>trace</code> 來自 <code>mai-code-2</code> 單一會話、無任何子 Agent）。</div>
 <div class="done-list"><span class="eyebrow">Lab 2 完成標準</span><ul>
 <li>FY2025 全部業務、Intelligent Cloud 篩選與 FY2024 數值皆與上方完全一致</li>
 <li>分部淨利誠實顯示「未揭露」，FY2024 不偽造年增率</li>
@@ -433,7 +433,7 @@ python -m playwright install-deps chromium</linux>
 <p><b>情境故事：</b>星期一早上信箱裡塞滿待辦請求，行事曆又排滿會議。你希望打造一位助理，把郵件與行程整合成一份<b>附原文證據、絕不撞會、可勾選保存</b>的每週行動清單，並直接嵌入 Copilot App 右側成為專屬工作面板。課堂上全程使用明確標註的<b>虛構訓練資料</b>，不會碰觸你的真實信箱。</p>
 <div class="table"><table><tbody>
 <tr><th>學習重點</th><td>三個獨立 SDK Agent 平行＋串聯分工；用 Python 嚴格校驗 AI 證據與時段排程；透過會話級擴充將作品升級為 App 原生 Canvas</td></tr>
-<tr><th>建議模式</th><td>Autopilot · GPT-6 Luna · 三個獨立 SDK 會話</td></tr>
+<tr><th>建議模式</th><td>Autopilot · MAI-Code-2 · 三個獨立 SDK 會話</td></tr>
 <tr><th>預計時長</th><td><b>55 分鐘</b>（選做進階單元：Agent 執行約 10 分鐘 + 網頁與原生 Canvas 驗收約 15–20 分鐘）</td></tr>
 <tr><th>交付成果</th><td>每週行動清單網頁（<code>http://127.0.0.1:8014/</code>）+ App 右側原生 <code>hol-weekboard</code> Canvas 面板</td></tr>
 </tbody></table></div>
@@ -459,7 +459,7 @@ python -m playwright install-deps chromium</linux>
 <h3 id="sa-2">A.2 確認三個會話軌跡，並在瀏覽器開啟看板</h3>
 <p>在同一個會話送出以下指令，核對三個 Agent 的真實執行軌跡，並開啟 <code>127.0.0.1:8014</code> 看板：</p>
 <prompt k="appendix-open"></prompt>
-<shot n="a.2a-traces-reply">回覆列出三筆 trace：<code>mail-triage</code>、<code>calendar-reader</code>、<code>weekly-planner</code>，模型皆為 <code>gpt-6-luna</code>、模式為 <code>autopilot</code>，且三個 <code>session_id</code> 互不相同。</shot>
+<shot n="a.2a-traces-reply">回覆列出三筆 trace：<code>mail-triage</code>、<code>calendar-reader</code>、<code>weekly-planner</code>，模型皆為 <code>mai-code-2</code>、模式為 <code>autopilot</code>，且三個 <code>session_id</code> 互不相同。</shot>
 <shot n="a.2b-board-fictional-badge">看板右上角清楚標示「虛構練習資料 · 非真實信箱」，中央列出三張 Agent 卡片與 0 / 3 本週行動清單（示範時鐘固定於 2026-10-19 09:00 Asia/Shanghai）。</shot>
 
 <h3 id="sa-3">A.3 檢視郵件證據，勾選待辦並重新整理驗證持久化</h3>
@@ -499,7 +499,7 @@ python -m playwright install-deps chromium</linux>
 </cmd>
 <div class="check"><b>檢查</b>終端機印出 <b>48 passed</b>（一次通過 Lab 1 象棋規則、Lab 2 財報對帳、Appendix 多 Agent 與排程、Outlook 來源檢查及 Canvas 安裝器全部測試）。</div>
 <div class="done-list"><span class="eyebrow">Appendix 完成標準</span><ul>
-<li>三筆 trace 角色不同、模型皆為 <code>gpt-6-luna</code>、三個 <code>session_id</code> 互異</li>
+<li>三筆 trace 角色不同、模型皆為 <code>mai-code-2</code>、三個 <code>session_id</code> 互異</li>
 <li>每項待辦皆可展開郵件原文證據，未標明截止日期的任務保留為空</li>
 <li>勾選並重新整理後狀態保持不變；App 側欄 Canvas 與 8014 網頁同步讀寫同一份檔案</li>
 <li>全套 48 項 pytest 自動化測試通過，且未存取或修改真實信箱</li>
@@ -595,7 +595,7 @@ git clean -fd -- Lab1 Lab2 Appendix</win>
 
 <h3 id="r-instructor">附錄 F · 講師課前檢查清單</h3>
 <ul>
-<li>確認全班學員的 GitHub 帳號皆已開通 Copilot 並能選用 <b>GPT-6 Luna</b>，預備 2–3 組備用測試帳號。</li>
+<li>確認全班學員的 GitHub 帳號皆已開通 Copilot 並能選用 <b>MAI-Code-2</b>，預備 2–3 組備用測試帳號。</li>
 <li>提早在講課機（macOS / Linux / Windows）完整跑過第 0 章流程與 <code>pytest -q tests/test_labs.py</code>（應為 <b>48 passed</b>）。</li>
 <li>投影前關閉系統通知與自動休眠，避免干擾操作示範。</li>
 <li>每梯次結束後依附錄 A、B 停止 <code>8011 / 8013 / 8014</code> 服務並重置 <code>Lab1</code>、<code>Lab2</code>、<code>Appendix</code>。</li>

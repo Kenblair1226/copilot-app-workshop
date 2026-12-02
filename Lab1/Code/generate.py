@@ -1,4 +1,4 @@
-"""Generate a working HTML game shell with GPT-6 Luna, retaining Python rules."""
+"""Generate a working HTML game shell with MAI-Code-2, retaining Python rules."""
 import asyncio
 import json
 import sys
@@ -23,7 +23,7 @@ async def main():
         "保留以下唯一元素：id=board 的 div，id=status 的 span，id=error 的 p(role=alert)，"
         "id=undo 的 button(文字悔棋)，id=reset 的 button(文字重新開局)。"
         "使用繁體中文文案、lang=zh-TW、viewport。參考以下已驗證版面的 class 和結構，可改善文案。"
-        "不要聲稱自己已經執行了測試。\n" + (ROOT / "index.html").read_text()
+        "不要聲稱自己已經執行了測試。\n" + (ROOT / "index.html").read_text(encoding="utf-8")
     )
     async with client() as copilot:
         result, trace = await run_json(copilot, "xiangqi-page-builder", prompt, SCHEMA)
@@ -35,9 +35,9 @@ async def main():
         raise ValueError("只允許現成 app.js")
     if soup.select_one('link[href="style.css"]') is None:
         raise ValueError("缺少本機樣式")
-    (ROOT / "generated.html").write_text(result["html"])
-    (ROOT / "generation.json").write_text(json.dumps(trace, ensure_ascii=False, indent=2))
-    print("GPT-6 Luna 已生成 Code/generated.html；啟動 app.py 後造訪 /generated.html")
+    (ROOT / "generated.html").write_text(result["html"], encoding="utf-8")
+    (ROOT / "generation.json").write_text(json.dumps(trace, ensure_ascii=False, indent=2), encoding="utf-8")
+    print("MAI-Code-2 已生成 Code/generated.html；啟動 app.py 後造訪 /generated.html")
 
 
 if __name__ == "__main__":

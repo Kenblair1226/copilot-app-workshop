@@ -22,10 +22,14 @@
 
   <div class="app-shell">
     <aside class="sidebar" aria-label="工作區">
-      <div class="side-icon active" title="財報觀察室">▦</div>
-      <div class="side-caption">財報</div>
-      <div class="side-icon" aria-hidden="true">◫</div>
-      <div class="side-caption">洞察</div>
+      <button class="side-link active" type="button" data-side-view="overview" title="經營概覽">
+        <span class="side-icon">▦</span>
+        <span class="side-caption">財報</span>
+      </button>
+      <button class="side-link" type="button" data-side-view="insights" title="AI 洞察">
+        <span class="side-icon">◫</span>
+        <span class="side-caption">洞察</span>
+      </button>
       <div class="sidebar-footer">FY<br>25</div>
     </aside>
 
@@ -47,6 +51,7 @@
 
       <nav class="tabs" aria-label="財報檢視" role="tablist">
         <button type="button" class="active" data-view="overview" role="tab" aria-selected="true">經營概覽</button>
+        <button type="button" data-view="insights" role="tab" aria-selected="false">AI 洞察</button>
         <button type="button" data-view="segments" role="tab" aria-selected="false">業務分部</button>
         <button type="button" data-view="source" role="tab" aria-selected="false">資料與來源</button>
       </nav>
@@ -78,6 +83,16 @@
           </article>
         </div>
         <p class="disclaimer">財務事實取自微軟年報 · 比率與對帳由 Python 計算 · 僅作資訊觀察，不構成投資建議</p>
+      </section>
+
+      <section id="insights" data-panel role="tabpanel" hidden>
+        <article class="panel insight-panel insight-page">
+          <p class="eyebrow">✦ SINGLE-AGENT INSIGHTS</p>
+          <h2 id="analysis-title-page">正在準備分析…</h2>
+          <p class="muted">模型只解釋由 Python 計算並提供的年報資料，不連網補數，也不提供投資建議。</p>
+          <div id="findings-page" class="findings"></div>
+          <p id="trace-page" class="trace"></p>
+        </article>
       </section>
 
       <section id="segments" data-panel role="tabpanel" hidden>

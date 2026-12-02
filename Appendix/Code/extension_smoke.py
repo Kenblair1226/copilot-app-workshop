@@ -20,7 +20,7 @@ ROOT = Path(__file__).parent
 async def main(args):
     async with CopilotClient(connection=runtime()) as client:
         async with await client.create_session(
-            model="gpt-6-luna", on_permission_request=PermissionHandler.approve_all,
+            model="mai-code-2", on_permission_request=PermissionHandler.approve_all,
             request_extensions=True, request_canvas_renderer=True,
             extension_sdk_path=str(args.sdk_path), available_tools=["extensions_manage", "extensions_reload"],
             skip_custom_instructions=True, enable_config_discovery=False,
@@ -78,7 +78,7 @@ async def main(args):
                     await session.rpc.canvas.close(CanvasCloseRequest(instance_id=instance_id))
                 report["checks"].append("close/reopen x3: persisted state and stable shared Python bridge")
                 (ROOT / "output/canvas-extension.json").write_text(
-                    json.dumps(report, ensure_ascii=False, indent=2))
+                    json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
                 print(json.dumps(report, ensure_ascii=False, indent=2))
             finally:
                 # Only remove the two files and exact directory created by this test.

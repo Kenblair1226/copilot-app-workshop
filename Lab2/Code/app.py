@@ -15,7 +15,7 @@ def get_api(path):
         data["views"] = views(data)
         return data
     if path == "/api/analysis":
-        analysis = json.loads((ROOT / "output/analysis.json").read_text())
+        analysis = json.loads((ROOT / "output/analysis.json").read_text(encoding="utf-8"))
         if analysis.get("trace", {}).get("session_id"):
             analysis["trace"]["session_id"] = "本機 analysis.json 已記錄"
         return analysis

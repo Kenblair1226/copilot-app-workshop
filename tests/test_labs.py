@@ -197,19 +197,19 @@ def test_financial_reconciliation():
 
 
 def test_single_agent_real_trace():
-    result = json.loads((ROOT / "Lab2/Code/output/analysis.json").read_text())
-    assert result["trace"]["model"] == "gpt-6-luna"
+    result = json.loads((ROOT / "Lab2/Code/output/analysis.json").read_text(encoding="utf-8"))
+    assert result["trace"]["model"] == "mai-code-2"
     assert result["trace"]["mode"] == "autopilot"
     assert all(e["agent_id"] is None for e in result["trace"]["events"])
     assert len(result["findings"]) == 3
 
 
 def test_three_real_agents_and_grounded_tasks():
-    plan = json.loads((ROOT / "Appendix/Code/output/plan.json").read_text())
-    demo = json.loads((ROOT / "Appendix/Code/data/demo.json").read_text())
+    plan = json.loads((ROOT / "Appendix/Code/output/plan.json").read_text(encoding="utf-8"))
+    demo = json.loads((ROOT / "Appendix/Code/data/demo.json").read_text(encoding="utf-8"))
     sources = {m["id"]: m for m in demo["emails"]}
     assert len({t["session_id"] for t in plan["traces"]}) == 3
-    assert all(t["model"] == "gpt-6-luna" for t in plan["traces"])
+    assert all(t["model"] == "mai-code-2" for t in plan["traces"])
     assert len(plan["tasks"]) == 3
     allocated = []
     for task in plan["tasks"]:

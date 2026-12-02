@@ -127,8 +127,7 @@ function render() {
     selectedSegment === "all" ? "全部業務" : selectedSegment;
 }
 
-function renderAnalysis(result) {
-  document.querySelector("#analysis-title").textContent = result.title;
+function analysisFindings(result) {
   const findings = result.findings.map(finding => {
     const item = document.createElement("article");
     item.className = "finding";
@@ -141,11 +140,19 @@ function renderAnalysis(result) {
     item.append(heading, explanation, metric);
     return item;
   });
-  document.querySelector("#findings").replaceChildren(...findings);
+  return findings;
+}
+
+function renderAnalysis(result) {
   const trace = result.trace;
-  document.querySelector("#trace").textContent =
+  const traceText =
     `真實 SDK 會話 · ${trace.model} / ${trace.reasoning_effort} · ${trace.mode}\n會話 ID 僅儲存在本機 analysis.json\n` +
     `${result.caveat}\n觀察固定針對 FY2025；篩選只更新 Python 核對後的資料檢視，不會重新呼叫 Agent。`;
+  for (const suffix of ["", "-page"]) {
+    document.querySelector(`#analysis-title${suffix}`).textContent = result.title;
+    document.querySelector(`#findings${suffix}`).replaceChildren(...analysisFindings(result));
+    document.querySelector(`#trace${suffix}`).textContent = traceText;
+  }
 }
 
 function renderSource() {
@@ -165,17 +172,27 @@ function setupControls() {
     selectedSegment = "all";
     render();
   };
+  const activateView = view => {
+    for (const tab of document.querySelectorAll(".tabs button")) {
+      const active = tab.dataset.view === view;
+      tab.classList.toggle("active", active);
+      tab.setAttribute("aria-selected", String(active));
+    }
+    for (const section of document.querySelectorAll("[data-panel]")) {
+      section.hidden = section.id !== view;
+    }
+    for (const link of document.querySelectorAll("[data-side-view]")) {
+      const active =
+        link.dataset.sideView === view ||
+        (view !== "insights" && link.dataset.sideView === "overview");
+      link.classList.toggle("active", active);
+    }
+  };
   for (const button of document.querySelectorAll(".tabs button")) {
-    button.onclick = () => {
-      for (const tab of document.querySelectorAll(".tabs button")) {
-        const active = tab === button;
-        tab.classList.toggle("active", active);
-        tab.setAttribute("aria-selected", String(active));
-      }
-      for (const section of document.querySelectorAll("[data-panel]")) {
-        section.hidden = section.id !== button.dataset.view;
-      }
-    };
+    button.onclick = () => activateView(button.dataset.view);
+  }
+  for (const button of document.querySelectorAll("[data-side-view]")) {
+    button.onclick = () => activateView(button.dataset.sideView);
   }
 }
 

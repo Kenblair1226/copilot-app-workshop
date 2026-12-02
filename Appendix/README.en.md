@@ -12,7 +12,7 @@ Time box: **55 minutes**. Classroom sessions use clearly labeled **fictional tra
 
 ## Step 1 · Start an Autopilot session and send the multi-agent brief
 
-Click **+** next to the workshop folder under **Sessions**, confirm green **Autopilot** and **GPT-6 Luna**, and paste:
+Click **+** next to the workshop folder under **Sessions**, confirm green **Autopilot** and **MAI-Code-2**, and paste:
 
 ```text
 Only modify Appendix/Code. Build a weekly work assistant using the Python GitHub Copilot SDK:
@@ -60,7 +60,7 @@ List the three agent traces from Appendix/Code/output/plan.json (role, model, mo
 |---|---|
 | ![Three distinct session traces](../site/img/lab-manual/a.2a-traces-reply-focus.webp) | ![Weekly action board with fictional badge](../site/img/lab-manual/a.2b-board-fictional-badge-focus.webp) |
 
-**Check:** `traces` lists three distinct roles (`mail-triage`, `calendar-reader`, `weekly-planner`), all on `gpt-6-luna` with three different `session_id`s; the board clearly displays the fictional-training-data badge.
+**Check:** `traces` lists three distinct roles (`mail-triage`, `calendar-reader`, `weekly-planner`), all on `mai-code-2` with three different `session_id`s; the board clearly displays the fictional-training-data badge.
 
 ## Step 3 · Expand mail evidence, check off a task, and reload
 

@@ -4,7 +4,7 @@
 
 Two core hands-on labs plus one optional advanced appendix covering the essentials of practical agents: **structured specifications, locked-down tool boundaries with deterministic reconciliation, and multi-agent workflows embedded into a native Canvas**. Includes complete **macOS / Linux / Windows (PowerShell)** commands and real **GitHub Copilot App UI screenshots**.
 
-> **Product note:** This workshop uses **GitHub Copilot App** (desktop app + Copilot CLI / Python SDK), **not** Microsoft 365 Copilot. Every lab targets **GPT-6 Luna** (SDK ID: `gpt-6-luna`).
+> **Product note:** This workshop uses **GitHub Copilot App** (desktop app + Copilot CLI / Python SDK), **not** Microsoft 365 Copilot. Every lab targets **MAI-Code-2** (SDK ID: `mai-code-2`).
 
 **Core classroom time: 80 minutes** (Lab 1: 35 min + Lab 2: 45 min); **135 minutes** including the optional **Appendix (55 min)**.
 
@@ -24,12 +24,12 @@ Two core hands-on labs plus one optional advanced appendix covering the essentia
 
 Complete this setup before class (~15–20 minutes) so live workshop time stays focused on building and verifying.
 
-### 0.1 Sign in to GitHub Copilot App and confirm GPT-6 Luna
+### 0.1 Sign in to GitHub Copilot App and confirm MAI-Code-2
 
 1. Use a GitHub account with an active GitHub Copilot license. Download and install **GitHub Copilot App** from [gh.io/app](https://gh.io/app) and sign in.
-2. Click **New** in the top-left corner, open the **Model** selector below the composer, and confirm **GPT-6 Luna** is available and selected (Effort: `Medium`, Copilot Fusion: off).
+2. Click **New** in the top-left corner, open the **Model** selector below the composer, and confirm **MAI-Code-2** is available and selected (Effort: `Medium`, Copilot Fusion: off).
 
-![GitHub Copilot App Model menu showing GPT-6 Luna](site/img/lab-manual/0.1-model-menu-focus.webp)
+![GitHub Copilot App Model menu (select MAI-Code-2)](site/img/lab-manual/0.1-model-menu-focus.webp)
 
 - **Multi-org billing tip:** If you see `Billing setup required` or `usage blocked`, open [github.com/settings/copilot/features](https://github.com/settings/copilot/features) and set **Usage billed to** to the organization holding your active seat.
 - **Linux desktop note:** If a native desktop build of Copilot App is not yet installed on your Linux system, install the toolchain below and use the interactive **GitHub Copilot CLI** (`copilot`) plus the Python SDK to run every lab script and verification test.
@@ -156,7 +156,7 @@ copilot login
 .\.venv\Scripts\python.exe tools\probe.py
 ```
 
-**Pass criteria:** The command writes `verification/capabilities.json` and prints a model list containing `'gpt-6-luna'` with no authentication errors. Never paste passwords or tokens into prompts, code, or screenshots.
+**Pass criteria:** The command writes `verification/capabilities.json` and prints a model list containing `'mai-code-2'` with no authentication errors. Never paste passwords or tokens into prompts, code, or screenshots.
 
 ### 0.6 Open the course folder in GitHub Copilot App & configure session defaults
 

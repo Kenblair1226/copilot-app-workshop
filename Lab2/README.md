@@ -100,7 +100,7 @@
 .\.venv\Scripts\python.exe -m pytest -q tests\test_labs.py -k "financial or single_agent"
 ```
 
-**檢查：** 終端機輸出 **2 passed**（驗證對帳數值完全吻合，且 `Lab2/Code/output/analysis.json` 的 `trace` 為單一 `gpt-6-luna` 會話、無任何子 Agent）。
+**檢查：** 終端機輸出 **2 passed**（驗證對帳數值完全吻合，且 `Lab2/Code/output/analysis.json` 的 `trace` 為單一 `mai-code-2` 會話、無任何子 Agent）。
 
 **交付檔案：** `Lab2/Code/finance.py`、`Lab2/Code/analyze.py`、`Lab2/Code/output/analysis.json`、`Lab2/Code/data/`、`Lab2/Code/app.py`。
 

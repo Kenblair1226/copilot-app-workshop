@@ -10,7 +10,7 @@ def number(text):
 
 
 def dataset():
-    tables = json.loads((ROOT / "data/tables.json").read_text())
+    tables = json.loads((ROOT / "data/tables.json").read_text(encoding="utf-8"))
     summary = next(t["rows"] for t in tables if t["rows"][0][-1] == "Percentage Change"
                    and t["rows"][1][0] == "Revenue")
     metrics = {
@@ -55,7 +55,7 @@ def dataset():
             segment.setdefault("bar_pct", {})[year] = (
                 segment["revenue"][year] / max(s["revenue"][year] for s in segments) * 100
             )
-    source = json.loads((ROOT / "data/source.json").read_text())
+    source = json.loads((ROOT / "data/source.json").read_text(encoding="utf-8"))
     if source.get("url") != "https://www.microsoft.com/investor/reports/ar25/index.html":
         raise ValueError("資料來源不是指定的 Microsoft FY2025 年報。")
     return {"metrics": metrics, "segments": segments, "reconciliation": reconciliation,

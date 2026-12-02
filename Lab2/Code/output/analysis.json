@@ -1,33 +1,57 @@
 {
-  "title": "微軟 FY2025 財報觀察（金額：百萬美元）",
+  "title": "微軟 FY2025（截至 2025-06-30）三項財報觀察",
   "findings": [
     {
-      "heading": "營收年增表現",
-      "explanation": "FY2025 營收為 281724，FY2024 為 245122；給定計算結果顯示年增 14.93%。這是營收的變化，不代表利益也按相同比例成長。",
-      "metric": "營收：281724（FY2025）；245122（FY2024）；年增 14.93%"
+      "heading": "營收成長 14.93%",
+      "explanation": "FY2025 營收由 FY2024 的 245,122 百萬美元增至 281,724 百萬美元，年增 14.93%。營收是公司銷售產品與服務所產生的收入，不是營業利益或淨利。",
+      "metric": "營收：281,724；年增率：14.93%"
     },
     {
-      "heading": "營業利益率高於上年",
-      "explanation": "FY2025 營業利益為 128528，營收為 281724，營業利益率為 45.62%；FY2024 營業利益為 109433，營收為 245122，營業利益率為 44.64%。營業利益率是營業利益佔營收的比例，不是營業利益金額，也不是淨利。",
-      "metric": "營業利益：128528（FY2025）；109433（FY2024）。營業利益率：45.62%（FY2025）；44.64%（FY2024）"
+      "heading": "營業利益率提升",
+      "explanation": "FY2025 營業利益為 128,528 百萬美元，高於 FY2024 的 109,433 百萬美元；營業利益率則由 44.64% 提升至 45.62%，顯示每 100 美元營收所對應的營業利益增加。",
+      "metric": "營業利益：128,528；營業利益率：45.62%"
     },
     {
-      "heading": "淨利也高於上年",
-      "explanation": "FY2025 淨利為 101832，FY2024 為 88136。淨利是不同於營業利益的指標；這兩個年度的淨利金額不能與營業利益率混為一談。",
-      "metric": "淨利：101832（FY2025）；88136（FY2024）"
+      "heading": "淨利仍高於前一財年",
+      "explanation": "FY2025 淨利為 101,832 百萬美元，高於 FY2024 的 88,136 百萬美元。淨利與營業利益不同，不能直接以營業利益替代；此外，三個事業部門的營業利益合計已與 128,528 百萬美元核對一致。",
+      "metric": "淨利：101,832"
     }
   ],
-  "caveat": "FY2025 指截至 2025-06-30 的財年，並非自然年；FY2024 分部比較數為 FY2025 年報列示的重編數。",
+  "caveat": "金額單位均為百萬美元；FY2025 是截至 2025-06-30 的財年，不是 2025 自然年。FY2024 部門比較數據採年報重編數字，資料僅供解讀提供的財報，非預測或投資建議。",
   "trace": {
     "role": "single-financial-analyst",
-    "model": "gpt-6-luna",
+    "model": "mai-code-2",
     "reasoning_effort": "medium",
     "mode": "autopilot",
-    "session_id": "ae958f27-be6a-4847-8d46-5ff117059746",
-    "timestamp": "2026-12-02T02:49:32.005711+00:00",
+    "session_id": "13535c88-c7d4-4c0d-97ac-49c1deabb78b",
+    "timestamp": "2026-12-02T08:38:34.258879+00:00",
     "events": [
       {
-        "type": "SessionEventType.SESSION_CUSTOM_AGENTS_UPDATED",
+        "type": "SessionEventType.PENDING_MESSAGES_MODIFIED",
+        "agent_id": null
+      },
+      {
+        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
+        "agent_id": null
+      },
+      {
+        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
+        "agent_id": null
+      },
+      {
+        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
+        "agent_id": null
+      },
+      {
+        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
+        "agent_id": null
+      },
+      {
+        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
+        "agent_id": null
+      },
+      {
+        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
         "agent_id": null
       },
       {
@@ -39,11 +63,47 @@
         "agent_id": null
       },
       {
-        "type": "SessionEventType.SESSION_INFO",
+        "type": "SessionEventType.SESSION_TITLE_CHANGED",
         "agent_id": null
       },
       {
-        "type": "SessionEventType.SYSTEM_MESSAGE",
+        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
+        "agent_id": null
+      },
+      {
+        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
+        "agent_id": null
+      },
+      {
+        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
+        "agent_id": null
+      },
+      {
+        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
+        "agent_id": null
+      },
+      {
+        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
+        "agent_id": null
+      },
+      {
+        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
+        "agent_id": null
+      },
+      {
+        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
+        "agent_id": null
+      },
+      {
+        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
+        "agent_id": null
+      },
+      {
+        "type": "SessionEventType.SESSION_MCP_SERVERS_LOADED",
+        "agent_id": null
+      },
+      {
+        "type": "SessionEventType.SESSION_INFO",
         "agent_id": null
       },
       {
@@ -55,7 +115,15 @@
         "agent_id": null
       },
       {
-        "type": "SessionEventType.SESSION_TITLE_CHANGED",
+        "type": "SessionEventType.SESSION_MODE_NOTICE_DELIVERED",
+        "agent_id": null
+      },
+      {
+        "type": "SessionEventType.SYSTEM_MESSAGE",
+        "agent_id": null
+      },
+      {
+        "type": "SessionEventType.UNKNOWN",
         "agent_id": null
       },
       {
@@ -71,7 +139,35 @@
         "agent_id": null
       },
       {
+        "type": "SessionEventType.UNKNOWN",
+        "agent_id": null
+      },
+      {
+        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
+        "agent_id": null
+      },
+      {
+        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
+        "agent_id": null
+      },
+      {
+        "type": "SessionEventType.UNKNOWN",
+        "agent_id": null
+      },
+      {
         "type": "SessionEventType.ASSISTANT_USAGE",
+        "agent_id": null
+      },
+      {
+        "type": "SessionEventType.UNKNOWN",
+        "agent_id": null
+      },
+      {
+        "type": "SessionEventType.MODEL_CALL_FINISHED",
+        "agent_id": null
+      },
+      {
+        "type": "SessionEventType.UNKNOWN",
         "agent_id": null
       },
       {
@@ -83,7 +179,23 @@
         "agent_id": null
       },
       {
+        "type": "SessionEventType.UNKNOWN",
+        "agent_id": null
+      },
+      {
+        "type": "SessionEventType.MODEL_CALL_FINAL_RESULT",
+        "agent_id": null
+      },
+      {
+        "type": "SessionEventType.UNKNOWN",
+        "agent_id": null
+      },
+      {
         "type": "SessionEventType.ASSISTANT_TURN_END",
+        "agent_id": null
+      },
+      {
+        "type": "SessionEventType.UNKNOWN",
         "agent_id": null
       },
       {
@@ -100,14 +212,6 @@
       },
       {
         "type": "SessionEventType.SESSION_SHUTDOWN",
-        "agent_id": null
-      },
-      {
-        "type": "SessionEventType.SESSION_BACKGROUND_TASKS_CHANGED",
-        "agent_id": null
-      },
-      {
-        "type": "SessionEventType.SESSION_BACKGROUND_TASKS_CHANGED",
         "agent_id": null
       }
     ],

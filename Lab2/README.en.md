@@ -100,6 +100,6 @@ Verify the **Segments** tab shows restated FY2024/FY2025 segment figures and the
 .\.venv\Scripts\python.exe -m pytest -q tests\test_labs.py -k "financial or single_agent"
 ```
 
-**Check:** Terminal reports **2 passed** (exact reconciled figures and `Lab2/Code/output/analysis.json` proving a single `gpt-6-luna` session with zero sub-agents).
+**Check:** Terminal reports **2 passed** (exact reconciled figures and `Lab2/Code/output/analysis.json` proving a single `mai-code-2` session with zero sub-agents).
 
 **Deliverables:** `Lab2/Code/finance.py`, `Lab2/Code/analyze.py`, `Lab2/Code/output/analysis.json`, `Lab2/Code/data/`, `Lab2/Code/app.py`.

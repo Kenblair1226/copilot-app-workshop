@@ -5,17 +5,17 @@
   "reference_now": "2026-10-19T09:00:00+08:00",
   "week_start": "2026-10-19T00:00:00+08:00",
   "week_end_exclusive": "2026-10-26T00:00:00+08:00",
-  "summary": "本週（10月19日至25日）有團隊週會、財報分享和產品評審。建議優先準備 FY2025 財報觀察（10月21日10:00前，約45分鐘），再審核直式短片（10月22日17:00前，約60分鐘），並完成中國象棋小遊戲體驗與回饋（約30分鐘，無硬性截止時間）。",
-  "calendar_summary": "本週（10月19日至25日）共有3場會議：週一團隊週會、週三財報分享、週四產品評審。",
+  "summary": "以 2026/10/19 09:00 示範時鐘為準：本週先處理 10/21 到期的財報觀察，再完成 10/22 到期的短片審核，最後於本週安排中國象棋體驗；兩項有期限工作均應留意既有會議，不設定具體空閒時段。",
+  "calendar_summary": "本週（10/19–10/25）共有 3 場會議，皆為 1 小時，合計 3 小時。分布於週一 09:30、週三 10:00 與週四 15:00，各 1 場；沒有其他會議。",
   "tasks": [
     {
-      "title": "準備三條 FY2025 財報觀察",
+      "title": "準備三條 FY2025 財報觀察並核對營收與營業利益率",
       "source_id": "mail-102",
       "evidence": "請在 2026-10-21 10:00 前準備三條 FY2025 財報觀察，預計需要 45 分鐘。",
       "deadline": "2026-10-21T10:00:00+08:00",
       "estimate_minutes": 45,
       "priority": 1,
-      "id": "0a6d85eaf4e4",
+      "id": "25389215d3f5",
       "done": false,
       "overdue": false,
       "scheduled_start": "2026-10-19T10:30:00+08:00",
@@ -23,13 +23,13 @@
       "scheduling_note": "建議時段，未寫入 Outlook"
     },
     {
-      "title": "審核 2 分鐘直式短片",
+      "title": "審核 2 分鐘直式短片，並檢查官網來源和字幕",
       "source_id": "mail-101",
       "evidence": "請在 2026-10-22 17:00 前完成 2 分鐘直式短片的審核，預計需要 60 分鐘。",
       "deadline": "2026-10-22T17:00:00+08:00",
       "estimate_minutes": 60,
       "priority": 2,
-      "id": "d69cb474b860",
+      "id": "3bdb2ab64183",
       "done": false,
       "overdue": false,
       "scheduled_start": "2026-10-19T11:15:00+08:00",
@@ -43,7 +43,7 @@
       "deadline": null,
       "estimate_minutes": 30,
       "priority": 3,
-      "id": "1cf5822b1976",
+      "id": "c0090e9b810a",
       "done": false,
       "overdue": false,
       "scheduled_start": "2026-10-19T09:00:00+08:00",
@@ -54,73 +54,33 @@
   "events": [
     {
       "id": "calendar-201",
+      "title": "團隊週會（虛構）",
       "start": "2026-10-19T09:30:00+08:00",
-      "end": "2026-10-19T10:30:00+08:00",
-      "title": "團隊週會（虛構）"
+      "end": "2026-10-19T10:30:00+08:00"
     },
     {
       "id": "calendar-202",
+      "title": "財報分享（虛構）",
       "start": "2026-10-21T10:00:00+08:00",
-      "end": "2026-10-21T11:00:00+08:00",
-      "title": "財報分享（虛構）"
+      "end": "2026-10-21T11:00:00+08:00"
     },
     {
       "id": "calendar-203",
+      "title": "產品評審（虛構）",
       "start": "2026-10-22T15:00:00+08:00",
-      "end": "2026-10-22T16:00:00+08:00",
-      "title": "產品評審（虛構）"
+      "end": "2026-10-22T16:00:00+08:00"
     }
   ],
   "traces": [
     {
       "role": "mail-triage",
-      "model": "gpt-6-luna",
+      "model": "mai-code-2",
       "mode": "autopilot",
-      "session_id": "032cdcde-5d82-4069-9929-aca63beb85b1",
-      "timestamp": "2026-12-02T03:08:27.759884+00:00",
+      "session_id": "307c01c2-64ef-4c69-9615-775c22237f55",
+      "timestamp": "2026-12-02T08:38:52.109010+00:00",
       "events": [
         {
           "type": "SessionEventType.PENDING_MESSAGES_MODIFIED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
           "agent_id": null
         },
         {
@@ -164,11 +124,43 @@
           "agent_id": null
         },
         {
+          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
+          "agent_id": null
+        },
+        {
+          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
+          "agent_id": null
+        },
+        {
+          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
+          "agent_id": null
+        },
+        {
+          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
+          "agent_id": null
+        },
+        {
+          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
+          "agent_id": null
+        },
+        {
+          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
+          "agent_id": null
+        },
+        {
           "type": "SessionEventType.SESSION_MCP_SERVERS_LOADED",
           "agent_id": null
         },
         {
+          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
+          "agent_id": null
+        },
+        {
           "type": "SessionEventType.SESSION_INFO",
+          "agent_id": null
+        },
+        {
+          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
           "agent_id": null
         },
         {
@@ -224,10 +216,6 @@
           "agent_id": null
         },
         {
-          "type": "SessionEventType.UNKNOWN",
-          "agent_id": null
-        },
-        {
           "type": "SessionEventType.ASSISTANT_USAGE",
           "agent_id": null
         },
@@ -240,11 +228,15 @@
           "agent_id": null
         },
         {
+          "type": "SessionEventType.ASSISTANT_MESSAGE",
+          "agent_id": null
+        },
+        {
           "type": "SessionEventType.UNKNOWN",
           "agent_id": null
         },
         {
-          "type": "SessionEventType.ASSISTANT_MESSAGE",
+          "type": "SessionEventType.UNKNOWN",
           "agent_id": null
         },
         {
@@ -292,53 +284,13 @@
     },
     {
       "role": "calendar-reader",
-      "model": "gpt-6-luna",
+      "model": "mai-code-2",
       "mode": "autopilot",
-      "session_id": "c908d713-bf76-4849-9347-7781d0462cd4",
-      "timestamp": "2026-12-02T03:08:28.065797+00:00",
+      "session_id": "fc4f04ae-75a4-4259-9c5f-5b3db7151217",
+      "timestamp": "2026-12-02T08:38:52.628836+00:00",
       "events": [
         {
           "type": "SessionEventType.PENDING_MESSAGES_MODIFIED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
           "agent_id": null
         },
         {
@@ -382,7 +334,35 @@
           "agent_id": null
         },
         {
+          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
+          "agent_id": null
+        },
+        {
+          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
+          "agent_id": null
+        },
+        {
+          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
+          "agent_id": null
+        },
+        {
+          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
+          "agent_id": null
+        },
+        {
+          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
+          "agent_id": null
+        },
+        {
+          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
+          "agent_id": null
+        },
+        {
           "type": "SessionEventType.SESSION_MCP_SERVERS_LOADED",
+          "agent_id": null
+        },
+        {
+          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
           "agent_id": null
         },
         {
@@ -435,6 +415,10 @@
         },
         {
           "type": "SessionEventType.UNKNOWN",
+          "agent_id": null
+        },
+        {
+          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
           "agent_id": null
         },
         {
@@ -510,25 +494,21 @@
     },
     {
       "role": "weekly-planner",
-      "model": "gpt-6-luna",
+      "model": "mai-code-2",
       "mode": "autopilot",
-      "session_id": "9d5a2607-38cd-43c2-a3d5-0163882941db",
-      "timestamp": "2026-12-02T03:08:37.196405+00:00",
+      "session_id": "451c73f2-8e24-47fa-9400-06eff1898068",
+      "timestamp": "2026-12-02T08:39:11.481442+00:00",
       "events": [
         {
           "type": "SessionEventType.PENDING_MESSAGES_MODIFIED",
           "agent_id": null
         },
         {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
+          "type": "SessionEventType.SESSION_INDEXED_SEARCH",
           "agent_id": null
         },
         {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-          "agent_id": null
-        },
-        {
-          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
+          "type": "SessionEventType.SESSION_INDEXED_SEARCH",
           "agent_id": null
         },
         {
@@ -597,6 +577,10 @@
         },
         {
           "type": "SessionEventType.SESSION_MCP_SERVERS_LOADED",
+          "agent_id": null
+        },
+        {
+          "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
           "agent_id": null
         },
         {

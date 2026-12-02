@@ -12,7 +12,7 @@ from tools.agent import runtime
 from finance import dataset, view
 
 ROOT = Path(__file__).parent
-MODEL = "gpt-6-luna"
+MODEL = "mai-code-2"
 SCHEMA = {
     "type": "object", "additionalProperties": False,
     "properties": {
@@ -65,6 +65,7 @@ async def main():
             reasoning_effort="medium",
             client_name="lab2-single-financial-analyst",
             available_tools=[],
+            excluded_tools=["builtin:*", "mcp:*", "custom:*"],
             custom_agents=[],
             skip_custom_instructions=True,
             enable_config_discovery=False,
@@ -123,7 +124,7 @@ async def main():
     output = ROOT / "output"
     output.mkdir(exist_ok=True)
     serialized = json.dumps(result, ensure_ascii=False, indent=2)
-    (output / "analysis.json").write_text(serialized)
+    (output / "analysis.json").write_text(serialized, encoding="utf-8")
     evidence = f"""<!doctype html>
 <html lang="zh-TW"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>單 Agent 財報分析 · 實際執行記錄</title>
@@ -141,7 +142,7 @@ pre{{overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.7 ui-
 <section><h2>模型解釋</h2><pre>{html.escape(json.dumps(result["findings"], ensure_ascii=False, indent=2))}</pre></section>
 <section><h2>邊界</h2><p>單一分析 Agent；模型無瀏覽、檔案、Shell 或子 Agent 工具。只解釋指定 Microsoft 年報中的資料，不提供投資建議。</p></section>
 </main></html>"""
-    (output / "evidence.html").write_text(evidence)
+    (output / "evidence.html").write_text(evidence, encoding="utf-8")
     print(json.dumps(result, ensure_ascii=False, indent=2))
 
 

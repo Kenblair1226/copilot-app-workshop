@@ -32,7 +32,7 @@ const DIAGRAMS = {
     "lab1-logic": {
         cols: [
             [["you", "person", "學員", "撰寫規格 · 點擊驗收", "Learner", "writes brief · clicks to verify"]],
-            [["app", "app", "Copilot App 會話", "Autopilot · GPT-6 Luna", "Copilot App session", "Autopilot · GPT-6 Luna"]],
+            [["app", "app", "Copilot App 會話", "Autopilot · MAI-Code-2", "Copilot App session", "Autopilot · MAI-Code-2"]],
             [
                 ["files", "code", "Lab1/Code", "讀程式 · 改頁面 · 補測試", "Lab1/Code", "reads code · edits UI · tests"],
                 ["pw", "code", "Playwright", "真實點擊驗證", "Playwright", "real click verification"],
@@ -50,10 +50,10 @@ const DIAGRAMS = {
     "lab1-code": {
         cols: [
             [
-                ["gen", "code", "generate.py", "請 Luna 生成頁面外殼", "generate.py", "asks Luna for page shell"],
+                ["gen", "code", "generate.py", "請 MAI-Code-2 生成頁面外殼", "generate.py", "asks MAI-Code-2 for page shell"],
                 ["agent", "code", "tools/agent.py", "受限的 SDK 會話", "tools/agent.py", "locked-down SDK session"],
             ],
-            [["cli", "model", "Copilot CLI", "stdio · gpt-6-luna", "Copilot CLI", "stdio · gpt-6-luna"]],
+            [["cli", "model", "Copilot CLI", "stdio · mai-code-2", "Copilot CLI", "stdio · mai-code-2"]],
             [
                 ["html", "data", "generated.html", "頁面外殼 + app.js", "generated.html", "page shell + app.js"],
                 ["app", "code", "app.py", "tools/web.py · /api/*", "app.py", "tools/web.py · /api/*"],

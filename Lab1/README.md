@@ -15,9 +15,9 @@
 
 ## 步驟 1 · 開啟 Autopilot 新會話並送出規格提示詞
 
-在 Copilot App 左側 **Sessions** 下方點選課程資料夾右側的 **+**，確認設定為 **Autopilot（綠色邊框）**、**GPT-6 Luna · Medium**、`This computer`、`Current checkout`。
+在 Copilot App 左側 **Sessions** 下方點選課程資料夾右側的 **+**，確認設定為 **Autopilot（綠色邊框）**、**MAI-Code-2 · Medium**、`This computer`、`Current checkout`。
 
-![Autopilot 與 GPT-6 Luna 設定](../site/img/lab-manual/1.1-autopilot-luna-focus.webp)
+![Autopilot 與 MAI-Code-2 設定](../site/img/lab-manual/1.1-autopilot-luna-focus.webp)
 
 貼上以下需求提示詞並送出（換行用 `Shift+Enter`，送出按 `Enter`）：
 

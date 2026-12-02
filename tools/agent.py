@@ -6,7 +6,7 @@ from datetime import datetime, timezone
 
 from copilot import CopilotClient, RuntimeConnection
 
-MODEL = "gpt-6-luna"
+MODEL = "mai-code-2"
 
 
 def plain(value):
@@ -20,7 +20,7 @@ def plain(value):
 async def run_json(client, role, prompt, schema, mode="autopilot"):
     models = [plain(model) for model in await client.list_models()]
     if MODEL not in [model["id"] for model in models]:
-        raise RuntimeError("目前帳號不可用 gpt-6-luna；不會靜默替換其他模型。")
+        raise RuntimeError(f"目前帳號不可用 {MODEL}；不會靜默替換其他模型。")
     async with await client.create_session(
         model=MODEL,
         name=f"HOL {role}",

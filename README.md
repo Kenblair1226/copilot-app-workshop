@@ -4,7 +4,7 @@
 
 兩堂核心動手實作 Lab 加一堂進階選做附錄，依序補齊智能體的核心要素：**規格化工作流、受限工具邊界與資料對帳、多 Agent 分工與原生 Canvas 互動**。本手冊提供完整的 **macOS / Linux / Windows (PowerShell)** 指令與 **GitHub Copilot App 操作介面截圖**。
 
-> **產品確認：** 本課程使用的是 **GitHub Copilot App**（桌面用戶端與 Copilot CLI / Python SDK），**不是** Microsoft 365 Copilot。所有實驗統一以 **GPT-6 Luna**（SDK ID：`gpt-6-luna`）為目標模型。
+> **產品確認：** 本課程使用的是 **GitHub Copilot App**（桌面用戶端與 Copilot CLI / Python SDK），**不是** Microsoft 365 Copilot。所有實驗統一以 **MAI-Code-2**（SDK ID：`mai-code-2`）為目標模型。
 
 **核心課程時長：80 分鐘**（Lab 1：35 分鐘 + Lab 2：45 分鐘）；加上選做 **Appendix（55 分鐘）** 共 **135 分鐘**。
 
@@ -27,9 +27,9 @@
 ### 0.1 確認 GitHub Copilot 授權並認識模型選單
 
 1. 準備具備有效 GitHub Copilot 授權的 GitHub 帳號，從 [gh.io/app](https://gh.io/app) 安裝並登入 **GitHub Copilot App**。
-2. 點選左上角 **New**，點擊輸入框下方的模型按鈕，展開 **Model** 選單，確認清單中有並可選取 **GPT-6 Luna**（Effort 設為 `Medium`，Copilot Fusion 保持關閉）。
+2. 點選左上角 **New**，點擊輸入框下方的模型按鈕，展開 **Model** 選單，確認清單中有並可選取 **MAI-Code-2**（Effort 設為 `Medium`，Copilot Fusion 保持關閉）。
 
-![GitHub Copilot App 模型選單（GPT-6 Luna）](site/img/lab-manual/0.1-model-menu-focus.webp)
+![GitHub Copilot App 模型選單（選取 MAI-Code-2）](site/img/lab-manual/0.1-model-menu-focus.webp)
 
 - **多組織帳單提示：** 若出現 `Billing setup required` 或 `usage blocked`，請至 [github.com/settings/copilot/features](https://github.com/settings/copilot/features) 將 **Usage billed to** 指向具備授權的組織。
 - **Linux 桌面說明：** 若你的 Linux 環境尚未提供原生桌面安裝檔，可安裝下方工具並使用終端機互動式 **GitHub Copilot CLI**（`copilot`）搭配 Python SDK 完成全部 Lab 實作與測試。
@@ -156,7 +156,7 @@ copilot login
 .\.venv\Scripts\python.exe tools\probe.py
 ```
 
-**通過條件：** 終端機寫入 `verification/capabilities.json` 並印出模型陣列，且包含 `'gpt-6-luna'`、沒有授權錯誤。切勿將帳密或權杖貼入提示詞、程式碼或截圖中。
+**通過條件：** 終端機寫入 `verification/capabilities.json` 並印出模型陣列，且包含 `'mai-code-2'`、沒有授權錯誤。切勿將帳密或權杖貼入提示詞、程式碼或截圖中。
 
 ### 0.6 在 GitHub Copilot App 加入課程資料夾並設定會話
 

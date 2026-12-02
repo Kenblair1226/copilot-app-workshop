@@ -12,7 +12,7 @@
 
 ## 步驟 1 · 開啟 Autopilot 新會話並送出多 Agent 規格
 
-在 Copilot App 左側 **Sessions** 下點選課程資料夾旁的 **+** 開啟新會話，確認為綠色 **Autopilot** 與 **GPT-6 Luna**，貼上並送出：
+在 Copilot App 左側 **Sessions** 下點選課程資料夾旁的 **+** 開啟新會話，確認為綠色 **Autopilot** 與 **MAI-Code-2**，貼上並送出：
 
 ```text
 只修改 Appendix/Code。請使用 Python GitHub Copilot SDK 建立每週工作助理：
@@ -60,7 +60,7 @@
 |---|---|
 | ![三個獨立會話的 trace 回覆](../site/img/lab-manual/a.2a-traces-reply-focus.webp) | ![每週行動清單看板](../site/img/lab-manual/a.2b-board-fictional-badge-focus.webp) |
 
-**檢查：** `traces` 呈現三個角色（`mail-triage`、`calendar-reader`、`weekly-planner`）、模型皆為 `gpt-6-luna`、三個 `session_id` 互不相同；看板右上角明確標示「虛構練習資料 · 非真實信箱」。
+**檢查：** `traces` 呈現三個角色（`mail-triage`、`calendar-reader`、`weekly-planner`）、模型皆為 `mai-code-2`、三個 `session_id` 互不相同；看板右上角明確標示「虛構練習資料 · 非真實信箱」。
 
 ## 步驟 3 · 展開郵件證據、勾選待辦並重新整理驗證持久化
 

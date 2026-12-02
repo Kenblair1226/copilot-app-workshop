@@ -15,9 +15,9 @@ Time box: **35 minutes**. Complete [Chapter 0 · Pre-Class Setup](../README.en.m
 
 ## Step 1 · Start an Autopilot session and send the brief
 
-Click **+** next to the workshop folder under **Sessions**. Verify **Autopilot (green border)**, **GPT-6 Luna · Medium**, `This computer`, and `Current checkout`.
+Click **+** next to the workshop folder under **Sessions**. Verify **Autopilot (green border)**, **MAI-Code-2 · Medium**, `This computer`, and `Current checkout`.
 
-![Autopilot and GPT-6 Luna session setup](../site/img/lab-manual/1.1-autopilot-luna-focus.webp)
+![Autopilot and MAI-Code-2 session setup](../site/img/lab-manual/1.1-autopilot-luna-focus.webp)
 
 Paste and send the specification (`Shift+Enter` for a new line, `Enter` to send):
 
