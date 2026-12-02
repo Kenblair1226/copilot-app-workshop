@@ -22,7 +22,41 @@
 
 ## 第 0 章 · 課前準備與認識 Copilot App
 
-請盡量於開課前完成以下準備（約 15–20 分鐘），讓課堂時間專注在實作與驗收。
+請盡量於開課前（或現場報到後）完成以下準備（約 15–20 分鐘），讓課堂時間專注在實作與驗收。
+
+### 0.0 綁定 GitHub 帳號並領取工作坊 Copilot 授權
+
+若需使用本次工作坊配發的 GitHub Copilot Business 授權，請至 **[Next Dimension Atelier](https://mykey.itdnd.us/)** 完成帳號綁定（流程：**使用報到時發放的登入資訊登入帳號綁定網站 → 填入 GitHub handle → 接受邀請 → 確認綁定成功**；若已自備有效授權且可使用 MAI-Code-2，可直接前往 0.1）：
+
+1. **使用報到時發放的登入資訊登入帳號綁定網站**
+   - 開啟 [Next Dimension Atelier](https://mykey.itdnd.us/)，填入報到時發放的 **工作坊 ID**、**學員 ID** 與 **邀請碼**，點選 **登入 →**。
+   - 登入後於工作坊首頁點選 **GitHub Copilot** 連結進入授權領取頁。
+
+| 1. 登入 Next Dimension Atelier | 2. 點選 GitHub Copilot 連結 |
+|---|---|
+| ![登入 Next Dimension Atelier](site/img/setup/1.png) | ![工作坊首頁點選 GitHub Copilot](site/img/setup/2.png) |
+
+2. **填入 GitHub handle 送出邀請**
+   - 在 **領取 GitHub Copilot** 分頁中，填入你的 **GitHub 使用者名稱**（GitHub handle，請勿填入 Email）並送出系統邀請（若綁錯帳號請聯絡管理員重設綁定）。
+
+![填入 GitHub handle 領取邀請](site/img/setup/3.png)
+
+3. **接受 Miruth 企業邀請（二擇一）**
+   - **方式一（GitHub 網頁）：** 前往 [github.com/settings/enterprises](https://github.com/settings/enterprises)，確認左上角登入的是剛才綁定的個人帳號，點擊 **Miruth** 右側的 **Accept**。
+   - **方式二（Email 邀請信）：** 開啟 GitHub 註冊信箱中的企業邀請信（主旨包含 `invited you to join the Miruth enterprise`），點擊 **Join Miruth**（若開啟後出現 404，請確認瀏覽器登入的 GitHub 帳號與綁定帳號一致）。
+   - 在確認頁點選綠色按鈕 **Accept invitation** 加入 Miruth 企業。
+
+| 4. 方式一：GitHub Settings → Enterprises 點選 Accept | 5. 方式二：邀請信點選 Join Miruth | 6. 點選 Accept invitation |
+|---|---|---|
+| ![GitHub Enterprises 接受邀請](site/img/setup/4.png) | ![Email 邀請信 Join Miruth](site/img/setup/5.jpg) | ![確認頁面點選 Accept invitation](site/img/setup/6.png) |
+
+4. **確認綁定與 Copilot 授權成功**
+   - 回到 [Next Dimension Atelier](https://mykey.itdnd.us/) 頁面（必要時點擊 **重新檢查狀態**），確認顯示 **已加入團隊**。
+   - 前往 [github.com/settings/copilot](https://github.com/settings/copilot)，確認上方顯示 **GitHub Copilot Business is active for your account**（`Managed by miruth`），且下方 **Usage** 區塊已正常顯示。
+
+| 7. 確認 Next Dimension Atelier 顯示「已加入團隊」 | 8. 確認 GitHub Copilot Business 授權與 Usage 生效 |
+|---|---|
+| ![確認已加入團隊](site/img/setup/7.png) | ![確認 GitHub Copilot Business 已啟用](site/img/setup/8.png) |
 
 ### 0.1 確認 GitHub Copilot 授權並認識模型選單
 
@@ -197,6 +231,7 @@ Appendix/            Appendix 每週工作羅盤（README.md / README.en.md / Co
 tools/               共用 Python 工具（agent.py、web.py、probe.py、fetch_sources.py、verify.py）
 tests/               全課程 48 項自動化 pytest 規則與邊界測試
 site/manual/         線上互動學員手冊原始碼（繁體中文 / English + 3-OS 切換）
+site/img/setup/      Next Dimension Atelier 帳號綁定流程截圖（8 張）
 site/img/lab-manual/ GitHub Copilot App 操作介面截圖（100 張 WebP）
 ```
 

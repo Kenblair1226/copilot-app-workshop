@@ -22,7 +22,41 @@ Two core hands-on labs plus one optional advanced appendix covering the essentia
 
 ## Chapter 0 · Pre-Class Setup & Copilot App Tour
 
-Complete this setup before class (~15–20 minutes) so live workshop time stays focused on building and verifying.
+Complete this setup before class or right after check-in (~15–20 minutes) so live workshop time stays focused on building and verifying.
+
+### 0.0 Bind your GitHub account & claim workshop Copilot access
+
+If you are using the workshop-provided GitHub Copilot Business seat, visit **[Next Dimension Atelier](https://mykey.itdnd.us/)** and complete the four-step flow (**sign in with check-in credentials → enter your GitHub handle → accept the invitation → confirm binding succeeded**; if you already have your own active Copilot license with MAI-Code-2 access, skip to 0.1):
+
+1. **Sign in to the account-binding portal with check-in credentials**
+   - Open [Next Dimension Atelier](https://mykey.itdnd.us/), enter the **Workshop ID**, **Student ID**, and **Invite Code** provided at check-in, and click **登入 →** (Sign in).
+   - On the workshop landing page, click **GitHub Copilot** to open the binding page.
+
+| 1. Sign in to Next Dimension Atelier | 2. Click GitHub Copilot |
+|---|---|
+| ![Sign in to Next Dimension Atelier](site/img/setup/1.png) | ![Click GitHub Copilot on workshop home](site/img/setup/2.png) |
+
+2. **Enter your GitHub handle and submit**
+   - On the **領取 GitHub Copilot** tab, enter your **GitHub username / handle** (not your email address) and submit (contact an organizer to reset if you bound the wrong account).
+
+![Enter GitHub handle to claim seat](site/img/setup/3.png)
+
+3. **Accept the Miruth enterprise invitation (either option)**
+   - **Option A (GitHub web):** Open [github.com/settings/enterprises](https://github.com/settings/enterprises), verify the signed-in account in the top-left corner, and click **Accept** next to **Miruth**.
+   - **Option B (Email):** Open the GitHub invitation email (`invited you to join the Miruth enterprise`) and click **Join Miruth** (if you hit a 404, verify your browser is signed in to the exact GitHub account you bound).
+   - On the confirmation screen, click **Accept invitation** to join the Miruth enterprise.
+
+| 4. Option A: GitHub Settings → Enterprises → Accept | 5. Option B: Email → Join Miruth | 6. Click Accept invitation |
+|---|---|---|
+| ![Accept invitation in GitHub Enterprises](site/img/setup/4.png) | ![Join Miruth from invitation email](site/img/setup/5.jpg) | ![Click Accept invitation](site/img/setup/6.png) |
+
+4. **Confirm binding & active Copilot license**
+   - Return to [Next Dimension Atelier](https://mykey.itdnd.us/) (click refresh status if needed) and verify the card shows **已加入團隊** (Joined team).
+   - Open [github.com/settings/copilot](https://github.com/settings/copilot) and confirm it displays **GitHub Copilot Business is active for your account** (`Managed by miruth`) along with the **Usage** section below.
+
+| 7. Verify "已加入團隊" (Joined team) in Next Dimension Atelier | 8. Verify GitHub Copilot Business & Usage active |
+|---|---|
+| ![Verify Joined team status](site/img/setup/7.png) | ![Verify GitHub Copilot Business active](site/img/setup/8.png) |
 
 ### 0.1 Sign in to GitHub Copilot App and confirm MAI-Code-2
 
@@ -197,6 +231,7 @@ Appendix/            Optional Appendix Weekly Compass (README.md / README.en.md 
 tools/               Shared Python helpers (agent.py, web.py, probe.py, fetch_sources.py, verify.py)
 tests/               48 automated pytest checks covering rules, reconciliation, and safety boundaries
 site/manual/         Interactive web learner manual sources (Traditional Chinese / English + 3-OS toggle)
+site/img/setup/      Next Dimension Atelier account-binding screenshots (8 images)
 site/img/lab-manual/ GitHub Copilot App UI screenshots (100 WebP images)
 ```
 

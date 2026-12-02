@@ -6,6 +6,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const manualDir = path.join(root, "site", "manual");
 const promptsDir = path.join(manualDir, "prompts");
 const imgSrcDir = path.join(root, "site", "img", "lab-manual");
+const setupImgSrcDir = path.join(root, "site", "img", "setup");
 const outDir = path.join(root, "_site");
 
 const UI = {
@@ -239,7 +240,7 @@ function renderDiagram(key, lang) {
     return `<figure class="diagram"><div class="dg-scroll">${parts.join("")}</div></figure>`;
 }
 
-async function renderEdition(rawBody, lang, availableImgs) {
+async function renderEdition(rawBody, lang, availableImgs, availableSetupImgs) {
     const ui = UI[lang];
 
     // Prefix section/heading IDs and intra-page anchors before injecting SVGs so SVG marker IDs stay exact.
@@ -247,8 +248,18 @@ async function renderEdition(rawBody, lang, availableImgs) {
         .replace(/id="([^"]+)"/g, (_, id) => `id="${lang}-${id}"`)
         .replace(/href="#([^"]+)"/g, (_, id) => `href="#${lang}-${id}"`);
 
-    body = body.replace(/<shot n="([^"]+)">([\s\S]*?)<\/shot>/g, (_, name, rawCap) => {
+    body = body.replace(/<shot n="([^"]+)"(\s+portrait)?>([\s\S]*?)<\/shot>/g, (_, name, portraitAttr, rawCap) => {
         const cap = rawCap.trim();
+        const altText = cap.replace(/<[^>]+>/g, "").trim() || name;
+        const capHtml = cap ? `<figcaption>${cap}</figcaption>` : "";
+        const extraClass = portraitAttr ? " portrait" : "";
+        if (name.startsWith("setup/")) {
+            const fileName = name.slice("setup/".length);
+            if (!availableSetupImgs.has(fileName)) {
+                throw new Error(`Missing screenshot for <shot n="${name}"> in site/img/setup/`);
+            }
+            return `<figure class="shot${extraClass}"><img src="img/setup/${fileName}" alt="${escapeAttr(altText)}" loading="lazy">${capHtml}</figure>`;
+        }
         const focusName = `${name}-focus.webp`;
         const fullName = `${name}-full.webp`;
         const hasFocus = availableImgs.has(focusName);
@@ -257,12 +268,10 @@ async function renderEdition(rawBody, lang, availableImgs) {
             throw new Error(`Missing screenshot for <shot n="${name}"> in site/img/lab-manual/`);
         }
         const mainName = hasFocus ? focusName : fullName;
-        const altText = cap.replace(/<[^>]+>/g, "").trim() || name;
-        const capHtml = cap ? `<figcaption>${cap}</figcaption>` : "";
         const fullHtml = hasFocus && hasFull
             ? `<details class="full"><summary>${ui.full}</summary><img src="img/lab-manual/${fullName}" alt="${escapeAttr(altText)}" loading="lazy"></details>`
             : "";
-        return `<figure class="shot"><img src="img/lab-manual/${mainName}" alt="${escapeAttr(altText)}" loading="lazy">${capHtml}${fullHtml}</figure>`;
+        return `<figure class="shot${extraClass}"><img src="img/lab-manual/${mainName}" alt="${escapeAttr(altText)}" loading="lazy">${capHtml}${fullHtml}</figure>`;
     });
 
     const promptMatches = [...body.matchAll(/<prompt k="([^"]+)"><\/prompt>/g)];
@@ -344,6 +353,7 @@ async function ensureSafeOutput() {
     }
     await rm(outDir, { recursive: true, force: true });
     await mkdir(path.join(outDir, "img", "lab-manual"), { recursive: true });
+    await mkdir(path.join(outDir, "img", "setup"), { recursive: true });
     await mkdir(path.join(outDir, "lab-manual"), { recursive: true });
 }
 
@@ -351,9 +361,14 @@ await ensureSafeOutput();
 
 const imgFiles = (await readdir(imgSrcDir)).filter(file => file.endsWith(".webp")).sort();
 const availableImgs = new Set(imgFiles);
-await Promise.all(
-    imgFiles.map(file => copyFile(path.join(imgSrcDir, file), path.join(outDir, "img", "lab-manual", file)))
-);
+const setupImgFiles = (await readdir(setupImgSrcDir))
+    .filter(file => /\.(?:png|jpe?g|webp)$/i.test(file))
+    .sort();
+const availableSetupImgs = new Set(setupImgFiles);
+await Promise.all([
+    ...imgFiles.map(file => copyFile(path.join(imgSrcDir, file), path.join(outDir, "img", "lab-manual", file))),
+    ...setupImgFiles.map(file => copyFile(path.join(setupImgSrcDir, file), path.join(outDir, "img", "setup", file))),
+]);
 
 const [template, twSource, enSource] = await Promise.all([
     readFile(path.join(manualDir, "template.html"), "utf8"),
@@ -361,8 +376,8 @@ const [template, twSource, enSource] = await Promise.all([
     readFile(path.join(manualDir, "en.html"), "utf8"),
 ]);
 
-const twBody = await renderEdition(twSource, "tw", availableImgs);
-const enBody = await renderEdition(enSource, "en", availableImgs);
+const twBody = await renderEdition(twSource, "tw", availableImgs, availableSetupImgs);
+const enBody = await renderEdition(enSource, "en", availableImgs, availableSetupImgs);
 
 const editions = [
     `<article class="edition" data-lang="tw" lang="zh-Hant" hidden>${twBody}</article>`,
@@ -385,4 +400,4 @@ await Promise.all([
 ]);
 
 const kb = Math.round(Buffer.byteLength(indexHtml, "utf8") / 1024);
-console.log(`Built bilingual (zh-TW / en) 3-OS manual at _site/index.html (${kb} KB) with ${imgFiles.length} screenshots.`);
+console.log(`Built bilingual (zh-TW / en) 3-OS manual at _site/index.html (${kb} KB) with ${imgFiles.length} UI screenshots and ${setupImgFiles.length} setup screenshots.`);

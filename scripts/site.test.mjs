@@ -33,6 +33,16 @@ test("build outputs single-page bilingual manual, redirect, .nojekyll, and all 1
     assert.equal(repoImgs.length, 100, "expected 100 UI screenshots in site/img/lab-manual/");
     assert.deepEqual(srcImgs, repoImgs, "built _site/img/lab-manual/ must match source screenshots");
 
+    const srcSetupImgs = (await readdir(path.join(site, "img", "setup")))
+        .filter(f => /\.(?:png|jpe?g|webp)$/i.test(f))
+        .sort();
+    const repoSetupImgs = (await readdir(path.join(root, "site", "img", "setup")))
+        .filter(f => /\.(?:png|jpe?g|webp)$/i.test(f))
+        .sort();
+
+    assert.equal(repoSetupImgs.length, 8, "expected 8 account-binding screenshots in site/img/setup/");
+    assert.deepEqual(srcSetupImgs, repoSetupImgs, "built _site/img/setup/ must match source screenshots");
+
     const redirectHtml = await readFile(path.join(site, "lab-manual", "index.html"), "utf8");
     assert.match(redirectHtml, /location\.search/);
     assert.match(redirectHtml, /location\.hash/);
@@ -94,6 +104,13 @@ test("site has zero unresolved template tokens, zero broken internal links/image
     }
     assert.equal(imgRefs.size, 100, "all 100 UI screenshot assets should be referenced in _site/index.html");
 
+    const setupImgRefs = new Set();
+    for (const m of html.matchAll(/src="(img\/setup\/[^"]+)"/g)) {
+        setupImgRefs.add(m[1]);
+        await access(path.join(site, m[1]));
+    }
+    assert.equal(setupImgRefs.size, 8, "all 8 account-binding screenshots should be referenced in _site/index.html");
+
     // Verify all internal hash links resolve to existing IDs
     const ids = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]));
     for (const m of html.matchAll(/href="#([^"]+)"/g)) {
@@ -114,8 +131,9 @@ test("site has zero unresolved template tokens, zero broken internal links/image
 
 test("site excludes removed video lab, third-party setup scripts, and private live-account details", async () => {
     const html = await readFile(path.join(site, "index.html"), "utf8");
+    assert.match(html, /https:\/\/mykey\.itdnd\.us\//);
     assert.doesNotMatch(html, /HyperFrames|edge-tts|ffmpeg/i);
-    assert.doesNotMatch(html, /mykey\.itdnd\.us|bootstrap\.sh|setup\.sh|doctor\.py|packagefeedproxy/i);
+    assert.doesNotMatch(html, /bootstrap\.sh|setup\.sh|doctor\.py|packagefeedproxy/i);
     assert.doesNotMatch(html, /20 [\u4e2a個]忙碌事件/);
     assert.doesNotMatch(html, /live-calendar-sunday\.png/);
     assert.doesNotMatch(html, /verification\/native-ui/);

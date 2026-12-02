@@ -35,7 +35,43 @@
 <!-- ============================== CHAPTER 0 ============================== -->
 <h2 id="ch0">第 0 章 · 準備環境並認識 Copilot App</h2>
 <hr class="rule">
-<p>這一章帶你一邊把本機工具裝齊，一邊認識 GitHub Copilot App 的核心操作介面。全部完成大約需要 15–20 分鐘，建議在課前完成。準備就緒後，課堂上只需要開啟 Copilot App 與一個終端機視窗即可流暢操作。</p>
+<p>這一章帶你一邊完成工作坊帳號綁定並把本機工具裝齊，一邊認識 GitHub Copilot App 的核心操作介面。全部完成大約需要 15–20 分鐘，建議在課前或報到後優先完成。準備就緒後，課堂上只需要開啟 Copilot App 與一個終端機視窗即可流暢操作。</p>
+
+<h3 id="s0-0">0.0 綁定 GitHub 帳號並領取工作坊 Copilot 授權</h3>
+<p>如果你需要領取本次工作坊配發的 GitHub Copilot Business 授權，請透過 <b><a href="https://mykey.itdnd.us/">Next Dimension Atelier</a></b>（<code>https://mykey.itdnd.us/</code>）依序完成以下四個步驟：<b>使用報到時發放的登入資訊登入帳號綁定網站 → 填入 GitHub handle → 接受邀請 → 確認綁定成功</b>。</p>
+<p class="why"><b>為什麼</b>本課程使用企業授權的 GitHub Copilot Business 與 <b>MAI-Code-2</b> 模型。將個人 GitHub 帳號綁定至工作坊企業（<code>miruth</code>）並接受邀請後，你的 GitHub Copilot App 與 Copilot CLI 就能直接啟用工作坊席位。</p>
+
+<h4>步驟 1：使用報到時發放的登入資訊登入帳號綁定網站</h4>
+<ol>
+<li>在瀏覽器開啟 <a href="https://mykey.itdnd.us/">Next Dimension Atelier</a>（<code>https://mykey.itdnd.us/</code>），填入報到時發放的 <b>工作坊 ID</b>、<b>學員 ID</b> 與 <b>邀請碼</b>，點選 <b>登入 →</b>。</li>
+<li>進入工作坊資源首頁後，點選下方的 <b>GitHub Copilot</b> 連結前往帳號綁定頁。</li>
+</ol>
+<shot n="setup/1.png">1. 開啟 Next Dimension Atelier，填入報到時發放的工作坊 ID、學員 ID 與邀請碼後點選「登入 →」。</shot>
+<shot n="setup/2.png">2. 登入成功進入工作坊首頁後，點選「GitHub Copilot」進入授權領取頁。</shot>
+
+<h4>步驟 2：填入 GitHub handle 送出邀請</h4>
+<p>在 <b>領取 GitHub Copilot</b> 分頁中，於 <b>GitHub 使用者名稱</b> 欄位輸入你的 <b>GitHub handle</b>（帳號名稱，<b>請勿填入 Email</b>）並送出邀請。系統會發送 <b>Miruth</b> 企業邀請至你的 GitHub 帳號。</p>
+<shot n="setup/3.png">3. 在「領取 GitHub Copilot」頁面填入你的 GitHub 使用者名稱（GitHub handle）並送出（若綁定錯誤帳號請聯絡現場管理員重設）。</shot>
+
+<h4>步驟 3：接受 Miruth 企業邀請（二擇一）</h4>
+<p>送出綁定後，可透過下列任一方式接受企業邀請：</p>
+<ul>
+<li><b>方式一（GitHub 網頁）：</b>登入瀏覽器後直接開啟 <a href="https://github.com/settings/enterprises">github.com/settings/enterprises</a>，確認左上角是目前要綁定的個人 GitHub 帳號，在 <b>Enterprises</b> 清單找到 <b>Miruth</b> 並點選右側的 <b>Accept</b>。</li>
+<li><b>方式二（Email 邀請信）：</b>開啟 GitHub 寄到註冊信箱的企業邀請信（主旨包含 <code>invited you to join the Miruth enterprise</code>），點選綠色按鈕 <b>Join Miruth</b>。若點開出現 404 頁面，請先確認瀏覽器登入的是與步驟 2 相同的 GitHub 帳號。</li>
+</ul>
+<shot n="setup/4.png">4. 方式一：前往 github.com/settings/enterprises，確認左上角帳號正確後點擊 Miruth 右側的「Accept」。</shot>
+<shot n="setup/5.jpg" portrait>5. 方式二：開啟信箱中的 GitHub Enterprise invitation 郵件，點選「Join Miruth」。</shot>
+<p>進入邀請確認畫面「Become a member of the <b>Miruth</b> enterprise」後，點選綠色按鈕 <b>Accept invitation</b> 完成加入。</p>
+<shot n="setup/6.png">6. 點選「Accept invitation」正式成為 Miruth 企業成員。</shot>
+
+<h4>步驟 4：確認綁定與 Copilot 授權成功</h4>
+<ol>
+<li>回到 <a href="https://mykey.itdnd.us/">Next Dimension Atelier</a> 的帳號綁定頁（必要時可點選右上角 <b>重新檢查狀態</b>），確認卡片顯示 <b>已加入團隊</b>。</li>
+<li>前往 <a href="https://github.com/settings/copilot">github.com/settings/copilot</a>，確認頁面上方顯示 <b>GitHub Copilot Business is active for your account</b>（<code>Managed by miruth</code>），且下方 <b>Usage</b> 區塊已顯示當期用量資訊。</li>
+</ol>
+<shot n="setup/7.png">7. 回到 Next Dimension Atelier 確認卡片狀態已更新為「已加入團隊」。</shot>
+<shot n="setup/8.png">8. 至 github.com/settings/copilot 確認已啟用 GitHub Copilot Business（Managed by miruth）且顯示 Usage 區塊。</shot>
+<div class="check"><b>檢查</b>Next Dimension Atelier 顯示 <b>已加入團隊</b>，且 <a href="https://github.com/settings/copilot">github.com/settings/copilot</a> 顯示 <code>GitHub Copilot Business is active for your account</code>（<code>Managed by miruth</code>）。若你原本已有個人或公司有效 Copilot 授權且可用 MAI-Code-2，可略過 0.0 直接前往 0.1。</div>
 
 <h3 id="s0-1">0.1 確認 GitHub Copilot 授權並認識模型選單</h3>
 <p>先準備一個具備 GitHub Copilot 授權的 GitHub 帳號（個人 Pro／Pro+ 或企業／組織配發席位皆可），並從 <a href="https://gh.io/app">gh.io/app</a> 下載安裝 <b>GitHub Copilot App</b> 並登入。登入後點選左上角 <b>New</b>，點擊輸入框下方的模型按鈕（例如 <code>MAI-Code-2 · Medium</code>），展開 <b>Model</b> 選單。</p>
@@ -231,6 +267,7 @@ python -m playwright install-deps chromium</linux>
 
 <h3 id="s0-9">0.9 第 0 章完成檢查表</h3>
 <div class="done-list"><span class="eyebrow">第 0 章完成標準</span><ul>
+<li>已完成 <a href="https://mykey.itdnd.us/">Next Dimension Atelier</a> 帳號綁定、接受 Miruth 邀請並確認 GitHub Copilot Business 授權生效（或已自備有效授權）</li>
 <li>GitHub Copilot App 模型選單中可選取 <b>MAI-Code-2</b>（Effort: Medium）</li>
 <li>已安裝 Git、Python 3.11+、Copilot CLI，並下載 <code>Kenblair1226/copilot-app-workshop</code></li>
 <li><code>.venv</code>、<code>requirements.txt</code> 與 Playwright Chromium 安裝完成</li>
