@@ -2,16 +2,16 @@
   "status": "passed",
   "tool": "Playwright Python",
   "url": "http://127.0.0.1:8013/",
-  "timestamp": "2026-12-02T04:16:37.263874+00:00",
+  "timestamp": "2026-12-08T08:43:07.092592+00:00",
   "checks": [
-    "FY2025 revenue, operating income, margin, and net income render from Python",
-    "segment click filters Python data without inventing segment net income",
-    "FY2024 selector updates the selected segment to recast annual-report values",
-    "segment view follows the fiscal-year selector and lists three segments",
-    "AI insight navigation renders all three single-agent findings",
-    "insight sidebar returns to the financial overview",
-    "single permitted source, SHA-256, and segment reconciliation are visible",
-    "clear filter returns to the FY2025 all-business overview"
+    "FY2025 KPI cards match the Python financial view",
+    "segment click synchronizes KPI cards without inventing net income",
+    "FY2024 switch preserves the selected recast segment",
+    "segment tab lists three segments and follows the active filters",
+    "AI insight tab renders all three bounded single-agent findings",
+    "source tab exposes the sole URL, provenance hash, and reconciliation",
+    "overview navigation and clear filter restore the FY2025 total view"
   ],
-  "page_errors": []
+  "page_errors": [],
+  "screenshot": "output/dashboard.png"
 }

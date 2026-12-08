@@ -1,65 +1,37 @@
 {
-  "title": "微軟 FY2025（截至 2025-06-30）三項財報觀察",
+  "title": "微軟 FY2025 財報三項觀察",
   "findings": [
     {
-      "heading": "營收成長 14.93%",
-      "explanation": "FY2025 營收由 FY2024 的 245,122 百萬美元增至 281,724 百萬美元，年增 14.93%。營收是公司銷售產品與服務所產生的收入，不是營業利益或淨利。",
-      "metric": "營收：281,724；年增率：14.93%"
+      "heading": "營收與兩種獲利均較 FY2024 增長",
+      "explanation": "FY2025 是截至 2025-06-30 的財年。營收由 245,122 增至 281,724，增幅 14.93%；營業利益由 109,433 增至 128,528，增幅 17.45%；淨利由 88,136 增至 101,832，增幅 15.54%。營業利益是營業活動產生的利益，淨利則是再包含非營業項目等影響後的最終利潤，兩者不應混用。",
+      "metric": "營收：281,724（年增 14.93%）；營業利益：128,528（年增 17.45%）；淨利：101,832（年增 15.54%）"
     },
     {
-      "heading": "營業利益率提升",
-      "explanation": "FY2025 營業利益為 128,528 百萬美元，高於 FY2024 的 109,433 百萬美元；營業利益率則由 44.64% 提升至 45.62%，顯示每 100 美元營收所對應的營業利益增加。",
-      "metric": "營業利益：128,528；營業利益率：45.62%"
+      "heading": "營業利益率提升約 0.98 個百分點",
+      "explanation": "FY2025 營業利益率為 128,528 ÷ 281,724 = 45.62%，FY2024 為 109,433 ÷ 245,122 = 44.64%。由於營業利益增幅 17.45% 高於營收增幅 14.93%，每 100 元營收所產生的營業利益由 44.64 元增加至 45.62 元；此處衡量的是營業利益率，不是淨利率或毛利率。",
+      "metric": "營業利益率：45.62%，FY2024 為 44.64%，增加 0.98 個百分點"
     },
     {
-      "heading": "淨利仍高於前一財年",
-      "explanation": "FY2025 淨利為 101,832 百萬美元，高於 FY2024 的 88,136 百萬美元。淨利與營業利益不同，不能直接以營業利益替代；此外，三個事業部門的營業利益合計已與 128,528 百萬美元核對一致。",
-      "metric": "淨利：101,832"
+      "heading": "智慧雲部門營收增速最高",
+      "explanation": "智慧雲營收由 87,464 增至 106,265，增幅 21.50%，高於生產力及商務流程的 13.10%，以及更多個人運算的 7.50%。以 2025 年營收規模衡量，生產力及商務流程仍最大，為 120,810；智慧雲為 106,265，更多個人運算為 54,649。三部門合計營收 281,724，與公司呈報營收相符。",
+      "metric": "三部門營收年增：智慧雲 21.50%、生產力及商務流程 13.10%、更多個人運算 7.50%"
     }
   ],
-  "caveat": "金額單位均為百萬美元；FY2025 是截至 2025-06-30 的財年，不是 2025 自然年。FY2024 部門比較數據採年報重編數字，資料僅供解讀提供的財報，非預測或投資建議。",
+  "caveat": "金額單位均為百萬美元；FY2025 指截至 2025-06-30 的財年，不是自然年。FY2024 部門比較數採用 FY2025 年報中重新編列的數字。",
   "trace": {
     "role": "single-financial-analyst",
     "model": "mai-code-2",
     "reasoning_effort": "medium",
     "mode": "autopilot",
-    "session_id": "13535c88-c7d4-4c0d-97ac-49c1deabb78b",
-    "timestamp": "2026-12-02T08:38:34.258879+00:00",
+    "session_id": "f18e4ad7-4988-43b4-b890-2ed10ebd06f0",
+    "timestamp": "2026-12-08T08:42:13.700599+00:00",
     "events": [
       {
         "type": "SessionEventType.PENDING_MESSAGES_MODIFIED",
         "agent_id": null
       },
       {
-        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-        "agent_id": null
-      },
-      {
-        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-        "agent_id": null
-      },
-      {
-        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-        "agent_id": null
-      },
-      {
-        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-        "agent_id": null
-      },
-      {
-        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-        "agent_id": null
-      },
-      {
-        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-        "agent_id": null
-      },
-      {
         "type": "SessionEventType.PENDING_MESSAGES_MODIFIED",
-        "agent_id": null
-      },
-      {
-        "type": "SessionEventType.SESSION_SKILLS_LOADED",
         "agent_id": null
       },
       {
@@ -67,31 +39,7 @@
         "agent_id": null
       },
       {
-        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-        "agent_id": null
-      },
-      {
-        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-        "agent_id": null
-      },
-      {
-        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-        "agent_id": null
-      },
-      {
-        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-        "agent_id": null
-      },
-      {
-        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-        "agent_id": null
-      },
-      {
-        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-        "agent_id": null
-      },
-      {
-        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
+        "type": "SessionEventType.SESSION_SKILLS_LOADED",
         "agent_id": null
       },
       {
@@ -100,6 +48,10 @@
       },
       {
         "type": "SessionEventType.SESSION_MCP_SERVERS_LOADED",
+        "agent_id": null
+      },
+      {
+        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
         "agent_id": null
       },
       {
@@ -143,14 +95,6 @@
         "agent_id": null
       },
       {
-        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-        "agent_id": null
-      },
-      {
-        "type": "SessionEventType.SESSION_MCP_SERVER_STATUS_CHANGED",
-        "agent_id": null
-      },
-      {
         "type": "SessionEventType.UNKNOWN",
         "agent_id": null
       },
@@ -187,11 +131,11 @@
         "agent_id": null
       },
       {
-        "type": "SessionEventType.UNKNOWN",
+        "type": "SessionEventType.ASSISTANT_TURN_END",
         "agent_id": null
       },
       {
-        "type": "SessionEventType.ASSISTANT_TURN_END",
+        "type": "SessionEventType.UNKNOWN",
         "agent_id": null
       },
       {
