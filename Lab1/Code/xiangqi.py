@@ -1,27 +1,13 @@
-"""Two-player Xiangqi rules with check detection and complete move history."""
+"""Two-player Xiangqi: legal movement, self-check, checkmate and undo."""
 from copy import deepcopy
 
 NAMES = {"rK": "帥", "rA": "仕", "rE": "相", "rH": "傌", "rR": "俥", "rC": "炮", "rP": "兵",
          "bK": "將", "bA": "士", "bE": "象", "bH": "馬", "bR": "車", "bC": "砲", "bP": "卒"}
-WIDTH = 9
-HEIGHT = 10
-
-
-def opponent(side):
-    return "b" if side == "r" else "r"
-
-
-def coordinate(value):
-    if (not isinstance(value, tuple) or len(value) != 2 or
-            any(type(item) is not int for item in value)):
-        return None
-    x, y = value
-    return (x, y) if 0 <= x < WIDTH and 0 <= y < HEIGHT else None
 
 
 class Game:
     def __init__(self):
-        self.board = [[None] * WIDTH for _ in range(HEIGHT)]
+        self.board = [[None] * 9 for _ in range(10)]
         for color, back, cannon, pawn in [("b", 0, 2, 3), ("r", 9, 7, 6)]:
             for x, kind in enumerate("RHEAKAEHR"):
                 self.board[back][x] = color + kind
@@ -32,19 +18,18 @@ class Game:
         self.turn = "r"
         self.history = []
         self.winner = None
-        self.last_move = None
 
     def king(self, side):
-        return next(((x, y) for y in range(HEIGHT) for x in range(WIDTH)
+        return next(((x, y) for y in range(10) for x in range(9)
                      if self.board[y][x] == side + "K"), None)
 
     def pseudo(self, start, end):
-        start = coordinate(start)
-        end = coordinate(end)
-        if start is None or end is None:
-            return False
         x, y = start
         a, b = end
+        if not all(type(v) is int for v in (x, y, a, b)):
+            return False
+        if not (0 <= x < 9 and 0 <= a < 9 and 0 <= y < 10 and 0 <= b < 10):
+            return False
         piece, target = self.board[y][x], self.board[b][a]
         if not piece or start == end or (target and target[0] == piece[0]):
             return False
@@ -85,7 +70,7 @@ class Game:
         if king is None:
             return True
         return any(self.board[y][x] and self.board[y][x][0] != side and self.pseudo((x, y), king)
-                   for y in range(HEIGHT) for x in range(WIDTH))
+                   for y in range(10) for x in range(9))
 
     def legal(self, start, end, side=None):
         side = side or self.turn
@@ -104,38 +89,29 @@ class Game:
     def moves(self, start):
         if self.winner:
             return []
-        start = coordinate(start)
-        if start is None:
-            return []
-        x, y = start
-        piece = self.board[y][x]
-        if piece is None or piece[0] != self.turn:
-            return []
-        return [[a, b] for b in range(HEIGHT) for a in range(WIDTH)
+        return [[a, b] for b in range(10) for a in range(9)
                 if self.legal(start, (a, b))]
 
     def move(self, start, end):
         if self.winner or not self.legal(start, end):
             raise ValueError("這一步不符合象棋規則，或會讓己方被將軍。")
-        self.history.append((deepcopy(self.board), self.turn, self.winner, deepcopy(self.last_move)))
+        self.history.append((deepcopy(self.board), self.turn, self.winner))
         x, y = start
         a, b = end
         self.board[b][a], self.board[y][x] = self.board[y][x], None
-        self.last_move = {"start": [x, y], "end": [a, b], "side": self.turn}
         mover = self.turn
-        self.turn = opponent(self.turn)
+        self.turn = "b" if self.turn == "r" else "r"
         if self.king(self.turn) is None or not any(
             self.board[y][x] and self.board[y][x][0] == self.turn and self.moves((x, y))
-            for y in range(HEIGHT) for x in range(WIDTH)
+            for y in range(10) for x in range(9)
         ):
             self.winner = mover
 
     def undo(self):
         if not self.history:
             raise ValueError("還沒有走棋，不能悔棋。")
-        self.board, self.turn, self.winner, self.last_move = self.history.pop()
+        self.board, self.turn, self.winner = self.history.pop()
 
     def state(self):
         return {"board": self.board, "turn": self.turn, "winner": self.winner,
-                "checked": self.checked(self.turn), "moves": len(self.history),
-                "names": NAMES, "last_move": self.last_move}
+                "checked": self.checked(self.turn), "moves": len(self.history), "names": NAMES}

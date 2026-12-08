@@ -1,46 +1,14 @@
 <!doctype html>
-<html lang="zh-TW">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>楚河漢界 · 雙人中國象棋</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <header>
-    <span class="brand">✦ COPILOT LAB / 01</span>
-    <span>雙人同螢幕 · 紅方先行</span>
-  </header>
-  <main>
-    <section class="intro">
-      <p class="eyebrow">中國象棋 · 兩人對弈</p>
-      <h1>楚河漢界，<br>輪流落子。</h1>
-      <p class="lead">點選棋子後，綠點就是合規落點。<br>讓 Python 替你檢查每一步。</p>
-      <div class="status">
-        <i aria-hidden="true"></i>
-        <span id="status" role="status">正在連線 Python 棋局…</span>
-      </div>
-      <div class="controls">
-        <button id="undo" type="button">悔棋</button>
-        <button id="reset" type="button">重新開局</button>
-      </div>
-      <p id="error" role="alert" aria-live="polite"></p>
-      <article>
-        <b>第一次下棋也沒關係</b>
-        <p>馬有拐馬腳、象有塞象眼，炮吃子時必須隔一枚棋。系統也會自動阻擋將帥照面與送將。</p>
-        <p>按「悔棋」可退回一步；「重新開局」會恢復 32 枚棋子。</p>
-      </article>
-      <footer>雙人同螢幕 · Python 規則引擎<br>無人機對戰、帳號或資料庫</footer>
-    </section>
-    <section class="board-wrap">
-      <div class="board-title">
-        <span>中國象棋</span>
-        <small>CHINESE CHESS</small>
-      </div>
-      <div id="board" role="group" aria-label="中國象棋棋盤"></div>
-      <div class="legend">楚 河 &nbsp;&nbsp; / &nbsp;&nbsp; 漢 界</div>
-    </section>
-  </main>
-  <script src="app.js"></script>
-</body>
-</html>
+<html lang="zh-TW"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第一份作品 · 楚河漢界</title><link rel="stylesheet" href="style.css">
+<body><header><span class="brand">✦ COPILOT HOL / 01</span><span>從一句話，到第一份作品</span></header>
+<main><section class="intro"><p class="eyebrow">THE FIRST MOVE</p><h1>落子，<br>讓想法成真。</h1>
+<p class="lead">不必先學會寫程式。<br>把你想要的遊戲，說給 Copilot 聽。</p>
+<div class="status"><i></i><span id="status" role="status">正在連線 Python 棋局…</span></div>
+<div class="controls"><button id="undo">悔一步</button><button id="reset">重新開局</button></div>
+<article><b>給第一次下棋的你</b><p>紅方先行。點棋子，再點綠色落點。<br>馬走日，象走田，炮隔一子才能吃子。</p>
+<p>雙人同螢幕 · Python 規則引擎<br>支援將軍、將死、困斃與悔棋</p></article>
+<p id="error" role="alert"></p><footer>LAB 01 · AUTOPILOT + MAI-Code-2<br>此標記為課程目標，不是模型執行證明</footer></section>
+<section class="board-wrap"><div class="board-title"><span>中國象棋</span><small>CHINESE CHESS</small></div>
+<div id="board" role="group" aria-label="中國象棋棋盤"></div><div class="legend">楚 河 &nbsp;&nbsp; / &nbsp;&nbsp; 漢 界</div></section></main>
+<script src="app.js"></script></body></html>
