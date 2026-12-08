@@ -1,85 +1,153 @@
-"""Two-player Xiangqi: legal movement, self-check, checkmate and undo."""
+"""Two-player Chinese chess rules and game state."""
 from copy import deepcopy
 
-NAMES = {"rK": "帥", "rA": "仕", "rE": "相", "rH": "傌", "rR": "俥", "rC": "炮", "rP": "兵",
-         "bK": "將", "bA": "士", "bE": "象", "bH": "馬", "bR": "車", "bC": "砲", "bP": "卒"}
+
+NAMES = {
+    "rK": "帥",
+    "rA": "仕",
+    "rE": "相",
+    "rH": "傌",
+    "rR": "俥",
+    "rC": "炮",
+    "rP": "兵",
+    "bK": "將",
+    "bA": "士",
+    "bE": "象",
+    "bH": "馬",
+    "bR": "車",
+    "bC": "砲",
+    "bP": "卒",
+}
 
 
 class Game:
     def __init__(self):
         self.board = [[None] * 9 for _ in range(10)]
-        for color, back, cannon, pawn in [("b", 0, 2, 3), ("r", 9, 7, 6)]:
+        for side, back, cannon, pawn in (
+            ("b", 0, 2, 3),
+            ("r", 9, 7, 6),
+        ):
             for x, kind in enumerate("RHEAKAEHR"):
-                self.board[back][x] = color + kind
+                self.board[back][x] = side + kind
             for x in (1, 7):
-                self.board[cannon][x] = color + "C"
+                self.board[cannon][x] = side + "C"
             for x in (0, 2, 4, 6, 8):
-                self.board[pawn][x] = color + "P"
+                self.board[pawn][x] = side + "P"
         self.turn = "r"
         self.history = []
         self.winner = None
 
-    def king(self, side):
-        return next(((x, y) for y in range(10) for x in range(9)
-                     if self.board[y][x] == side + "K"), None)
+    @staticmethod
+    def _inside(point):
+        return (
+            isinstance(point, (tuple, list))
+            and len(point) == 2
+            and all(type(value) is int for value in point)
+            and 0 <= point[0] < 9
+            and 0 <= point[1] < 10
+        )
 
-    def pseudo(self, start, end):
+    @staticmethod
+    def _palace(side, x, y):
+        return 3 <= x <= 5 and (7 <= y <= 9 if side == "r" else 0 <= y <= 2)
+
+    @staticmethod
+    def _other(side):
+        return "b" if side == "r" else "r"
+
+    def king(self, side):
+        for y in range(10):
+            for x in range(9):
+                if self.board[y][x] == side + "K":
+                    return (x, y)
+        return None
+
+    def _blockers(self, start, end):
         x, y = start
         a, b = end
-        if not all(type(v) is int for v in (x, y, a, b)):
+        if x == a:
+            return sum(self.board[row][x] is not None for row in range(min(y, b) + 1, max(y, b)))
+        return sum(self.board[y][column] is not None for column in range(min(x, a) + 1, max(x, a)))
+
+    def pseudo(self, start, end):
+        """Return whether a move follows the piece's movement pattern."""
+        if not self._inside(start) or not self._inside(end) or start == end:
             return False
-        if not (0 <= x < 9 and 0 <= a < 9 and 0 <= y < 10 and 0 <= b < 10):
+        x, y = start
+        a, b = end
+        piece = self.board[y][x]
+        target = self.board[b][a]
+        if not piece or (target and target[0] == piece[0]):
             return False
-        piece, target = self.board[y][x], self.board[b][a]
-        if not piece or start == end or (target and target[0] == piece[0]):
-            return False
+
         side, kind = piece
         dx, dy = a - x, b - y
-        palace = 3 <= a <= 5 and (7 <= b <= 9 if side == "r" else 0 <= b <= 2)
         if kind == "H":
-            if (abs(dx), abs(dy)) not in ((1, 2), (2, 1)):
+            if (abs(dx), abs(dy)) == (2, 1):
+                leg = (x + dx // 2, y)
+            elif (abs(dx), abs(dy)) == (1, 2):
+                leg = (x, y + dy // 2)
+            else:
                 return False
-            leg = (x + dx // 2, y) if abs(dx) == 2 else (x, y + dy // 2)
-            return not self.board[leg[1]][leg[0]]
+            return self.board[leg[1]][leg[0]] is None
+
         if kind == "E":
-            return (abs(dx) == abs(dy) == 2 and
-                    (b >= 5 if side == "r" else b <= 4) and
-                    not self.board[y + dy // 2][x + dx // 2])
+            eye = (x + dx // 2, y + dy // 2)
+            return (
+                abs(dx) == abs(dy) == 2
+                and (b >= 5 if side == "r" else b <= 4)
+                and self.board[eye[1]][eye[0]] is None
+            )
+
         if kind == "A":
-            return palace and abs(dx) == abs(dy) == 1
+            return self._palace(side, a, b) and abs(dx) == abs(dy) == 1
+
         if kind == "P":
             forward = -1 if side == "r" else 1
             crossed = y <= 4 if side == "r" else y >= 5
-            return (dx == 0 and dy == forward) or (crossed and abs(dx) == 1 and dy == 0)
-        if kind == "K" and abs(dx) + abs(dy) == 1:
-            return palace
+            return (dx == 0 and dy == forward) or (
+                crossed and abs(dx) == 1 and dy == 0
+            )
+
+        if kind == "K":
+            if abs(dx) + abs(dy) == 1:
+                return self._palace(side, a, b)
+            return (
+                dx == 0
+                and target == self._other(side) + "K"
+                and self._blockers(start, end) == 0
+            )
+
         if dx != 0 and dy != 0:
             return False
-        if dx:
-            blockers = sum(self.board[y][i] is not None for i in range(min(x, a) + 1, max(x, a)))
-        else:
-            blockers = sum(self.board[i][x] is not None for i in range(min(y, b) + 1, max(y, b)))
+        blockers = self._blockers(start, end)
         if kind == "R":
             return blockers == 0
         if kind == "C":
             return blockers == (1 if target else 0)
-        return kind == "K" and dx == 0 and target == ("bK" if side == "r" else "rK") and blockers == 0
+        return False
 
     def checked(self, side):
         king = self.king(side)
         if king is None:
             return True
-        return any(self.board[y][x] and self.board[y][x][0] != side and self.pseudo((x, y), king)
-                   for y in range(10) for x in range(9))
+        return any(
+            piece
+            and piece[0] != side
+            and self.pseudo((x, y), king)
+            for y, row in enumerate(self.board)
+            for x, piece in enumerate(row)
+        )
 
     def legal(self, start, end, side=None):
         side = side or self.turn
-        if not self.pseudo(start, end):
+        if side not in ("r", "b") or not self.pseudo(start, end):
             return False
         x, y = start
-        a, b = end
         if self.board[y][x][0] != side:
             return False
+
+        a, b = end
         piece, target = self.board[y][x], self.board[b][a]
         self.board[b][a], self.board[y][x] = piece, None
         safe = not self.checked(side)
@@ -87,25 +155,42 @@ class Game:
         return safe
 
     def moves(self, start):
-        if self.winner:
+        if self.winner or not self._inside(start):
             return []
-        return [[a, b] for b in range(10) for a in range(9)
-                if self.legal(start, (a, b))]
+        x, y = start
+        piece = self.board[y][x]
+        if not piece or piece[0] != self.turn:
+            return []
+        return [
+            [a, b]
+            for b in range(10)
+            for a in range(9)
+            if self.legal(start, (a, b), self.turn)
+        ]
 
     def move(self, start, end):
-        if self.winner or not self.legal(start, end):
+        if self.winner:
+            raise ValueError("這盤棋已結束，請重新開局。")
+        if not self.legal(start, end, self.turn):
             raise ValueError("這一步不符合象棋規則，或會讓己方被將軍。")
+
         self.history.append((deepcopy(self.board), self.turn, self.winner))
         x, y = start
         a, b = end
         self.board[b][a], self.board[y][x] = self.board[y][x], None
         mover = self.turn
-        self.turn = "b" if self.turn == "r" else "r"
-        if self.king(self.turn) is None or not any(
-            self.board[y][x] and self.board[y][x][0] == self.turn and self.moves((x, y))
-            for y in range(10) for x in range(9)
-        ):
+        self.turn = self._other(mover)
+        if self.king(self.turn) is None or not self._has_legal_move(self.turn):
             self.winner = mover
+
+    def _has_legal_move(self, side):
+        return any(
+            self.board[y][x]
+            and self.board[y][x][0] == side
+            and any(self.legal((x, y), (a, b), side) for b in range(10) for a in range(9))
+            for y in range(10)
+            for x in range(9)
+        )
 
     def undo(self):
         if not self.history:
@@ -113,5 +198,11 @@ class Game:
         self.board, self.turn, self.winner = self.history.pop()
 
     def state(self):
-        return {"board": self.board, "turn": self.turn, "winner": self.winner,
-                "checked": self.checked(self.turn), "moves": len(self.history), "names": NAMES}
+        return {
+            "board": self.board,
+            "turn": self.turn,
+            "winner": self.winner,
+            "checked": self.checked(self.turn),
+            "moves": len(self.history),
+            "names": NAMES,
+        }

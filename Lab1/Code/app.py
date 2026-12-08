@@ -22,13 +22,13 @@ def post_api(path, body):
     with lock:
         if path == "/api/select":
             start = body["start"]
-            if not isinstance(start, list) or len(start) != 2:
+            if not Game._inside(start):
                 raise ValueError("請選擇棋盤交點。")
             return {"moves": game.moves(tuple(start))}
         if path == "/api/move":
             start, end = body["start"], body["end"]
-            if not all(isinstance(p, list) and len(p) == 2 for p in (start, end)):
-                raise ValueError("Invalid coordinates")
+            if not all(Game._inside(point) for point in (start, end)):
+                raise ValueError("走棋座標不正確。")
             game.move(tuple(start), tuple(end))
         elif path == "/api/undo":
             game.undo()
